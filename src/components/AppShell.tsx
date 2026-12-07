@@ -1,0 +1,95 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { BookOpenCheck, CalendarDays, Gauge, Layers, Link2, Menu, Moon, Sun, Trophy, Users, X } from "lucide-react";
+
+const NAV = [
+  { href: "/dashboard", label: "Dashboard", icon: Gauge },
+  { href: "/connect", label: "Connect profiles", icon: Link2 },
+  { href: "/contests", label: "Contests", icon: CalendarDays },
+  { href: "/tracker", label: "Revision tracker", icon: BookOpenCheck },
+  { href: "/sheets", label: "Sheets & ladder", icon: Layers },
+  { href: "/compare", label: "Friends", icon: Users },
+];
+
+function ThemeToggle() {
+  const [theme, setTheme] = useState<string | null>(null);
+  useEffect(() => setTheme(document.documentElement.dataset.theme ?? "light"), []);
+  const next = theme === "dark" ? "light" : "dark";
+  return (
+    <button
+      className="btn !px-2"
+      aria-label={`Switch to ${next} theme`}
+      onClick={() => {
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem("cf:theme", next);
+        setTheme(next);
+      }}
+    >
+      {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+    </button>
+  );
+}
+
+export function AppShell({ children }: { children: React.ReactNode }) {
+  const path = usePathname();
+  const [open, setOpen] = useState(false);
+  useEffect(() => setOpen(false), [path]);
+  const isLanding = path === "/";
+
+  const nav = (
+    <nav className="flex flex-col gap-1">
+      {NAV.map(({ href, label, icon: Icon }) => {
+        const active = path === href || path.startsWith(href + "/");
+        return (
+          <Link
+            key={href}
+            href={href}
+            className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors ${
+              active ? "bg-accent-soft text-ink font-medium" : "text-ink-2 hover:bg-surface-2 hover:text-ink"
+            }`}
+          >
+            <Icon size={16} aria-hidden /> {label}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+
+  return (
+    <div className="min-h-screen">
+      <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line bg-surface/90 px-4 backdrop-blur">
+        {!isLanding && (
+          <button className="btn !px-2 lg:hidden" aria-label="Open navigation" onClick={() => setOpen((o) => !o)}>
+            {open ? <X size={16} /> : <Menu size={16} />}
+          </button>
+        )}
+        <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight">
+          <span className="grid h-7 w-7 place-items-center rounded-lg bg-accent text-accent-ink">
+            <Trophy size={15} aria-hidden />
+          </span>
+          CodFollow
+        </Link>
+        <div className="ml-auto flex items-center gap-2">
+          {isLanding && (
+            <Link href="/dashboard" className="btn btn-primary">
+              Open dashboard
+            </Link>
+          )}
+          <ThemeToggle />
+        </div>
+      </header>
+      {isLanding ? (
+        <main>{children}</main>
+      ) : (
+        <div className="mx-auto flex max-w-[1400px]">
+          <aside className="sticky top-14 hidden h-[calc(100vh-3.5rem)] w-56 shrink-0 border-r border-line p-3 lg:block">{nav}</aside>
+          {open && <div className="fixed inset-x-0 top-14 z-20 border-b border-line bg-surface p-3 lg:hidden">{nav}</div>}
+          <main className="min-w-0 flex-1 p-4 sm:p-6">{children}</main>
+        </div>
+      )}
+    </div>
+  );
+}

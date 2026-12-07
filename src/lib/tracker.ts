@@ -18,11 +18,25 @@ export interface TrackedQuestion {
   srs?: SrsState;
 }
 
+export interface SheetProblem {
+  title: string;
+  url: string;
+  difficulty?: string;
+  platform: string;
+  tags?: string[];
+}
+
 export interface Sheet {
   id: string;
   title: string;
   description: string;
-  sections: { name: string; problems: { title: string; url: string; difficulty?: string; platform: string; tags?: string[] }[] }[];
+  /** Who curated the list, e.g. "Striver (takeuforward)". */
+  author?: string;
+  /** Link to the original sheet, shown as attribution. */
+  sourceUrl?: string;
+  /** Grouping on the sheets page, e.g. "Popular DSA sheets", "Competitive programming". */
+  category?: string;
+  sections: { name: string; problems: SheetProblem[] }[];
 }
 
 export function newQuestion(

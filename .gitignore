@@ -1,5 +1,8 @@
 node_modules/
 .next/
+.next-*/
+data/*.db
+data/*.db-*
 out/
 coverage/
 *.tsbuildinfo

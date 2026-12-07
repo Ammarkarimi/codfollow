@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 import { Brain, Download, ExternalLink, NotebookPen, Plus, Trash2, Upload } from "lucide-react";
 import { STORAGE, useLocalStorage } from "@/hooks/useLocalStorage";
+import { recordActivity } from "@/lib/activity";
 import { PLATFORM_BY_ID } from "@/lib/platforms/meta";
 import { initialSrs, isDue, review, type Grade } from "@/lib/srs";
 import { newQuestion, type QStatus, type TrackedQuestion } from "@/lib/tracker";
@@ -80,6 +81,7 @@ export function Tracker() {
       }
     }
     setItems((list) => [...added, ...list]);
+    for (const q of added) recordActivity({ kind: "tracker_add", ref: q.url, title: q.title });
     setAdding(false);
     setInput("");
     setMsg(added.length ? `Added ${added.length} question${added.length > 1 ? "s" : ""}.` : "Those are already in your tracker.");
@@ -200,7 +202,10 @@ export function Tracker() {
                 <div className="mt-3 flex flex-wrap items-center gap-2">
                   <span className="text-xs text-ink-2">Re-solve it, then rate:</span>
                   {GRADES.map(({ g, label, hint }) => (
-                    <button key={g} className="btn !py-1 text-xs" title={hint} onClick={() => update(q.id, (cur) => ({ srs: review(cur.srs!, g), status: g === 0 ? "revisit" : "solved" }))}>
+                    <button key={g} className="btn !py-1 text-xs" title={hint} onClick={() => {
+                        update(q.id, (cur) => ({ srs: review(cur.srs!, g), status: g === 0 ? "revisit" : "solved" }));
+                        recordActivity({ kind: "review", ref: q.url, title: q.title, meta: { grade: g } });
+                      }}>
                       {label}
                     </button>
                   ))}

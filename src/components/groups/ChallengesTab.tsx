@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Check, CircleDashed, ExternalLink, Pin, Swords, Trash2 } from "lucide-react";
 import { Meter } from "@/components/charts/Bars";
 import { Card } from "@/components/ui";
@@ -149,15 +149,19 @@ function PinForm({ groupId, onPinned }: { groupId: string; onPinned: () => void 
   const [endsOn, setEndsOn] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const urlRef = useRef(url);
+  urlRef.current = url;
 
   // Fill the title from the problem URL (same resolver as the revision tracker).
   const resolve = async () => {
-    if (!url.trim() || title.trim()) return;
+    const asked = url.trim();
+    if (!asked || title.trim()) return;
     try {
-      const res = await fetch(`/api/question?url=${encodeURIComponent(url.trim())}`);
+      const res = await fetch(`/api/question?url=${encodeURIComponent(asked)}`);
       if (res.ok) {
         const q = (await res.json()) as { title?: string };
-        if (q.title) setTitle((t) => t || q.title!.slice(0, LIMITS.challengeTitle));
+        // Ignore late answers: the URL changed or the form was already submitted and cleared.
+        if (q.title && urlRef.current.trim() === asked) setTitle((t) => t || q.title!.slice(0, LIMITS.challengeTitle));
       }
     } catch {
       /* type the title instead */

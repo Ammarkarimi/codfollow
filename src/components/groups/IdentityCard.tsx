@@ -23,7 +23,9 @@ export function IdentitySetup({ onDone, cta = "Continue", compact = false }: { o
     setBusy(kind);
     setError(null);
     try {
-      onDone?.(await fn());
+      // Not `onDone?.(await fn())`: optional call skips evaluating its argument when onDone is absent.
+      const id = await fn();
+      onDone?.(id);
     } catch (e) {
       setError((e as Error).message);
     } finally {

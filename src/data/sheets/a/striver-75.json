@@ -4,7 +4,7 @@
  "description": "A short last-week revision list with one strong problem per core pattern; it replaced Striver's 79 Last-Moment sheet.",
  "author": "Striver (Raj Vikramaditya, takeuforward)",
  "sourceUrl": "https://takeuforward.org/prep-hub/strivers-75-sheet",
- "category": "Popular DSA sheets",
+ "category": "DSA sheets",
  "sections": [
   {
    "name": "Arrays and Hashing",

@@ -363,7 +363,7 @@ export function LibraryBrowser({ initialQuery, initial }: { initialQuery: Librar
           <div className="card overflow-x-auto">
             <table className="w-full min-w-[860px] text-sm">
               <thead>
-                <tr className="border-b border-line text-left text-xs text-ink-2">
+                <tr className="whitespace-nowrap border-b border-line text-left text-xs text-ink-2">
                   <th className="w-10 px-4 py-2.5 font-medium">
                     <span className="sr-only">Solved</span>
                   </th>
@@ -390,6 +390,8 @@ export function LibraryBrowser({ initialQuery, initial }: { initialQuery: Librar
                 )}
                 {result.items.map((p) => {
                   const { solved } = statusOf(p);
+                  // Keep the active tag visible when a row has more tags than fit.
+                  const tags = query.tag && p.tags.includes(query.tag) ? [query.tag, ...p.tags.filter((t) => t !== query.tag)] : p.tags;
                   return (
                     <tr key={p.id} className="border-b border-line last:border-0">
                       <td className="px-4 py-2">
@@ -408,14 +410,14 @@ export function LibraryBrowser({ initialQuery, initial }: { initialQuery: Librar
                       </td>
                       <td className="px-2 py-2">
                         <div className="flex flex-wrap items-center gap-1">
-                          {p.tags.slice(0, 3).map((t) => (
+                          {tags.slice(0, 3).map((t) => (
                             <button key={t} className={`chip !py-0 ${query.tag === t ? "!border-accent !text-ink" : ""}`} onClick={() => update({ tag: t })}>
                               {t}
                             </button>
                           ))}
-                          {p.tags.length > 3 && (
-                            <span className="text-xs text-ink-3" title={p.tags.slice(3).join(", ")}>
-                              +{p.tags.length - 3}
+                          {tags.length > 3 && (
+                            <span className="text-xs text-ink-3" title={tags.slice(3).join(", ")}>
+                              +{tags.length - 3}
                             </span>
                           )}
                         </div>

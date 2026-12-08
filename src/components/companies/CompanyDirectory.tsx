@@ -6,7 +6,7 @@ import { Building2, ExternalLink } from "lucide-react";
 import { Meter } from "@/components/charts/Bars";
 import { PageHeader, fmt } from "@/components/ui";
 import { STORAGE, useLocalStorage } from "@/hooks/useLocalStorage";
-import { leetcodeCompanyUrl, searchDirectory, type CompanyEntry, type Directory } from "@/lib/companies";
+import { leetcodeCompanyUrl, problemsLabel, searchDirectory, type CompanyEntry, type Directory } from "@/lib/companies";
 
 type Sort = "public" | "leetcode" | "name" | "progress";
 const PAGE = 60;
@@ -23,7 +23,7 @@ function CompanyCard({ c, done }: { c: CompanyEntry; done: number }) {
         </Link>
       </div>
       <p className="mt-1 flex-1 text-xs text-ink-2">
-        {c.gfgCount > 0 ? `${fmt(c.gfgCount)} public problems` : "No public problem list"}
+        {c.gfgCount > 0 ? `${fmt(c.gfgCount)} public ${c.gfgCount === 1 ? "problem" : "problems"}` : "No public problem list"}
         {c.aliases.length > 0 && <span className="text-ink-3"> · also {c.aliases.slice(0, 2).join(", ")}</span>}
       </p>
       {c.lcSlug && c.lcCount ? (
@@ -33,7 +33,7 @@ function CompanyCard({ c, done }: { c: CompanyEntry; done: number }) {
           rel="noreferrer"
           className="mt-1 inline-flex items-center gap-1 self-start text-xs text-ink-2 hover:text-ink hover:underline"
         >
-          LeetCode: {fmt(c.lcCount)} problems (Premium) <ExternalLink size={11} aria-hidden />
+          LeetCode: {problemsLabel(c.lcCount)} (Premium) <ExternalLink size={11} aria-hidden />
         </a>
       ) : null}
       {c.gfgCount > 0 && (

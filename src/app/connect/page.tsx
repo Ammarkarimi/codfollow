@@ -82,9 +82,14 @@ export default function ConnectPage() {
             Fill with demo handles
           </button>
           {saved && (
-            <Link href="/dashboard" className="btn">
-              Open dashboard <ArrowRight size={14} aria-hidden />
-            </Link>
+            <>
+              <Link href="/today" className="btn">
+                Plan my day <ArrowRight size={14} aria-hidden />
+              </Link>
+              <Link href="/dashboard" className="btn">
+                Open dashboard <ArrowRight size={14} aria-hidden />
+              </Link>
+            </>
           )}
         </div>
         <p className="flex items-start gap-2 text-xs text-ink-2">

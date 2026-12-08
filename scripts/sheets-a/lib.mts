@@ -120,8 +120,14 @@ export const LEETCODE_RENAMES: Record<string, string> = {
 };
 
 const lcCacheFile = join(CACHE_DIR, "leetcode.json");
-const lcCache: Record<string, LeetcodeQuestion | null> =
-  !FRESH && existsSync(lcCacheFile) ? JSON.parse(readFileSync(lcCacheFile, "utf8")) : {};
+const readLcCache = (): Record<string, LeetcodeQuestion | null> => {
+  try {
+    return existsSync(lcCacheFile) ? JSON.parse(readFileSync(lcCacheFile, "utf8")) : {};
+  } catch {
+    return {}; // another builder was mid-write
+  }
+};
+const lcCache = FRESH ? {} : readLcCache();
 let lcLast = 0;
 
 export async function leetcode(slug: string): Promise<LeetcodeQuestion | null> {
@@ -140,7 +146,8 @@ export async function leetcode(slug: string): Promise<LeetcodeQuestion | null> {
   }
   lcLast = Date.now();
   lcCache[s] = q;
-  writeFileSync(lcCacheFile, JSON.stringify(lcCache));
+  // Builders may run side by side: merge with what is on disk instead of overwriting it.
+  writeFileSync(lcCacheFile, JSON.stringify({ ...readLcCache(), ...lcCache }));
   return q;
 }
 

@@ -16,7 +16,7 @@ export function useSheetProgress(sheetId: string) {
     (p: { url: string; title: string; difficulty?: string; tags?: string[] }, syncToTracker: boolean) => {
       const next = !done[p.url];
       setProgress((all) => ({ ...all, [sheetId]: { ...(all[sheetId] ?? {}), [p.url]: next } }));
-      recordActivity({ kind: next ? "sheet_tick" : "sheet_untick", ref: p.url, title: p.title, meta: { sheetId } });
+      recordActivity({ kind: next ? "sheet_tick" : "sheet_untick", ref: p.url, title: p.title, meta: { sheetId, ...(p.difficulty ? { difficulty: p.difficulty } : {}) } });
       if (!next || !syncToTracker) return;
       const q = newQuestion(p.url, { title: p.title, difficulty: p.difficulty, tags: p.tags }, "solved");
       if (!q) return;

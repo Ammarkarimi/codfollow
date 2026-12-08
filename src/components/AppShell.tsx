@@ -4,9 +4,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
-  BookOpenCheck, Building2, CalendarDays, Code2, Gauge, Layers, Library, Link2, Menu, Moon, Sun, Sunrise, Trophy, UsersRound, Users, X,
+  BookOpenCheck, Building2, CalendarDays, CalendarRange, Code2, Gauge, Layers, Library, Link2, Menu, Moon, Sun, Sunrise, Trophy, UsersRound, Users, X,
 } from "lucide-react";
 import { ActivitySync } from "./groups/ActivitySync";
+import { AchievementToast } from "./engagement/AchievementToast";
 
 const NAV_SECTIONS = [
   {
@@ -14,6 +15,7 @@ const NAV_SECTIONS = [
     items: [
       { href: "/today", label: "Today", icon: Sunrise },
       { href: "/dashboard", label: "Dashboard", icon: Gauge },
+      { href: "/review", label: "Year in review", icon: CalendarRange },
       { href: "/connect", label: "Connect profiles", icon: Link2 },
     ],
   },
@@ -91,6 +93,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen">
       <ActivitySync />
+      <AchievementToast />
       <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line bg-surface/90 px-4 backdrop-blur">
         {!isLanding && (
           <button className="btn !px-2 lg:hidden" aria-label="Open navigation" onClick={() => setOpen((o) => !o)}>
@@ -105,8 +108,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </Link>
         <div className="ml-auto flex items-center gap-2">
           {isLanding && (
-            <Link href="/dashboard" className="btn btn-primary">
-              Open dashboard
+            <Link href="/today" className="btn btn-primary">
+              Open app
             </Link>
           )}
           <ThemeToggle />

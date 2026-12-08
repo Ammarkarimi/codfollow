@@ -15,6 +15,7 @@ import {
   gfgCompanyUrl,
   interviewLinks,
   leetcodeCompanyUrl,
+  problemsLabel,
   sortCompanyProblems,
   type CompanyEntry,
   type CompanyProblem,
@@ -77,10 +78,10 @@ export function CompanyProblems({
         <ArrowLeft size={12} aria-hidden /> All companies
       </Link>
       <PageHeader
-        title={`${company.name} interview problems`}
+        title={problems.length || error ? `${company.name} interview problems` : `${company.name} interview preparation`}
         sub={
           problems.length
-            ? `${fmt(problems.length)} public problems tagged ${company.name} on GeeksforGeeks. Ticks are saved in this browser and added to your revision queue.`
+            ? `${problemsLabel(problems.length)} tagged ${company.name} on GeeksforGeeks. Ticks are saved in this browser and added to your revision queue.`
             : `Interview preparation links for ${company.name}.`
         }
       />
@@ -93,7 +94,7 @@ export function CompanyProblems({
         )}
         {company.lcSlug && company.lcCount ? (
           <a href={leetcodeCompanyUrl(company.lcSlug)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-ink hover:underline">
-            LeetCode: {fmt(company.lcCount)} problems (Premium) <ExternalLink size={11} aria-hidden />
+            LeetCode: {problemsLabel(company.lcCount)} (Premium) <ExternalLink size={11} aria-hidden />
           </a>
         ) : null}
         <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -116,7 +117,7 @@ export function CompanyProblems({
             {company.lcSlug && company.lcCount ? (
               <>
                 {" "}
-                LeetCode tags {fmt(company.lcCount)} problems with {company.name}, but that list needs LeetCode Premium:{" "}
+                LeetCode tags {problemsLabel(company.lcCount)} with {company.name}, but that list needs LeetCode Premium:{" "}
                 <a href={leetcodeCompanyUrl(company.lcSlug)} target="_blank" rel="noreferrer" className="text-accent hover:underline">
                   open it on LeetCode
                 </a>

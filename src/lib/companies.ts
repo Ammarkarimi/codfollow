@@ -208,6 +208,7 @@ export function relatedCompanies(problems: CompanyProblem[], dir: CompanyEntry[]
 /* ---------------------------------------------------------------- links out */
 
 export const leetcodeCompanyUrl = (slug: string) => `https://leetcode.com/company/${slug}/`;
+export const problemsLabel = (n: number) => `${n.toLocaleString("en-US")} ${n === 1 ? "problem" : "problems"}`;
 export const gfgCompanyUrl = (tag: string) =>
   `https://www.geeksforgeeks.org/explore?page=1&company=${encodeURIComponent(tag)}&sortBy=submissions`;
 

@@ -1359,6 +1359,12 @@
      ]
     },
     {
+     "title": "Course Schedule I",
+     "url": "https://takeuforward.org/practice/dsa/course-schedule-i",
+     "difficulty": "Hard",
+     "platform": "other"
+    },
+    {
      "title": "Course Schedule II",
      "url": "https://leetcode.com/problems/course-schedule-ii/",
      "difficulty": "Medium",

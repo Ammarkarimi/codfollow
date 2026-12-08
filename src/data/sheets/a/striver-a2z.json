@@ -414,6 +414,18 @@
      "platform": "other"
     },
     {
+     "title": "Reverse a String I",
+     "url": "https://takeuforward.org/practice/dsa/reverse-a-string-i",
+     "difficulty": "Easy",
+     "platform": "other"
+    },
+    {
+     "title": "Check if String is Palindrome or Not",
+     "url": "https://takeuforward.org/practice/dsa/check-if-string-is-palindrome-or-not-",
+     "difficulty": "Easy",
+     "platform": "other"
+    },
+    {
      "title": "Check if a Number is Prime or Not",
      "url": "https://takeuforward.org/practice/dsa/check-if-a-number-is-prime-or-not",
      "difficulty": "Medium",
@@ -541,6 +553,12 @@
       "Math",
       "Two Pointers"
      ]
+    },
+    {
+     "title": "Left Rotate Array by K Places",
+     "url": "https://takeuforward.org/practice/dsa/left-rotate-array",
+     "difficulty": "Medium",
+     "platform": "other"
     }
    ]
   },
@@ -844,6 +862,12 @@
      ]
     },
     {
+     "title": "Largest Subarray with Sum 0",
+     "url": "https://takeuforward.org/practice/dsa/largest-subarray-with-sum-0",
+     "difficulty": "Medium",
+     "platform": "other"
+    },
+    {
      "title": "Subarray Sum Equals K",
      "url": "https://leetcode.com/problems/subarray-sum-equals-k/",
      "difficulty": "Medium",
@@ -1066,6 +1090,12 @@
      "platform": "other"
     },
     {
+     "title": "Book Allocation Problem",
+     "url": "https://takeuforward.org/practice/dsa/book-allocation-problem",
+     "difficulty": "Hard",
+     "platform": "other"
+    },
+    {
      "title": "Find Peak Element",
      "url": "https://leetcode.com/problems/find-peak-element/",
      "difficulty": "Medium",
@@ -1101,6 +1131,12 @@
       "Array",
       "Binary Search"
      ]
+    },
+    {
+     "title": "Split array - largest sum",
+     "url": "https://takeuforward.org/practice/dsa/split-array---largest-sum",
+     "difficulty": "Hard",
+     "platform": "other"
     }
    ]
   },
@@ -1345,6 +1381,12 @@
       "Array",
       "Backtracking"
      ]
+    },
+    {
+     "title": "Subsets I",
+     "url": "https://takeuforward.org/practice/dsa/subsets-i",
+     "difficulty": "Medium",
+     "platform": "other"
     },
     {
      "title": "Subsets II",
@@ -1640,6 +1682,12 @@
       "Linked List",
       "Two Pointers"
      ]
+    },
+    {
+     "title": "Reverse a LL",
+     "url": "https://takeuforward.org/practice/dsa/reverse-a-ll",
+     "difficulty": "Medium",
+     "platform": "other"
     }
    ]
   },
@@ -1924,6 +1972,12 @@
       "Math",
       "Bit Manipulation"
      ]
+    },
+    {
+     "title": "Power Set Bit Manipulation",
+     "url": "https://takeuforward.org/practice/dsa/power-set-bit-manipulation",
+     "difficulty": "Medium",
+     "platform": "other"
     },
     {
      "title": "XOR of numbers in a given range",
@@ -2855,6 +2909,23 @@
    ]
   },
   {
+   "name": "Step 13: Binary Trees · Traversal in Constant Space",
+   "problems": [
+    {
+     "title": "Morris Inorder Traversal",
+     "url": "https://takeuforward.org/practice/dsa/morris-inorder-traversal-",
+     "difficulty": "Hard",
+     "platform": "other"
+    },
+    {
+     "title": "Morris Preorder Traversal",
+     "url": "https://takeuforward.org/practice/dsa/morris-preorder-traversal-",
+     "difficulty": "Hard",
+     "platform": "other"
+    }
+   ]
+  },
+  {
    "name": "Step 14: Binary Search Trees · Theory and Basics",
    "problems": [
     {
@@ -3103,6 +3174,12 @@
      "platform": "other"
     },
     {
+     "title": "Merge K sorted Lists",
+     "url": "https://takeuforward.org/practice/dsa/merge-k-sorted-lists",
+     "difficulty": "Hard",
+     "platform": "other"
+    },
+    {
      "title": "Rank Transform of an Array",
      "url": "https://leetcode.com/problems/rank-transform-of-an-array/",
      "difficulty": "Easy",
@@ -3347,6 +3424,12 @@
      "url": "https://takeuforward.org/practice/dsa/topological-sort-or-kahns-algorithm",
      "difficulty": "Medium",
      "platform": "other"
+    },
+    {
+     "title": "Detect a cycle in a directed graph",
+     "url": "https://takeuforward.org/practice/dsa/detect-a-cycle-in-a-directed-graph",
+     "difficulty": "Medium",
+     "platform": "other"
     }
    ]
   },
@@ -3364,6 +3447,12 @@
       "Graph Theory",
       "Topological Sort"
      ]
+    },
+    {
+     "title": "Course Schedule I",
+     "url": "https://takeuforward.org/practice/dsa/course-schedule-i",
+     "difficulty": "Hard",
+     "platform": "other"
     },
     {
      "title": "Course Schedule II",
@@ -4399,6 +4488,12 @@
      "title": "Prime factorisation of a Number",
      "url": "https://takeuforward.org/practice/dsa/prime-factorisation-of-a-number",
      "difficulty": "Medium",
+     "platform": "other"
+    },
+    {
+     "title": "Count primes in range L to R",
+     "url": "https://takeuforward.org/practice/dsa/count-primes-in-range-l-to-r",
+     "difficulty": "Hard",
      "platform": "other"
     }
    ]

@@ -215,6 +215,11 @@ export interface RawEntry {
   difficulty?: string;
   /** Section the entry belongs to. */
   section: string;
+  /**
+   * Used instead when the resolved problem is already in the sheet: e.g. takeuforward maps two
+   * distinct TUF problems to the same LeetCode problem, so the second keeps its TUF page.
+   */
+  fallback?: SheetProblem;
 }
 
 const PRACTICE_HOSTS = /(?:naukri\.com\/code360|codingninjas\.com\/(?:codestudio|studio)|interviewbit\.com\/problems|spoj\.com\/problems|codeforces\.com\/(?:problemset|contest)|hackerrank\.com\/challenges|hackerearth\.com\/(?:practice|problem)|codechef\.com\/problems|takeuforward\.org\/practice\/|atcoder\.jp\/contests\/[^/]+\/tasks)/i;
@@ -302,14 +307,18 @@ export const tidyTitle = (s: string) =>
 /** Groups resolved problems into sections (in first-seen order) and drops duplicate URLs. */
 export function assemble(
   meta: Omit<Sheet, "sections" | "category"> & { category?: string },
-  entries: { section: string; problem: ResolvedProblem }[],
+  entries: { section: string; problem: ResolvedProblem; fallback?: SheetProblem }[],
   report: Report,
 ): Sheet {
   const seen = new Map<string, string>();
   const sections = new Map<string, SheetProblem[]>();
-  for (const { section, problem } of entries) {
+  for (const { section, fallback, ...rest } of entries) {
+    let problem = rest.problem;
     const prev = seen.get(problem.url);
-    if (prev) {
+    if (prev && fallback && !seen.has(fallback.url)) {
+      report.note(`"${fallback.title}" (${section}) shares ${problem.url} with an entry in "${prev}": using ${fallback.url}`);
+      problem = { ...fallback, via: "fallback" };
+    } else if (prev) {
       report.note(`duplicate ${problem.url} ("${problem.title}") in "${section}", first listed in "${prev}": kept once`);
       continue;
     }
@@ -340,14 +349,14 @@ export function writeSheet(sheet: Sheet, report: Report, extra: Record<string, n
 
 /** Runs the resolver over entries with a progress line. */
 export async function resolveAll(entries: RawEntry[], report: Report) {
-  const out: { section: string; problem: ResolvedProblem }[] = [];
+  const out: { section: string; problem: ResolvedProblem; fallback?: SheetProblem }[] = [];
   const skipped: RawEntry[] = [];
   let i = 0;
   for (const e of entries) {
     i++;
     if (i % 50 === 0) console.log(`  [${report.sheetId}] ${i}/${entries.length}`);
     const p = await resolveEntry(e, report);
-    if (p) out.push({ section: e.section, problem: p });
+    if (p) out.push({ section: e.section, problem: p, fallback: e.fallback });
     else skipped.push(e);
   }
   for (const s of skipped) report.note(`skipped "${s.title}" (${s.section}): no practice problem behind ${s.links.join(", ") || "no link"}`);

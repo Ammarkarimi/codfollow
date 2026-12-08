@@ -1456,6 +1456,12 @@
    "name": "Graphs · Ordering & Connectivity",
    "problems": [
     {
+     "title": "Detect a cycle in a directed graph",
+     "url": "https://takeuforward.org/practice/dsa/detect-a-cycle-in-a-directed-graph",
+     "difficulty": "Medium",
+     "platform": "other"
+    },
+    {
      "title": "Topological sort or Kahn's algorithm",
      "url": "https://takeuforward.org/practice/dsa/topological-sort-or-kahns-algorithm",
      "difficulty": "Medium",
@@ -1977,6 +1983,12 @@
   {
    "name": "Bit Manipulation · Bit Manipulation",
    "problems": [
+    {
+     "title": "Power Set Bit Manipulation",
+     "url": "https://takeuforward.org/practice/dsa/power-set-bit-manipulation",
+     "difficulty": "Medium",
+     "platform": "other"
+    },
     {
      "title": "Single Number II",
      "url": "https://leetcode.com/problems/single-number-ii/",

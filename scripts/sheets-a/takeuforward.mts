@@ -106,11 +106,13 @@ async function build(def: TufSheet, practicePages: Set<string>) {
     }
     const tufUrl = tufPracticeUrl(n.slug);
     if (!practicePages.has(n.slug)) report.issue(`takeuforward practice page missing from sitemap: ${n.slug}`);
+    const difficulty = n.difficulty ? TUF_LEVEL[n.difficulty] : undefined;
     entries.push({
       title: n.label,
       links: [n.leetcode_link ?? "", tufUrl].filter(Boolean),
-      difficulty: n.difficulty ? TUF_LEVEL[n.difficulty] : undefined,
+      difficulty,
       section: path.join(" · "),
+      fallback: { title: n.label, url: tufUrl, difficulty, platform: "other" },
     });
   };
   tree.forEach((root, i) => {

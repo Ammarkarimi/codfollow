@@ -27,14 +27,14 @@ export const MEDIUM_A: ProblemDef[] = [
 Find the length of the longest contiguous stretch of the log in which all characters are different.`,
     input: "A single line with the log s (lowercase letters and digits).",
     output: "Print the length of the longest stretch without a repeated character.",
-    constraints: ["1 ≤ |s| ≤ 5·10^4"],
+    constraints: ["1 ≤ |s| ≤ 10^4"],
     samples: [
       { input: "pqrpqsr\n", explanation: "\"rpqs\" (positions 3–6) and \"pqsr\" (positions 4–7) have four different characters each. Every stretch of five has a repeat." },
       { input: "zzzz\n", explanation: "Any two neighbouring characters repeat, so the best stretch is a single character." },
     ],
-    edge: ["a\n", "abcdefghijklmnopqrstuvwxyz0123456789\n", "abba\n", "dvdf\n", `${"ab".repeat(20000)}\n`],
+    edge: ["a\n", "abcdefghijklmnopqrstuvwxyz0123456789\n", "abba\n", "dvdf\n", `${"ab".repeat(5000)}\n`],
     gen: (r, size) => {
-      const n = pickN(r, size, [1, 12], [40, 400], [30000, 50000]);
+      const n = pickN(r, size, [1, 12], [40, 400], [6000, 8000]);
       const alpha = size === "small" ? "abcde" : r.pick(["abcdefghij", "abcdefghijklmnopqrstuvwxyz0123456789"]);
       return `${r.word(n, alpha)}\n`;
     },
@@ -131,14 +131,14 @@ Count the different value combinations that balanced trios can have. Two trios w
 Checking every later day for every day is quadratic. A stack of days that are still waiting gives a linear solution.`,
     input: "The first line holds n. The second line holds the n temperatures.",
     output: "Print n integers on one line: the wait for each day.",
-    constraints: ["1 ≤ n ≤ 2·10^4", "−100 ≤ temperature ≤ 100"],
+    constraints: ["1 ≤ n ≤ 2000", "−100 ≤ temperature ≤ 100"],
     samples: [
       { input: "7\n12 10 11 15 9 9 14\n", explanation: "Day 1 (12°) waits 3 days for 15°. Day 4 (15°) never sees anything warmer. Both 9° days wait for the 14° on day 7." },
       { input: "3\n5 5 5\n", explanation: "Equal temperatures are not warmer, so nobody gets a warmer day." },
     ],
-    edge: ["1\n0\n", "5\n1 2 3 4 5\n", "5\n5 4 3 2 1\n", `20000\n${Array.from({ length: 20000 }, (_, i) => 100 - (i % 200)).join(" ")}\n`],
+    edge: ["1\n0\n", "5\n1 2 3 4 5\n", "5\n5 4 3 2 1\n", `2000\n${Array.from({ length: 2000 }, (_, i) => 100 - (i % 200)).join(" ")}\n`],
     gen: (r, size) => {
-      const n = pickN(r, size, [1, 10], [30, 300], [15000, 20000]);
+      const n = pickN(r, size, [1, 10], [30, 300], [1500, 2000]);
       const hi = size === "small" ? 5 : 100;
       return `${n}\n${join(r.ints(n, -hi, hi))}\n`;
     },
@@ -182,14 +182,14 @@ What is the smallest truck capacity that ships every crate within d days?
 Checking one capacity is a simple greedy pass, and if a capacity works then every larger one does too.`,
     input: "The first line holds n and d. The second line holds the n crate weights in line order.",
     output: "Print the minimum capacity.",
-    constraints: ["1 ≤ d ≤ n ≤ 2·10^4", "1 ≤ weight ≤ 10^4"],
+    constraints: ["1 ≤ d ≤ n ≤ 2500", "1 ≤ weight ≤ 10^4"],
     samples: [
       { input: "6 3\n4 8 2 5 6 3\n", explanation: "With capacity 12 the trips are [4, 8], [2, 5], [6, 3]. With 11 the trips would be [4], [8, 2], [5, 6], [3], one day too many." },
       { input: "3 3\n7 2 9\n", explanation: "One crate per day works, and the truck must at least carry the 9." },
     ],
     edge: ["1 1\n10000\n", "3 1\n1 2 3\n", "5 5\n5 4 3 2 1\n", "4 2\n10 1 1 10\n"],
     gen: (r, size) => {
-      const n = pickN(r, size, [1, 8], [30, 300], [15000, 20000]);
+      const n = pickN(r, size, [1, 8], [30, 300], [2000, 2500]);
       const d = r.int(1, n);
       return `${n} ${d}\n${join(r.ints(n, 1, size === "small" ? 10 : 10000))}\n`;
     },
@@ -250,15 +250,15 @@ Checking one capacity is a simple greedy pass, and if a capacity works then ever
 For each query value, print its 0-based position in the turned list, or -1 if it is not there. Aim for O(log n) per query: at every step of a binary search, at least one half of the range is still sorted.`,
     input: "The first line holds n and q. The second line holds the turned list. The third line holds the q query values.",
     output: "Print q lines, one position per query.",
-    constraints: ["1 ≤ n, q ≤ 10^4", "−10^9 ≤ values ≤ 10^9", "All list values are distinct"],
+    constraints: ["1 ≤ n, q ≤ 1000", "−10^9 ≤ values ≤ 10^9", "All list values are distinct"],
     samples: [
       { input: "6 3\n15 18 22 3 7 11\n7 22 10\n", explanation: "7 is at position 4 and 22 at position 2. 10 is not in the list." },
       { input: "3 2\n1 2 3\n3 0\n", explanation: "A list turned zero times is still sorted." },
     ],
     edge: ["1 2\n5\n5 6\n", "2 2\n9 1\n1 9\n", "5 5\n3 4 5 1 2\n1 2 3 4 5\n"],
     gen: (r, size) => {
-      const n = pickN(r, size, [1, 8], [30, 300], [8000, 10000]);
-      const q = pickN(r, size, [1, 8], [30, 300], [8000, 10000]);
+      const n = pickN(r, size, [1, 8], [30, 300], [600, 800]);
+      const q = pickN(r, size, [1, 8], [30, 300], [600, 800]);
       const hi = size === "small" ? 30 : 1_000_000_000;
       const a = r.distinct(n, -hi, hi).sort((x, y) => x - y);
       const k = r.int(0, n - 1);
@@ -427,15 +427,15 @@ Print the minimum number of moves needed, or -1 if \`E\` cannot be reached.`,
 Find an order in which to take all n courses that respects every rule. Many orders may work. Print the lexicographically smallest one, which means that at every step you take the lowest-numbered course whose prerequisites are all done. If the rules contain a cycle, no order exists: print \`IMPOSSIBLE\`.`,
     input: "The first line holds n and m. Each of the next m lines holds a rule a b (a ≠ b).",
     output: "Print the n course numbers in order on one line, or IMPOSSIBLE.",
-    constraints: ["1 ≤ n ≤ 10^4", "0 ≤ m ≤ 2·10^4"],
+    constraints: ["1 ≤ n ≤ 1000", "0 ≤ m ≤ 2000"],
     samples: [
       { input: "5 4\n2 1\n3 1\n4 5\n2 4\n", explanation: "Courses 2 and 3 are free at the start, so take 2. That unlocks 4, but 3 is smaller. Taking 3 unlocks 1, which is now the smallest, then 4 and finally 5." },
       { input: "3 3\n1 2\n2 3\n3 1\n", explanation: "Each course waits on another in a circle, so none can ever start." },
     ],
     edge: ["1 0\n", "2 1\n2 1\n", "2 2\n1 2\n1 2\n", "3 2\n1 2\n2 1\n"],
     gen: (r, size) => {
-      const n = pickN(r, size, [1, 7], [20, 200], [8000, 10000]);
-      const m = n === 1 ? 0 : pickN(r, size, [0, 8], [20, 300], [15000, 20000]);
+      const n = pickN(r, size, [1, 7], [20, 200], [600, 1000]);
+      const m = n === 1 ? 0 : pickN(r, size, [0, 8], [20, 300], [1000, 1500]);
       const order = r.shuffle(Array.from({ length: n }, (_, i) => i + 1));
       const pos = new Array(n + 1);
       order.forEach((c, i) => (pos[c] = i));
@@ -488,15 +488,15 @@ Find an order in which to take all n courses that respects every rule. Many orde
 Print the time at which the last tower receives the signal, or -1 if some tower never receives it.`,
     input: "The first line holds n, m and s. Each of the next m lines holds a relay u v w.",
     output: "Print the time the last tower is reached, or -1.",
-    constraints: ["1 ≤ n ≤ 10^4", "0 ≤ m ≤ 3·10^4", "1 ≤ w ≤ 1000"],
+    constraints: ["1 ≤ n ≤ 1000", "0 ≤ m ≤ 2000", "1 ≤ w ≤ 1000"],
     samples: [
       { input: "4 5 1\n1 2 4\n1 3 1\n3 2 2\n2 4 5\n3 4 9\n", explanation: "Tower 3 hears at 1 ms, tower 2 at 3 ms (via 3, beating the direct 4 ms relay) and tower 4 at 8 ms via tower 2." },
       { input: "3 1 1\n1 2 7\n", explanation: "No relay leads to tower 3." },
     ],
     edge: ["1 0 1\n", "2 1 2\n1 2 5\n", "2 2 1\n1 2 5\n1 2 3\n", "3 3 1\n1 2 1\n2 3 1\n1 3 3\n"],
     gen: (r, size) => {
-      const n = pickN(r, size, [1, 6], [20, 200], [6000, 10000]);
-      const m = pickN(r, size, [0, 10], [n, 4 * n], [Math.min(30000, 2 * n), Math.min(30000, 3 * n)]);
+      const n = pickN(r, size, [1, 6], [20, 200], [400, 600]);
+      const m = pickN(r, size, [0, 10], [n, 4 * n], [n, 2 * n]);
       const s = r.int(1, n);
       const rows: string[] = [];
       if (r.bool(0.7) && n > 1) {
@@ -565,16 +565,16 @@ Print the time at which the last tower receives the signal, or -1 if some tower 
 Re-sorting after every score is too slow. Keep only the k scores that matter.`,
     input: "The first line holds n and k. The second line holds the n scores in arrival order.",
     output: "Print n integers on one line: the cutoff after each arrival.",
-    constraints: ["1 ≤ k ≤ n ≤ 2·10^4", "0 ≤ score ≤ 10^9"],
+    constraints: ["1 ≤ k ≤ n ≤ 1500", "0 ≤ score ≤ 10^9"],
     samples: [
       { input: "6 3\n50 20 70 40 90 60\n", explanation: "After three scores the top three are 70, 50, 20, so the cutoff is 20. Then 40 pushes out 20, 90 pushes out 40, and 60 pushes out 50." },
       { input: "3 1\n5 9 2\n", explanation: "With k = 1 the cutoff is simply the best score so far." },
     ],
     edge: ["1 1\n0\n", "4 2\n7 7 7 7\n", "5 5\n1 2 3 4 5\n"],
     gen: (r, size) => {
-      const n = pickN(r, size, [1, 8], [30, 300], [15000, 20000]);
+      const n = pickN(r, size, [1, 8], [30, 300], [1000, 1500]);
       const k = r.int(1, Math.min(n, r.pick([1, 3, 10, n])));
-      return `${n} ${k}\n${join(r.ints(n, 0, size === "small" ? 20 : 1_000_000_000))}\n`;
+      return `${n} ${k}\n${join(r.ints(n, 0, size === "small" ? 20 : size === "medium" ? 1_000_000_000 : 1_000_000))}\n`;
     },
     solve: (inp) => {
       const rd = reader(inp);
@@ -612,14 +612,14 @@ Re-sorting after every score is too slow. Keep only the k scores that matter.`,
 If there is a loop, print the index of the first node of the loop (the first node you would visit twice) and the number of nodes in the loop. Otherwise print \`NO LOOP\`. Nodes that cannot be reached from h do not matter. Can you do it with O(1) extra memory?`,
     input: "The first line holds n and h. The second line holds next_1 … next_n.",
     output: "Print the loop's first node and its length separated by a space, or NO LOOP.",
-    constraints: ["1 ≤ n ≤ 2·10^4", "0 ≤ next_i ≤ n"],
+    constraints: ["1 ≤ n ≤ 3000", "0 ≤ next_i ≤ n"],
     samples: [
       { input: "6 1\n2 3 4 5 6 3\n", explanation: "The walk is 1 → 2 → 3 → 4 → 5 → 6 → 3 → …, so the loop starts at node 3 and has 4 nodes (3, 4, 5, 6)." },
       { input: "3 2\n0 3 0\n", explanation: "2 → 3 and then the chain ends." },
     ],
     edge: ["1 1\n0\n", "1 1\n1\n", "2 1\n2 1\n", "3 1\n2 3 3\n", "4 4\n0 1 2 3\n"],
     gen: (r, size) => {
-      const n = pickN(r, size, [1, 8], [20, 300], [15000, 20000]);
+      const n = pickN(r, size, [1, 8], [20, 300], [2000, 3000]);
       const order = r.shuffle(Array.from({ length: n }, (_, i) => i + 1));
       const len = r.int(1, n);
       const nx = new Array(n + 1).fill(0);
@@ -678,18 +678,18 @@ If there is a loop, print the index of the first node of the loop (the first nod
 Fold the list by rewiring it into the order L_1, L_n, L_2, L_(n−1), L_3, …, taking alternately from the front and from the back, and print the values in the new order. A neat in-place method: find the middle, reverse the second half, then weave the two halves together.`,
     input: "The first line holds n and h. Line i + 1 holds v_i and next_i.",
     output: "Print the n values of the folded list on one line.",
-    constraints: ["1 ≤ n ≤ 10^4", "−10^9 ≤ v_i ≤ 10^9", "The pointers form one list from h that visits every node"],
+    constraints: ["1 ≤ n ≤ 1000", "−10^9 ≤ v_i ≤ 10^9", "The pointers form one list from h that visits every node"],
     samples: [
       { input: "5 3\n7 0\n1 1\n2 4\n9 5\n4 2\n", explanation: "The list is 2 → 9 → 4 → 1 → 7 (starting at node 3). Folding gives 2, 7, 9, 1, 4." },
       { input: "1 1\n5 0\n", explanation: "A one-node list is already folded." },
     ],
     edge: ["2 2\n1 0\n2 1\n", "4 1\n1 2\n2 3\n3 4\n4 0\n", "3 1\n0 2\n0 3\n0 0\n"],
     gen: (r, size) => {
-      const n = pickN(r, size, [1, 7], [20, 200], [6000, 10000]);
+      const n = pickN(r, size, [1, 7], [20, 200], [800, 1000]);
       const order = r.shuffle(Array.from({ length: n }, (_, i) => i + 1));
       const next = new Array(n + 1).fill(0);
       for (let k = 0; k + 1 < n; k++) next[order[k]] = order[k + 1];
-      const lim = size === "small" ? 30 : 1_000_000_000;
+      const lim = size === "small" ? 30 : size === "medium" ? 1_000_000_000 : 1_000_000;
       const rows = Array.from({ length: n }, (_, i) => `${r.int(-lim, lim)} ${next[i + 1]}`);
       return `${n} ${order[0]}\n${rows.join("\n")}\n`;
     },

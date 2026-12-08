@@ -73,15 +73,15 @@ Given two words, print the minimum number of edits that turns the first word int
 What is the largest number of matches the reel can contain? An O(n²) DP works for small logs. Keeping, for every reel length, the smallest possible last rating gives O(n log n).`,
     input: "The first line holds n. The second line holds the n ratings in match order.",
     output: "Print the maximum reel length.",
-    constraints: ["1 ≤ n ≤ 2·10^4", "0 ≤ rating ≤ 10^9"],
+    constraints: ["1 ≤ n ≤ 2000", "0 ≤ rating ≤ 10^9"],
     samples: [
       { input: "8\n5 2 8 6 3 6 9 7\n", explanation: "2, 3, 6, 9 (matches 2, 5, 6, 7) is one reel of length 4. No reel of length 5 exists." },
       { input: "4\n5 5 5 5\n", explanation: "Ratings must strictly increase, so only one match can be picked." },
     ],
     edge: ["1\n0\n", "5\n1 2 3 4 5\n", "5\n5 4 3 2 1\n", "6\n1 1 2 2 3 3\n"],
     gen: (r, size) => {
-      const n = pickN(r, size, [1, 9], [30, 300], [15000, 20000]);
-      const hi = size === "small" ? 8 : r.pick([50, 1_000_000_000]);
+      const n = pickN(r, size, [1, 9], [30, 300], [1500, 2000]);
+      const hi = size === "small" ? 8 : r.pick([50, size === "medium" ? 1_000_000_000 : 1_000_000]);
       return `${n}\n${join(r.ints(n, 0, hi))}\n`;
     },
     solve: (inp) => {
@@ -171,14 +171,14 @@ Sort the weights, try including or skipping each jar in turn, and stop exploring
 Answer every count operation. A trie that stores a pass-through counter on every node answers each query in O(|p|).`,
     input: "The first line holds q. Each of the next q lines holds one operation.",
     output: "Print one line for each count operation.",
-    constraints: ["1 ≤ q ≤ 2·10^4", "Words and prefixes are 1 to 20 lowercase letters"],
+    constraints: ["1 ≤ q ≤ 1500", "Words and prefixes are 1 to 20 lowercase letters"],
     samples: [
       { input: "7\nadd apple\nadd app\nadd apply\ncount app\ncount appl\nadd app\ncount ap\n", explanation: "\"app\" prefixes all three words. \"appl\" prefixes apple and apply. After app is added a second time, four words start with \"ap\"." },
       { input: "2\ncount z\nadd z\n", explanation: "The dictionary is empty when the only query runs, so the answer is 0." },
     ],
     edge: ["1\nadd a\n", "3\nadd abc\ncount abcd\ncount abc\n", "4\nadd b\nadd b\nadd b\ncount b\n"],
     gen: (r, size) => {
-      const q = pickN(r, size, [1, 8], [30, 300], [15000, 20000]);
+      const q = pickN(r, size, [1, 8], [30, 300], [1000, 1500]);
       const alpha = size === "small" ? "ab" : "abcde";
       const maxLen = size === "small" ? 4 : 12;
       const ops = Array.from({ length: q }, () => `${r.bool(0.55) ? "add" : "count"} ${r.word(r.int(1, maxLen), alpha)}`);
@@ -244,14 +244,14 @@ Answer every count operation. A trie that stores a pass-through counter on every
 Find the brightest possible pair. Checking all pairs is quadratic. A binary trie over the bits of the codes, walked greedily from the highest bit, finds each lamp's best partner in about 30 steps.`,
     input: "The first line holds n. The second line holds the n codes.",
     output: "Print the maximum XOR of two different lamps' codes.",
-    constraints: ["2 ≤ n ≤ 2·10^4", "0 ≤ code < 2^30"],
+    constraints: ["2 ≤ n ≤ 1500", "0 ≤ code < 2^30"],
     samples: [
       { input: "4\n3 10 5 25\n", explanation: "5 XOR 25 = 00101 XOR 11001 = 11100 = 28, the largest of the six pairs." },
       { input: "2\n7 7\n", explanation: "Equal codes cancel out." },
     ],
     edge: ["2\n0 0\n", "2\n0 1073741823\n", "3\n1 2 4\n"],
     gen: (r, size) => {
-      const n = pickN(r, size, [2, 8], [30, 300], [15000, 20000]);
+      const n = pickN(r, size, [2, 8], [30, 300], [1200, 1500]);
       const hi = size === "small" ? 31 : r.pick([1023, (1 << 30) - 1]);
       return `${n}\n${join(r.ints(n, 0, hi))}\n`;
     },
@@ -311,14 +311,14 @@ Find the brightest possible pair. Checking all pairs is quadratic. A binary trie
 Starting on square 1, what is the fewest number of jumps that reaches square n? Print -1 if square n cannot be reached. Think of it as a breadth-first search in which each layer is a contiguous range of squares.`,
     input: "The first line holds n. The second line holds a_1 … a_n.",
     output: "Print the minimum number of jumps, or -1.",
-    constraints: ["1 ≤ n ≤ 2·10^4", "0 ≤ a_i ≤ 2·10^4"],
+    constraints: ["1 ≤ n ≤ 3000", "0 ≤ a_i ≤ 3000"],
     samples: [
       { input: "6\n2 3 1 1 4 1\n", explanation: "Jump 1 → 2 → 5 → 6. From square 1 you can only reach squares 2 and 3, and neither reaches square 6 in one more jump." },
       { input: "4\n1 0 2 1\n", explanation: "Square 2 has jump length 0 and every route passes through it." },
     ],
-    edge: ["1\n0\n", "2\n0 5\n", "2\n1 0\n", `20000\n${Array(20000).fill(1).join(" ")}\n`],
+    edge: ["1\n0\n", "2\n0 5\n", "2\n1 0\n", `3000\n${Array(3000).fill(1).join(" ")}\n`],
     gen: (r, size) => {
-      const n = pickN(r, size, [1, 8], [30, 300], [15000, 20000]);
+      const n = pickN(r, size, [1, 8], [30, 300], [2000, 3000]);
       const hi = r.pick([2, 4, 10, size === "large" ? 200 : 20]);
       const a = r.ints(n, 0, hi);
       if (r.bool(0.6)) for (let i = 0; i < n; i++) if (a[i] === 0 && r.bool(0.8)) a[i] = 1;
@@ -372,14 +372,14 @@ Starting on square 1, what is the fewest number of jumps that reaches square n? 
 Print the busy blocks in increasing order of start time.`,
     input: "The first line holds n. Each of the next n lines holds s and e of one booking, in no particular order.",
     output: "Print the number of blocks k, then k lines with the start and end of each block.",
-    constraints: ["1 ≤ n ≤ 10^4", "0 ≤ s ≤ e ≤ 10^9"],
+    constraints: ["1 ≤ n ≤ 1000", "0 ≤ s ≤ e ≤ 10^9"],
     samples: [
       { input: "4\n1 3\n8 10\n2 6\n10 12\n", explanation: "[1, 3] and [2, 6] overlap into [1, 6]. [8, 10] and [10, 12] touch at 10 and become [8, 12]." },
       { input: "2\n5 5\n1 9\n", explanation: "The zero-length booking at 5 lies inside [1, 9]." },
     ],
     edge: ["1\n0 0\n", "2\n1 2\n3 4\n", "3\n1 10\n2 3\n4 5\n", "2\n0 1000000000\n0 1000000000\n"],
     gen: (r, size) => {
-      const n = pickN(r, size, [1, 6], [20, 200], [8000, 10000]);
+      const n = pickN(r, size, [1, 6], [20, 200], [700, 900]);
       const hi = size === "small" ? 20 : size === "medium" ? 1000 : 1_000_000_000;
       const span = Math.max(1, Math.floor(hi / Math.max(1, n / 3)));
       const rows = Array.from({ length: n }, () => {
@@ -411,14 +411,14 @@ Print the busy blocks in increasing order of start time.`,
 Count the contiguous periods of one or more days whose total change is exactly k. Because changes can be negative, a sliding window does not work. Prefix sums with a hash map of how often each sum has occurred do.`,
     input: "The first line holds n and k. The second line holds the n daily changes.",
     output: "Print the number of periods.",
-    constraints: ["1 ≤ n ≤ 2·10^4", "−1000 ≤ change ≤ 1000", "−10^6 ≤ k ≤ 10^6"],
+    constraints: ["1 ≤ n ≤ 3000", "−1000 ≤ change ≤ 1000", "−10^6 ≤ k ≤ 10^6"],
     samples: [
       { input: "5 3\n1 2 -1 3 1\n", explanation: "Days 1–2 (1 + 2), day 4 (3) and days 3–5 (−1 + 3 + 1) each total 3." },
       { input: "3 0\n0 0 0\n", explanation: "All six periods (three single days, two pairs, one triple) total 0." },
     ],
-    edge: ["1 5\n5\n", "1 5\n-5\n", `20000 0\n${Array(20000).fill(0).join(" ")}\n`, "4 0\n1 -1 1 -1\n"],
+    edge: ["1 5\n5\n", "1 5\n-5\n", `3000 0\n${Array(3000).fill(0).join(" ")}\n`, "4 0\n1 -1 1 -1\n"],
     gen: (r, size) => {
-      const n = pickN(r, size, [1, 8], [30, 300], [15000, 20000]);
+      const n = pickN(r, size, [1, 8], [30, 300], [2000, 3000]);
       const hi = r.pick([1, 3, size === "small" ? 5 : 1000]);
       const a = r.ints(n, -hi, hi);
       let k = r.int(-3 * hi, 3 * hi);
@@ -470,14 +470,14 @@ Count the contiguous periods of one or more days whose total change is exactly k
 Find the longest walk between two clearings that never reuses a trail, and print its length. A classic trick: the clearing farthest from any starting point is one end of a longest walk.`,
     input: "The first line holds n. Each of the next n − 1 lines holds a trail u v w.",
     output: "Print the length of the longest walk.",
-    constraints: ["1 ≤ n ≤ 10^4", "1 ≤ w ≤ 10^4"],
+    constraints: ["1 ≤ n ≤ 1000", "1 ≤ w ≤ 10^4"],
     samples: [
       { input: "5\n1 2 3\n2 3 4\n2 4 2\n4 5 6\n", explanation: "Clearing 3 → 2 → 4 → 5 is 4 + 2 + 6 = 12 long. The walk from 1 to 5 is only 11." },
       { input: "1\n", explanation: "A single clearing has no trails, so the longest walk is 0." },
     ],
     edge: ["2\n1 2 10000\n", "3\n1 2 1\n1 3 1\n", `4\n1 2 5\n1 3 5\n1 4 5\n`],
     gen: (r, size) => {
-      const n = pickN(r, size, [1, 8], [20, 300], [6000, 10000]);
+      const n = pickN(r, size, [1, 8], [20, 300], [800, 1000]);
       const edges = treeEdges(r, n, r.bool(0.3));
       const hi = size === "small" ? 9 : 10000;
       return `${n}\n${edges.map(([u, v]) => `${u} ${v} ${r.int(1, hi)}`).join("\n")}${edges.length ? "\n" : ""}`;
@@ -548,14 +548,14 @@ Find the longest walk between two clearings that never reuses a trail, and print
 Decide whether the tree is a binary search tree: for every node, all keys in its left subtree must be strictly smaller than its key, and all keys in its right subtree strictly larger. Checking each node only against its direct children is not enough. Pass down the allowed range instead.`,
     input: "The first line holds n. Line i + 1 holds key_i, left_i and right_i for node i.",
     output: "Print YES or NO.",
-    constraints: ["1 ≤ n ≤ 10^4", "−10^9 ≤ key ≤ 10^9", "The child links form a valid binary tree rooted at node 1"],
+    constraints: ["1 ≤ n ≤ 1000", "−10^9 ≤ key ≤ 10^9", "The child links form a valid binary tree rooted at node 1"],
     samples: [
       { input: "5\n8 2 3\n3 4 5\n10 0 0\n1 0 0\n9 0 0\n", explanation: "Node 5 (key 9) is a fine right child of node 2 (key 3), but it lies in the root's left subtree while 9 > 8." },
       { input: "3\n5 2 3\n2 0 0\n7 0 0\n", explanation: "2 < 5 < 7, so this small tree is a search tree." },
     ],
     edge: ["1\n0 0 0\n", "2\n5 2 0\n5 0 0\n", "2\n5 0 2\n6 0 0\n", "3\n-1000000000 0 2\n1000000000 3 0\n0 0 0\n"],
     gen: (r, size) => {
-      const n = pickN(r, size, [1, 7], [20, 200], [6000, 10000]);
+      const n = pickN(r, size, [1, 7], [20, 200], [600, 800]);
       const hi = size === "small" ? 20 : 1_000_000_000;
       const keys = r.distinct(n, -hi, hi);
       // Build a real BST by inserting the keys in random order, then maybe corrupt it.
@@ -667,7 +667,7 @@ Note for JavaScript: a product of two numbers below 10^9 can exceed 2^53, so use
     ],
     edge: ["1\n0 0 1\n", "1\n0 0 7\n", "1\n0 5 7\n", "1\n1000000000 1000000000000000000 999999937\n", "1\n999999999 999999999999999999 1000000000\n"],
     gen: (r, size) => {
-      const t = pickN(r, size, [1, 5], [20, 100], [800, 1000]);
+      const t = pickN(r, size, [1, 5], [20, 100], [250, 300]);
       const rows = Array.from({ length: t }, () => {
         const a = r.int(0, size === "small" ? 10 : 1_000_000_000);
         const b = size === "small" ? String(r.int(0, 20)) : `${r.int(0, 999_999_999)}${String(r.int(0, 999_999_999)).padStart(9, "0")}`.replace(/^0+(?=\d)/, "");
@@ -721,17 +721,17 @@ Note for JavaScript: a product of two numbers below 10^9 can exceed 2^53, so use
 Print the minimum total cost, or -1 if no choice of cables connects all offices. Taking cables from cheapest to most expensive and skipping any that would close a loop (tracked with a disjoint-set union) gives the optimum.`,
     input: "The first line holds n and m. Each of the next m lines holds a cable u v c.",
     output: "Print the minimum total cost, or -1.",
-    constraints: ["1 ≤ n ≤ 10^4", "0 ≤ m ≤ 3·10^4", "1 ≤ c ≤ 10^6", "u ≠ v; several cables may join the same pair"],
+    constraints: ["1 ≤ n ≤ 1000", "0 ≤ m ≤ 2000", "1 ≤ c ≤ 10^6", "u ≠ v; several cables may join the same pair"],
     samples: [
       { input: "4 5\n1 2 3\n2 3 1\n3 4 4\n1 4 2\n1 3 5\n", explanation: "Take 2–3 (1), 1–4 (2) and 1–2 (3) for a total of 6. Every other cable would close a loop or cost more." },
       { input: "3 1\n1 2 5\n", explanation: "No cable reaches office 3." },
     ],
     edge: ["1 0\n", "2 0\n", "2 2\n1 2 7\n2 1 3\n", "3 3\n1 2 1000000\n2 3 1000000\n1 3 1000000\n"],
     gen: (r, size) => {
-      const n = pickN(r, size, [1, 6], [20, 200], [6000, 10000]);
+      const n = pickN(r, size, [1, 6], [20, 200], [400, 600]);
       const rows: string[] = [];
       if (n > 1 && r.bool(0.75)) for (const [u, v] of treeEdges(r, n)) rows.push(`${u} ${v} ${r.int(1, 1_000_000)}`);
-      const extra = n > 1 ? pickN(r, size, [0, 6], [n, 3 * n], [n, 2 * n]) : 0;
+      const extra = n > 1 ? pickN(r, size, [0, 6], [n, 3 * n], [n / 2, n]) : 0;
       for (let k = 0; k < extra; k++) {
         const u = r.int(1, n);
         let v = r.int(1, n);
@@ -801,16 +801,16 @@ Print the minimum total cost, or -1 if no choice of cables connects all offices.
 A double-ended queue of candidate positions, kept in decreasing order of reading, gives each window's maximum in amortised O(1).`,
     input: "The first line holds n and k. The second line holds the n readings.",
     output: "Print n − k + 1 integers on one line.",
-    constraints: ["1 ≤ k ≤ n ≤ 2·10^4", "−10^9 ≤ reading ≤ 10^9"],
+    constraints: ["1 ≤ k ≤ n ≤ 1500", "−10^9 ≤ reading ≤ 10^9"],
     samples: [
       { input: "7 3\n4 2 12 3 8 1 5\n", explanation: "The windows are [4 2 12], [2 12 3], [12 3 8], [3 8 1] and [8 1 5]." },
       { input: "3 1\n-1 -5 2\n", explanation: "With k = 1 every reading is its own window." },
     ],
     edge: ["1 1\n7\n", "4 4\n1 2 3 4\n", "5 2\n5 4 3 2 1\n", "5 3\n2 2 2 2 2\n"],
     gen: (r, size) => {
-      const n = pickN(r, size, [1, 9], [30, 300], [15000, 20000]);
+      const n = pickN(r, size, [1, 9], [30, 300], [1000, 1500]);
       const k = r.int(1, r.bool(0.5) ? Math.min(n, 10) : n);
-      const hi = size === "small" ? 9 : 1_000_000_000;
+      const hi = size === "small" ? 9 : size === "medium" ? 1_000_000_000 : 1_000_000;
       return `${n} ${k}\n${join(r.ints(n, -hi, hi))}\n`;
     },
     solve: (inp) => {

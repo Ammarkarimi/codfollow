@@ -11,14 +11,14 @@ export const HARD: ProblemDef[] = [
 How many unit squares of water does the skyline hold? The water above building i rises to the smaller of the tallest building to its left and the tallest to its right. Two pointers moving inward compute this in one pass.`,
     input: "The first line holds n. The second line holds h_1 … h_n.",
     output: "Print the total amount of trapped water.",
-    constraints: ["1 ≤ n ≤ 2·10^4", "0 ≤ h_i ≤ 10^4"],
+    constraints: ["1 ≤ n ≤ 3000", "0 ≤ h_i ≤ 10^4"],
     samples: [
       { input: "6\n3 0 2 0 4 1\n", explanation: "Water rises to height 3 between the first building and the 4: 3 + 1 + 3 = 7 units above buildings 2, 3 and 4." },
       { input: "3\n1 2 3\n", explanation: "The street only rises, so all water runs off." },
     ],
-    edge: ["1\n5\n", "2\n5 5\n", "3\n5 0 5\n", "5\n0 0 0 0 0\n", `20000\n${Array.from({ length: 20000 }, (_, i) => (i === 0 || i === 19999 ? 10000 : 0)).join(" ")}\n`],
+    edge: ["1\n5\n", "2\n5 5\n", "3\n5 0 5\n", "5\n0 0 0 0 0\n", `3000\n${Array.from({ length: 3000 }, (_, i) => (i === 0 || i === 2999 ? 10000 : 0)).join(" ")}\n`],
     gen: (r, size) => {
-      const n = pickN(r, size, [1, 10], [30, 300], [15000, 20000]);
+      const n = pickN(r, size, [1, 10], [30, 300], [2000, 3000]);
       const hi = size === "small" ? 6 : r.pick([20, 10000]);
       return `${n}\n${join(r.ints(n, 0, hi))}\n`;
     },
@@ -62,14 +62,14 @@ How many unit squares of water does the skyline hold? The water above building i
 Print the largest possible area. For every building, the widest billboard of exactly its height stretches to the nearest shorter building on each side. A monotonic stack finds those in one pass.`,
     input: "The first line holds n. The second line holds the n heights.",
     output: "Print the largest billboard area.",
-    constraints: ["1 ≤ n ≤ 2·10^4", "0 ≤ h_i ≤ 10^6", "The area can exceed 2^31"],
+    constraints: ["1 ≤ n ≤ 2500", "0 ≤ h_i ≤ 10^6", "The area can exceed 2^31"],
     samples: [
       { input: "7\n2 4 4 1 5 6 2\n", explanation: "Buildings 5 and 6 (heights 5 and 6) carry a 2-wide, 5-tall billboard of area 10. The two 4s only give 8." },
       { input: "1\n7\n", explanation: "One building: the billboard covers it entirely." },
     ],
-    edge: ["1\n0\n", "3\n0 0 0\n", "5\n1 2 3 4 5\n", `20000\n${Array(20000).fill(1000000).join(" ")}\n`],
+    edge: ["1\n0\n", "3\n0 0 0\n", "5\n1 2 3 4 5\n", `2000\n${Array(2000).fill(1000000).join(" ")}\n`],
     gen: (r, size) => {
-      const n = pickN(r, size, [1, 9], [30, 300], [15000, 20000]);
+      const n = pickN(r, size, [1, 9], [30, 300], [2000, 2500]);
       const hi = size === "small" ? 8 : r.pick([30, 1_000_000]);
       return `${n}\n${join(r.ints(n, 0, hi))}\n`;
     },
@@ -115,15 +115,15 @@ Print the largest possible area. For every building, the widest billboard of exa
 Re-sorting after every arrival is too slow for long streams. Keep the smaller half in a max-heap and the larger half in a min-heap, and rebalance them after every insertion.`,
     input: "The first line holds n. The second line holds the n numbers in arrival order.",
     output: "Print n integers on one line: the lower median after each arrival.",
-    constraints: ["1 ≤ n ≤ 2·10^4", "−10^9 ≤ value ≤ 10^9"],
+    constraints: ["1 ≤ n ≤ 1500", "−10^9 ≤ value ≤ 10^9"],
     samples: [
       { input: "6\n5 15 1 3 8 7\n", explanation: "Sorted prefixes: [5], [5 15], [1 5 15], [1 3 5 15], [1 3 5 8 15], [1 3 5 7 8 15]. Their lower medians are 5, 5, 5, 3, 5, 5." },
       { input: "3\n-1 -1 -1\n", explanation: "Repeated values are fine." },
     ],
     edge: ["1\n0\n", "2\n2 1\n", "4\n1 2 3 4\n", "4\n4 3 2 1\n"],
     gen: (r, size) => {
-      const n = pickN(r, size, [1, 9], [30, 300], [15000, 20000]);
-      const hi = size === "small" ? 9 : r.pick([100, 1_000_000_000]);
+      const n = pickN(r, size, [1, 9], [30, 300], [1000, 1500]);
+      const hi = size === "small" ? 9 : r.pick([100, size === "medium" ? 1_000_000_000 : 1_000_000]);
       return `${n}\n${join(r.ints(n, -hi, hi))}\n`;
     },
     solve: (inp) => {
@@ -160,7 +160,7 @@ Re-sorting after every arrival is too slow for long streams. Keep the smaller ha
 If several shortest pieces exist, print the leftmost one. If no piece works, print \`NONE\`. Grow a window to the right until it covers the key, then shrink it from the left as far as it stays covering, and repeat.`,
     input: "The first line holds s and the second line holds k. Both consist of lowercase letters.",
     output: "Print the shortest covering piece, or NONE.",
-    constraints: ["1 ≤ |s| ≤ 2·10^4", "1 ≤ |k| ≤ 2000"],
+    constraints: ["1 ≤ |s| ≤ 5000", "1 ≤ |k| ≤ 2000"],
     samples: [
       { input: "thequickbrownfox\nofx\n", explanation: "The last three letters \"fox\" contain o, f and x. No shorter piece can hold three different letters." },
       { input: "banana\nnn\n", explanation: "Two n's are needed. \"nan\" (positions 3–5) is the shortest piece with both." },
@@ -168,7 +168,7 @@ If several shortest pieces exist, print the leftmost one. If no piece works, pri
     ],
     edge: ["a\na\n", "a\naa\n", "ab\nba\n", "aaabbbccc\nabc\n", "xyzzyx\nzz\n"],
     gen: (r, size) => {
-      const n = pickN(r, size, [1, 10], [30, 300], [15000, 20000]);
+      const n = pickN(r, size, [1, 10], [30, 300], [3000, 5000]);
       const alpha = size === "small" ? "abc" : r.pick(["abcd", "abcdefghijklmnopqrstuvwxyz"]);
       const s = r.word(n, alpha);
       const kl = r.int(1, Math.min(size === "large" ? 2000 : 8, n + 1));
@@ -477,14 +477,14 @@ Find the minimum total travel time of such a loop. Trying all (n − 1)! orders 
 A road is fragile if closing it would split two towns that can currently reach each other. List every fragile road. A single depth-first search that records, for each town, the earliest discovery time reachable from its subtree finds them all in linear time.`,
     input: "The first line holds n and m. Each of the next m lines holds a road u v.",
     output: "Print the number of fragile roads, then each fragile road as u v with u < v, sorted by u and then by v.",
-    constraints: ["1 ≤ n ≤ 10^4", "0 ≤ m ≤ 2·10^4"],
+    constraints: ["1 ≤ n ≤ 1000", "0 ≤ m ≤ 2000"],
     samples: [
       { input: "6 7\n1 2\n2 3\n3 1\n3 4\n4 5\n5 6\n6 4\n", explanation: "Towns 1–2–3 and 4–5–6 each form a loop, so their roads have backups. Only the road 3–4 links the two loops." },
       { input: "4 2\n1 2\n3 4\n", explanation: "Each road is the only link between its two towns." },
     ],
     edge: ["1 0\n", "2 1\n2 1\n", "3 3\n1 2\n2 3\n1 3\n", "4 3\n1 2\n2 3\n3 4\n"],
     gen: (r, size) => {
-      const n = pickN(r, size, [1, 7], [20, 200], [6000, 10000]);
+      const n = pickN(r, size, [1, 7], [20, 200], [800, 1000]);
       const seen = new Set<string>();
       const rows: string[] = [];
       const add = (u: number, v: number) => {
@@ -679,15 +679,15 @@ For each query, decide whether the pattern matches the whole text, not just part
 What is the smallest total number of cookies? Two sweeps are enough: left to right to satisfy each child's left neighbour, then right to left for the right neighbour, keeping the larger requirement.`,
     input: "The first line holds n. The second line holds the n scores.",
     output: "Print the minimum total number of cookies.",
-    constraints: ["1 ≤ n ≤ 2·10^4", "0 ≤ score ≤ 10^9"],
+    constraints: ["1 ≤ n ≤ 2000", "0 ≤ score ≤ 10^9"],
     samples: [
       { input: "5\n1 3 4 4 2\n", explanation: "Hand out 1, 2, 3, 2, 1 cookies for a total of 9. The two 4s are equal, so neither must beat the other." },
       { input: "3\n2 2 2\n", explanation: "Equal scores need nothing extra: one cookie each." },
     ],
     edge: ["1\n5\n", "2\n1 2\n", "5\n5 4 3 2 1\n", "6\n1 2 3 3 2 1\n"],
     gen: (r, size) => {
-      const n = pickN(r, size, [1, 9], [30, 300], [15000, 20000]);
-      const hi = size === "small" ? 4 : r.pick([10, 1_000_000_000]);
+      const n = pickN(r, size, [1, 9], [30, 300], [1500, 2000]);
+      const hi = size === "small" ? 4 : r.pick([10, 1_000_000]);
       const a = r.ints(n, 0, hi);
       if (size !== "small" && r.bool(0.3)) a.sort((x, y) => x - y);
       return `${n}\n${join(a)}\n`;

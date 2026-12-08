@@ -7,7 +7,7 @@ import { CopyButton } from "@/components/CopyButton";
 import { PageHeader } from "@/components/ui";
 import type { SheetSummary } from "@/data/sheets";
 import { inviteLink, useIdentity } from "@/lib/groups/client";
-import type { GroupDetail } from "@/lib/groups/types";
+import type { GroupDetail, GroupTab } from "@/lib/groups/types";
 import { ChallengesTab } from "./ChallengesTab";
 import { IdentitySetup } from "./IdentityCard";
 import { OverviewTab } from "./OverviewTab";
@@ -15,17 +15,16 @@ import { SettingsTab } from "./SettingsTab";
 import { ErrorNote, Spinner, useApiGet } from "./shared";
 import { SolvedTab } from "./SolvedTab";
 
-export const TABS = [
+const TABS: { id: GroupTab; label: string; icon: typeof LayoutDashboard }[] = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
   { id: "solved", label: "Solved by whom", icon: Table2 },
   { id: "challenges", label: "Challenges", icon: Swords },
   { id: "settings", label: "Settings", icon: Settings },
-] as const;
-export type TabId = (typeof TABS)[number]["id"];
+];
 
-export function GroupView({ id, sheets, initialTab }: { id: string; sheets: SheetSummary[]; initialTab: TabId }) {
+export function GroupView({ id, sheets, initialTab }: { id: string; sheets: SheetSummary[]; initialTab: GroupTab }) {
   const { identity, hydrated } = useIdentity();
-  const [tab, setTab] = useState<TabId>(initialTab);
+  const [tab, setTab] = useState<GroupTab>(initialTab);
   const { data, error, loading, reload } = useApiGet<GroupDetail>(identity ? `/api/groups/${id}?u=${identity.userId}` : null);
 
   // Live-ish: refresh the overview every 30 s while the page is visible.
@@ -35,7 +34,7 @@ export function GroupView({ id, sheets, initialTab }: { id: string; sheets: Shee
     return () => clearInterval(t);
   }, [identity, reload]);
 
-  const select = (t: TabId) => {
+  const select = (t: GroupTab) => {
     setTab(t);
     const url = new URL(window.location.href);
     if (t === "overview") url.searchParams.delete("tab");

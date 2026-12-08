@@ -135,3 +135,6 @@ export interface InvitePreview {
   memberCount: number;
   full: boolean;
 }
+
+export const GROUP_TABS = ["overview", "solved", "challenges", "settings"] as const;
+export type GroupTab = (typeof GROUP_TABS)[number];

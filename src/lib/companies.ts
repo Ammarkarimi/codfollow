@@ -170,6 +170,41 @@ export function gfgSlugMap(dir: CompanyEntry[]): Record<string, string> {
   return m;
 }
 
+/**
+ * Other companies that ask a problem, resolved to directory entries and de-duplicated
+ * (several GFG tags can map to one company, e.g. "D-E-Shaw" and "DE Shaw").
+ */
+export function alsoAskedAt(
+  tags: string[],
+  company: Pick<CompanyEntry, "slug" | "gfgTags">,
+  related: Record<string, { slug: string; name: string }>,
+): { slug: string; name: string }[] {
+  const seen = new Set([company.slug]);
+  const out: { slug: string; name: string }[] = [];
+  for (const tag of tags) {
+    if (company.gfgTags.includes(tag)) continue;
+    const c = related[tag] ?? { slug: "", name: tag };
+    const key = c.slug || `tag:${tag}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(c);
+  }
+  return out;
+}
+
+/** The directory entries a problem list refers to, so the client gets ~dozens of entries, not all 700. */
+export function relatedCompanies(problems: CompanyProblem[], dir: CompanyEntry[]): Record<string, { slug: string; name: string }> {
+  const bySlug = gfgSlugMap(dir);
+  const names = new Map(dir.map((c) => [c.slug, c.name]));
+  const out: Record<string, { slug: string; name: string }> = {};
+  for (const p of problems)
+    for (const tag of p.companies) {
+      const slug = bySlug[tag];
+      if (slug && !out[tag]) out[tag] = { slug, name: names.get(slug) ?? tag };
+    }
+  return out;
+}
+
 /* ---------------------------------------------------------------- links out */
 
 export const leetcodeCompanyUrl = (slug: string) => `https://leetcode.com/company/${slug}/`;

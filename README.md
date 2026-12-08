@@ -30,7 +30,7 @@ See [`docs/ANALYSIS.md`](docs/ANALYSIS.md) for the competitive teardown this pro
 | Page | What it does |
 |---|---|
 | `/arena` | Practice arena of **original** problems with a built-in judge. It has a CodeMirror editor. JavaScript and Python run in the browser (Web Worker / Pyodide). You can run the samples, submit against hidden tests, take timed mock interviews, and open a scratch editor for any external problem. C++ and Java are available when a Piston or Judge0 server is configured |
-| `/sheets` | Every major DSA sheet with per-problem progress:<br>• Striver (SDE, A2Z, 79)<br>• Love Babbar 450, Apna College<br>• NeetCode 150/250, Blind 75, Grind 75/169<br>• LeetCode 75, Top Interview 150, Top 100 Liked, SQL 50<br>• CP-31, the A2OJ ladders<br>Also includes CSV sheet import and a personal Codeforces ladder of unsolved problems just above your rating |
+| `/sheets` | Every major DSA sheet with per-problem progress:<br>• Striver A2Z, 180, 150 and 75<br>• Love Babbar 450, Apna College 375, Arsh Goyal, Fraz<br>• NeetCode 150/250, Blind 75, Grind 75/169<br>• LeetCode 75, Top Interview 150, Top 100 Liked, SQL 50<br>• CP-31, the A2OJ ladders<br>Also includes CSV sheet import and a personal Codeforces ladder of unsolved problems just above your rating |
 | `/companies` | Company-wise interview problems from GeeksforGeeks' public company tags, with LeetCode's public company directory linked out (its lists need Premium). Includes filters, per-company progress and interview-experience links |
 | `/library` | One searchable catalog of every public LeetCode, Codeforces and AtCoder problem. Filter by topic, difficulty or rating; see solved marks from your Codeforces handle and tracker; add to the tracker, open in the editor, or pick a random unsolved problem |
 | `/tracker` | Paste problem URLs (title, difficulty and tags resolved automatically), add notes and tags, then review on a spaced-repetition schedule. JSON export/import |
@@ -82,7 +82,7 @@ src/lib/arena/       original problem catalog, judge and progress; runners in pu
 src/lib/companies.ts, src/lib/library.ts  company directory and problem catalogs from public APIs
 src/lib/db.ts        libSQL client + idempotent schema
 src/lib/groups/      identity, groups, activity sync, who-solved-what, points
-src/data/sheets/     sheet JSON (built by scripts/sheets-a and scripts/sheets-b)
+src/data/sheets/     sheet JSON (rebuild with npx tsx scripts/sheets-a/<name>.mts or scripts/sheets-b/<name>.mts)
 src/app/api/*        stats, card, contests (+ics), question resolver, ladder, daily, library, companies, groups, run
 src/app/*            pages; client state is local-first (localStorage)
 ```

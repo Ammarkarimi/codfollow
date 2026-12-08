@@ -360,7 +360,7 @@ export function LibraryBrowser({ initialQuery, initial }: { initialQuery: Librar
         )
       ) : (
         <>
-          <div className="card overflow-x-auto">
+          <div className="card relative overflow-x-auto">
             <table className="w-full min-w-[860px] text-sm">
               <thead>
                 <tr className="whitespace-nowrap border-b border-line text-left text-xs text-ink-2">

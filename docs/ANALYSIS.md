@@ -45,9 +45,21 @@ logged-in areas were accessed, and no Codolio code, text or assets were copied.
 | Card | Self-updating **SVG card** for GitHub READMEs (`/api/card?...&theme=dark`) |
 | Accessibility | Colour-blind-validated palette, table view for every chart, keyboard focus, light and dark themes |
 
+## Second wave: practice, sheets, companies and groups
+
+| Area | CodFollow |
+|---|---|
+| Practice platform | **Practice arena** of 51 original problems with hidden tests, a CodeMirror editor and in-browser judging (JavaScript in a Web Worker, Python via Pyodide). Also timed mock interviews, and a scratch editor for any external problem. C++/Java through an optional Piston or Judge0 server |
+| Sheets | 31 free sheets (about 5,500 problems): Striver A2Z/180/150/75, Love Babbar 450, Apna College, Arsh Goyal, Fraz, NeetCode 150/250, Blind 75, Grind 75/169, LeetCode study plans, SQL 50, CP-31 and the A2OJ ladders. Every link was validated against the live site |
+| Company-wise lists | 700+ companies. Problem lists come from GeeksforGeeks' public company tags. LeetCode's company directory (names and counts) is linked out, because LeetCode's per-company lists are Premium-only and are not fetched |
+| Problem library | Every public LeetCode, Codeforces and AtCoder problem in one searchable catalog, with solved marks and a random-unsolved pick |
+| Social practice | **Groups** with invite links, a solved-by-whom matrix for any sheet, "solved by friends, not me" picks, challenges, a weekly leaderboard and a feed. Identity is an anonymous device key; only its hash, a display name and public handles are stored |
+| Retention | **Today** page with the daily problems, due reviews and next contest. XP and levels, a forgiving streak with rest days, 22 achievements, a weekly goal and a year-in-review page |
+
+Content policy: sheets, the library and company lists store metadata and links only; problem statements are never copied.
+
 ## Deliberately not built (yet)
 
-- **Company-wise kits.** These depend on proprietary or crowd-sourced interview data that we don't have a legitimate source for. CSV import lets a community maintain its own lists.
-- **Account verification and a global leaderboard.** Both need server-side identity and storage. A stateless option (HMAC-signed share links after a bio-code check) is a natural next step.
+- **Account verification and a global leaderboard.** A global ranking needs verified handle ownership. A stateless option (HMAC-signed share links after a bio-code check) is a natural next step.
 - **Browser extension** for one-click saving from problem pages.
-- **Cloud sync** of the tracker across devices. Today the tracker uses JSON export/import.
+- **Cloud sync of personal progress.** Groups mirror activity to the server, but the tracker and sheet ticks are still local-first, with JSON export/import.

@@ -117,7 +117,7 @@ export function ArenaWorkspace({ problem, prev, next }: { problem: ArenaProblem;
               </ul>
             ) : (
               <p className="flex items-center gap-2 py-6 text-sm text-ink-2">
-                <History size={15} aria-hidden /> No submissions yet. Your last 20 are kept in this browser.
+                <History size={15} aria-hidden /> No submissions yet. Your last 20 are saved to your account.
               </p>
             )}
           </div>

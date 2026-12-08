@@ -107,7 +107,7 @@ export function Scratchpad({ url, title }: { url: string | null; title: string }
               ))}
             </select>
             <span className="min-w-0 flex-1 truncate text-xs text-ink-2" aria-live="polite">
-              {status ?? "Code is saved in this browser for this problem and language."}
+              {status ?? "Code is saved to your account for this problem and language."}
             </span>
             <button className="btn btn-primary !py-1" onClick={run} disabled={busy || needsJudge || !hydrated} title="Run (Ctrl/⌘+Enter)">
               {busy ? <Loader2 size={14} className="animate-spin" aria-hidden /> : <Play size={14} aria-hidden />} Run

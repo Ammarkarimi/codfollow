@@ -8,6 +8,9 @@ import {
 } from "lucide-react";
 import { ActivitySync } from "./groups/ActivitySync";
 import { AchievementToast } from "./engagement/AchievementToast";
+import { AccountSync } from "./auth/AccountSync";
+import { UserMenu } from "./auth/UserMenu";
+import { useSession } from "@/hooks/useSession";
 
 const NAV_SECTIONS = [
   {
@@ -63,6 +66,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [path]);
   const isLanding = path === "/";
+  const isSignin = path === "/signin";
+  const signedIn = useSession().status === "authenticated";
 
   const nav = (
     <nav className="flex flex-col gap-4">
@@ -92,30 +97,32 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen">
+      <AccountSync />
       <ActivitySync />
       <AchievementToast />
       <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line bg-surface/90 px-4 backdrop-blur">
-        {!isLanding && (
+        {!isLanding && !isSignin && (
           <button className="btn !px-2 lg:hidden" aria-label="Open navigation" onClick={() => setOpen((o) => !o)}>
             {open ? <X size={16} /> : <Menu size={16} />}
           </button>
         )}
-        <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight">
+        <Link href="/" prefetch={false} className="flex items-center gap-2 font-semibold tracking-tight">
           <span className="grid h-7 w-7 place-items-center rounded-lg bg-accent text-accent-ink">
             <Trophy size={15} aria-hidden />
           </span>
           CodFollow
         </Link>
         <div className="ml-auto flex items-center gap-2">
-          {isLanding && (
+          {isLanding && signedIn && (
             <Link href="/today" className="btn btn-primary">
               Open app
             </Link>
           )}
           <ThemeToggle />
+          {!isSignin && <UserMenu compact={isLanding} />}
         </div>
       </header>
-      {isLanding ? (
+      {isLanding || isSignin ? (
         <main>{children}</main>
       ) : (
         <div className="mx-auto flex max-w-[1400px]">

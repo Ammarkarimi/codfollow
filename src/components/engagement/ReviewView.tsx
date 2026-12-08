@@ -108,7 +108,7 @@ export function ReviewView() {
 
   return (
     <div className="space-y-4">
-      <PageHeader title="Year in review" sub={`Your ${year}${isCurrent ? " so far" : ""}, from the practice you logged in this browser.`}>
+      <PageHeader title="Year in review" sub={`Your ${year}${isCurrent ? " so far" : ""}, from the practice you logged here.`}>
         <select className="input !w-auto" value={year} onChange={(ev) => setPicked(Number(ev.target.value))} aria-label="Year">
           {years.map((y) => (
             <option key={y} value={y}>

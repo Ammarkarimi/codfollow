@@ -81,7 +81,7 @@ export function CompanyProblems({
         title={problems.length || error ? `${company.name} interview problems` : `${company.name} interview preparation`}
         sub={
           problems.length
-            ? `${problemsLabel(problems.length)} tagged ${company.name} on GeeksforGeeks. Ticks are saved in this browser and added to your revision queue.`
+            ? `${problemsLabel(problems.length)} tagged ${company.name} on GeeksforGeeks. Ticks are saved to your account and added to your revision queue.`
             : `Interview preparation links for ${company.name}.`
         }
       />

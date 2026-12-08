@@ -126,7 +126,7 @@ export function Tracker() {
 
   return (
     <div>
-      <PageHeader title="Revision tracker" sub="Every question you track comes back for review just before you'd forget it (spaced repetition). Stored in this browser; export any time.">
+      <PageHeader title="Revision tracker" sub="Every question you track comes back for review just before you'd forget it (spaced repetition). Saved to your account; export any time.">
         <button className="btn" onClick={exportJson} disabled={!items.length}>
           <Download size={14} aria-hidden /> Export
         </button>

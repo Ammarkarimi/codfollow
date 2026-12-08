@@ -178,7 +178,7 @@ function GettingStarted({ connected }: { connected: boolean }) {
   return (
     <Card title="Welcome to your daily home">
       <p className="mb-4 text-sm text-ink-2">
-        This page builds a plan for each day from what you do here: XP, a practice streak with rest days, a weekly goal and achievements. Your progress is stored in this browser.
+        This page builds a plan for each day from what you do here: XP, a practice streak with rest days, a weekly goal and achievements. Your progress is saved to your account.
       </p>
       <ol className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {steps.map(({ done, href, icon: Icon, title, body }, i) => (

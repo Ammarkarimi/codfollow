@@ -75,7 +75,7 @@ export function CompanyDirectory({ companies, failed }: Directory) {
     <div>
       <PageHeader
         title="Company-wise problems"
-        sub="Public interview problems from GeeksforGeeks, grouped by company, with LeetCode's company tags linked out. Tick problems as you solve them; progress stays in this browser."
+        sub="Public interview problems from GeeksforGeeks, grouped by company, with LeetCode's company tags linked out. Tick problems as you solve them; progress is saved to your account."
       />
 
       {/* Filters: one row, scoping the grid below */}

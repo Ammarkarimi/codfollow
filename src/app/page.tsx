@@ -17,7 +17,7 @@ const FEATURES = [
   { icon: BookOpenCheck, title: "Spaced-repetition revision", body: "Track problems with notes and tags. Each one comes back for review just before you'd forget it, so solving turns into remembering." },
   { icon: Gauge, title: "A ladder built for you", body: "Unsolved Codeforces problems from your rating up to +300, weighted toward the tags you've practised least." },
   { icon: ImageIcon, title: "README card", body: "One line of Markdown puts a self-updating SVG stats card on your GitHub profile, portfolio or Notion." },
-  { icon: Lock, title: "No email, no passwords", body: "Public usernames only. Progress stays in your browser; groups store just a display name you choose, so there's no personal data to leak." },
+  { icon: Lock, title: "One sign-in, nothing else", body: "Sign in with Google: we read only your name and picture, never your email. Your progress syncs to your account so you can pick up on any device." },
 ];
 
 export default function Landing() {
@@ -34,11 +34,11 @@ export default function Landing() {
         </div>
         <h1 className="mx-auto max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl">Every coding profile. One live page.</h1>
         <p className="mx-auto mt-5 max-w-2xl text-lg text-ink-2">
-          CodFollow merges your problem solving, contest ratings and projects into a single dashboard. Practise in the built-in editor, follow any DSA sheet, prepare company-wise and solve alongside friends in groups. Free, with no sign-up.
+          CodFollow merges your problem solving, contest ratings and projects into a single dashboard. Practise in the built-in editor, follow any DSA sheet, prepare company-wise and solve alongside friends in groups. Free, with one-click Google sign-in.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link href="/connect" className="btn btn-primary !px-5 !py-2.5 !text-base">
-            <Gauge size={16} aria-hidden /> Build my profile
+          <Link href="/signin?next=%2Ftoday" className="btn btn-primary !px-5 !py-2.5 !text-base">
+            <Code2 size={16} aria-hidden /> Start coding free
           </Link>
           <Link href={`/p?${demo}`} className="btn !px-5 !py-2.5 !text-base">
             See a live demo
@@ -67,9 +67,9 @@ export default function Landing() {
         <h2 className="text-center text-2xl font-semibold tracking-tight">Up and running in a minute</h2>
         <ol className="mt-8 grid gap-4 sm:grid-cols-3">
           {[
-            ["Add usernames", "Paste public handles or profile URLs. No passwords and no OAuth pop-ups."],
-            ["Get your dashboard", "A merged heatmap, streaks, rating history, topic coverage and next steps."],
-            ["Share one link", "Send it to a recruiter, put the card in your README, add friends to compare."],
+            ["Sign in with Google", "One click, no password. Your progress is saved to your account on every device."],
+            ["Pick what to practise", "Solve in the built-in editor, follow a sheet, or prepare for a company."],
+            ["Track and share", "Add your public handles for a merged dashboard, then share one link or join a group."],
           ].map(([t, b], i) => (
             <li key={t} className="card p-5">
               <div className="grid h-7 w-7 place-items-center rounded-full bg-accent-soft text-sm font-semibold">{i + 1}</div>
@@ -79,7 +79,7 @@ export default function Landing() {
           ))}
         </ol>
         <div className="mt-10 text-center">
-          <Link href="/connect" className="btn btn-primary !px-5 !py-2.5">
+          <Link href="/signin?next=%2Ftoday" className="btn btn-primary !px-5 !py-2.5">
             Get started, it&apos;s free
           </Link>
         </div>

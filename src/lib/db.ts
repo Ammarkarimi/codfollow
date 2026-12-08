@@ -69,6 +69,15 @@ export const SCHEMA: string[] = [
     PRIMARY KEY (user_id, source, ref_key)
   )`,
   `CREATE INDEX IF NOT EXISTS external_by_user_at ON external_solves (user_id, at)`,
+  // Per-account copy of the browser's progress (sheets, arena, tracker, activity…) so it follows a
+  // Google sign-in across devices. One row per localStorage key; value is the raw JSON string.
+  `CREATE TABLE IF NOT EXISTS user_state (
+    user_id TEXT NOT NULL,
+    key TEXT NOT NULL,
+    value TEXT NOT NULL,
+    updated_at INTEGER NOT NULL,
+    PRIMARY KEY (user_id, key)
+  )`,
 ];
 
 export async function openDb(url: string = DEFAULT_DB_URL, authToken?: string): Promise<Client> {
@@ -86,7 +95,9 @@ const globalForDb = globalThis as unknown as { __codfollowDb?: Promise<Client> }
 /** Memoised per process (and across dev hot reloads). */
 export function getDb(): Promise<Client> {
   if (!globalForDb.__codfollowDb) {
-    const url = process.env.TURSO_DATABASE_URL || DEFAULT_DB_URL;
+    const url = process.env.TURSO_DATABASE_URL || (process.env.VERCEL ? "file:/tmp/codfollow.db" : DEFAULT_DB_URL);
+    if (!process.env.TURSO_DATABASE_URL && process.env.VERCEL)
+      console.warn("[db] TURSO_DATABASE_URL is not set: using a temporary database that resets on every cold start");
     globalForDb.__codfollowDb = openDb(url, process.env.TURSO_AUTH_TOKEN || undefined).catch((e) => {
       globalForDb.__codfollowDb = undefined;
       throw e;

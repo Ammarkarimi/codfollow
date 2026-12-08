@@ -8,8 +8,7 @@ HackerRank and GitHub**, plus a place to actually practise:
 - study groups that show who solved what
 - a daily plan with streaks, XP and achievements
 
-No email and no passwords. Personal progress stays in your browser. Groups store only a display name,
-public handles and practice activity.
+Users sign in with Google (name and picture only, never email). Progress is saved in the browser first and synced to the account, so it follows the user to any device. Public portfolios (`/p`), the README card and the contest calendar feed work without signing in.
 
 See [`docs/ANALYSIS.md`](docs/ANALYSIS.md) for the competitive teardown this project is based on.
 
@@ -66,7 +65,20 @@ Optional environment variables are listed in [`.env.example`](.env.example):
 - `TURSO_DATABASE_URL` / `TURSO_AUTH_TOKEN` point groups at a hosted libSQL database. Without them, a SQLite file at `./data/codfollow.db` is used.
 - `PISTON_URL`, or `JUDGE0_URL` with `JUDGE0_KEY`, enables server-side C++ and Java in the arena.
 
-Deploys to Vercel as-is. Everything except groups is stateless. Groups need a libSQL database (Vercel's filesystem is read-only), so set the Turso variables there.
+### Deploying to Vercel
+
+1. Import the repository in Vercel (framework: Next.js, no build settings needed).
+2. Create a Google OAuth client ID ("Web application") with the redirect URI `https://<your-domain>/api/auth/callback/google`.
+3. Set environment variables: `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`, `AUTH_SECRET` (random, 32+ characters) and `AUTH_URL` (`https://<your-domain>`).
+4. Add a Turso database (Vercel Marketplace or turso.tech) so `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` are set. Synced progress and groups are stored there. Without it, a temporary database is used and resets on cold starts.
+5. Keep Vercel Authentication limited to preview deployments, so the production URL is public.
+
+## Sign-in and sync
+
+- **Gate.** `src/proxy.ts` sends signed-out visitors to `/signin` for every page except `/`, `/p` and `/signin`. API calls get a 401, except `/api/auth/*`, `/api/card` and `/api/contests/ics`.
+- **Google flow.** `src/lib/auth/` runs the OAuth authorization-code flow with PKCE and a nonce. The session is an HMAC-signed, httpOnly cookie that lasts 30 days.
+- **What's stored.** The account id stored is a SHA-256 hash of Google's subject id. Only the `openid profile` scopes are requested.
+- **Progress sync.** `src/components/auth/AccountSync.tsx` mirrors the progress keys in localStorage (sheets, arena, tracker, activity, goals; see `src/lib/sync/keys.ts`) to `/api/state`. It merges by item id when two devices changed the same key. Signing out uploads pending changes and then clears that account's data from the browser.
 
 ## Architecture
 
@@ -80,6 +92,8 @@ src/lib/activity.ts  local activity log: every tick, solve and review emits an e
 src/lib/gamification.ts  XP, levels, forgiving streaks, achievements, weekly goals, year review (pure)
 src/lib/arena/       original problem catalog, judge and progress; runners in public/runners/
 src/lib/companies.ts, src/lib/library.ts  company directory and problem catalogs from public APIs
+src/lib/auth/        Google sign-in (OIDC + PKCE), signed session cookies; src/proxy.ts is the gate
+src/lib/sync/        which localStorage keys sync to the account and how copies merge
 src/lib/db.ts        libSQL client + idempotent schema
 src/lib/groups/      identity, groups, activity sync, who-solved-what, points
 src/data/sheets/     sheet JSON (rebuild with npx tsx scripts/sheets-a/<name>.mts or scripts/sheets-b/<name>.mts)

@@ -1,7 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import type { Client } from "@libsql/client";
 import { getDb } from "@/lib/db";
-import { userByToken } from "./repo";
+import { sessionFrom, ensureUserRow } from "@/lib/auth/server";
+import { getUser, userByToken } from "./repo";
 import type { PublicUser } from "./types";
 import { ApiError } from "./validate";
 
@@ -43,8 +44,20 @@ export function bearer(req: NextRequest): string | null {
 }
 
 export async function authed(req: NextRequest): Promise<{ db: Client; user: PublicUser }> {
+  // A Google session wins; the anonymous device key remains for local development without sign-in.
+  const session = await sessionFrom(req);
+  if (session) {
+    const db = await getDb();
+    let user = await getUser(db, session.uid);
+    if (!user) {
+      await ensureUserRow(db, session);
+      user = await getUser(db, session.uid);
+    }
+    if (!user) throw new ApiError(500, "Could not load your account");
+    return { db, user };
+  }
   const token = bearer(req);
-  if (!token) throw new ApiError(401, "Create a group identity first");
+  if (!token) throw new ApiError(401, "Sign in to continue");
   const db = await getDb();
   const user = await userByToken(db, token);
   if (!user) throw new ApiError(401, "This device key is not recognised");

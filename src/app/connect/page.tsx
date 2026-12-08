@@ -94,7 +94,7 @@ export default function ConnectPage() {
         </div>
         <p className="flex items-start gap-2 text-xs text-ink-2">
           <ShieldCheck size={14} className="mt-0.5 shrink-0" aria-hidden />
-          Handles are kept in this browser&apos;s storage. Your public link carries them in the URL, so the server stores nothing about you.
+          Handles are saved to your account. Your public link carries them in the URL, so anyone can view your live stats without signing in.
         </p>
       </form>
 

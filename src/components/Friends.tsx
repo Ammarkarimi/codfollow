@@ -78,7 +78,7 @@ export function Friends() {
 
   return (
     <div>
-      <PageHeader title="Friends leaderboard" sub="Compare live stats with friends, classmates or a study group. No accounts. Friends are saved in this browser only." />
+      <PageHeader title="Friends leaderboard" sub="Compare live stats with friends, classmates or a study group. Your friends list is saved to your account." />
 
       <div className="card mb-4 overflow-x-auto">
         <table className="w-full min-w-[720px] text-sm">

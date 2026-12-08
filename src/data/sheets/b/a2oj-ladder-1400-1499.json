@@ -1,0 +1,1051 @@
+{
+ "id": "a2oj-ladder-1400-1499",
+ "title": "A2OJ Ladder: Rating 1400–1499",
+ "description": "A2OJ's classic 100-problem Codeforces ladder for Codeforces ratings 1400–1499, ordered from most to least solved.",
+ "author": "Ahmed Aly (A2 Online Judge)",
+ "sourceUrl": "https://earthshakira.github.io/a2oj-clientside/server/Ladder13.html",
+ "category": "Competitive programming",
+ "sections": [
+  {
+   "name": "Rating 1400–1499",
+   "problems": [
+    {
+     "title": "Choosing Teams",
+     "url": "https://codeforces.com/problemset/problem/432/A",
+     "difficulty": "800",
+     "platform": "codeforces",
+     "tags": [
+      "greedy",
+      "implementation",
+      "sortings"
+     ]
+    },
+    {
+     "title": "Nearly Lucky Number",
+     "url": "https://codeforces.com/problemset/problem/110/A",
+     "difficulty": "800",
+     "platform": "codeforces",
+     "tags": [
+      "implementation"
+     ]
+    },
+    {
+     "title": "Amusing Joke",
+     "url": "https://codeforces.com/problemset/problem/141/A",
+     "difficulty": "800",
+     "platform": "codeforces",
+     "tags": [
+      "implementation",
+      "sortings",
+      "strings"
+     ]
+    },
+    {
+     "title": "Drinks",
+     "url": "https://codeforces.com/problemset/problem/200/B",
+     "difficulty": "800",
+     "platform": "codeforces",
+     "tags": [
+      "implementation",
+      "math"
+     ]
+    },
+    {
+     "title": "Way Too Long Words",
+     "url": "https://codeforces.com/problemset/problem/71/A",
+     "difficulty": "800",
+     "platform": "codeforces",
+     "tags": [
+      "strings"
+     ]
+    },
+    {
+     "title": "Presents",
+     "url": "https://codeforces.com/problemset/problem/136/A",
+     "difficulty": "800",
+     "platform": "codeforces",
+     "tags": [
+      "implementation"
+     ]
+    },
+    {
+     "title": "Lunch Rush",
+     "url": "https://codeforces.com/problemset/problem/276/A",
+     "difficulty": "900",
+     "platform": "codeforces",
+     "tags": [
+      "implementation"
+     ]
+    },
+    {
+     "title": "Soft Drinking",
+     "url": "https://codeforces.com/problemset/problem/151/A",
+     "difficulty": "800",
+     "platform": "codeforces",
+     "tags": [
+      "implementation",
+      "math"
+     ]
+    },
+    {
+     "title": "Boy or Girl",
+     "url": "https://codeforces.com/problemset/problem/236/A",
+     "difficulty": "800",
+     "platform": "codeforces",
+     "tags": [
+      "brute force",
+      "implementation",
+      "strings"
+     ]
+    },
+    {
+     "title": "Dividing Orange",
+     "url": "https://codeforces.com/problemset/problem/244/A",
+     "difficulty": "900",
+     "platform": "codeforces",
+     "tags": [
+      "implementation"
+     ]
+    },
+    {
+     "title": "Queue at the School",
+     "url": "https://codeforces.com/problemset/problem/266/B",
+     "difficulty": "800",
+     "platform": "codeforces",
+     "tags": [
+      "constructive algorithms",
+      "graph matchings",
+      "implementation",
+      "shortest paths"
+     ]
+    },
+    {
+     "title": "HQ9+",
+     "url": "https://codeforces.com/problemset/problem/133/A",
+     "difficulty": "900",
+     "platform": "codeforces",
+     "tags": [
+      "implementation"
+     ]
+    },
+    {
+     "title": "I_love_\\%username\\%",
+     "url": "https://codeforces.com/problemset/problem/155/A",
+     "difficulty": "800",
+     "platform": "codeforces",
+     "tags": [
+      "brute force"
+     ]
+    },
+    {
+     "title": "Cakeminator",
+     "url": "https://codeforces.com/problemset/problem/330/A",
+     "difficulty": "800",
+     "platform": "codeforces",
+     "tags": [
+      "brute force",
+      "implementation"
+     ]
+    },
+    {
+     "title": "Word",
+     "url": "https://codeforces.com/problemset/problem/59/A",
+     "difficulty": "800",
+     "platform": "codeforces",
+     "tags": [
+      "implementation",
+      "strings"
+     ]
+    },
+    {
+     "title": "Stones on the Table",
+     "url": "https://codeforces.com/problemset/problem/266/A",
+     "difficulty": "800",
+     "platform": "codeforces",
+     "tags": [
+      "implementation"
+     ]
+    },
+    {
+     "title": "Beautiful Year",
+     "url": "https://codeforces.com/problemset/problem/271/A",
+     "difficulty": "800",
+     "platform": "codeforces",
+     "tags": [
+      "brute force"
+     ]
+    },
+    {
+     "title": "Team",
+     "url": "https://codeforces.com/problemset/problem/231/A",
+     "difficulty": "800",
+     "platform": "codeforces",
+     "tags": [
+      "brute force",
+      "greedy"
+     ]
+    },
+    {
+     "title": "Insomnia cure",
+     "url": "https://codeforces.com/problemset/problem/148/A",
+     "difficulty": "800",
+     "platform": "codeforces",
+     "tags": [
+      "constructive algorithms",
+      "implementation",
+      "math"
+     ]
+    },
+    {
+     "title": "Vanya and Cards",
+     "url": "https://codeforces.com/problemset/problem/401/A",
+     "difficulty": "800",
+     "platform": "codeforces",
+     "tags": [
+      "implementation",
+      "math"
+     ]
+    },
+    {
+     "title": "Tram",
+     "url": "https://codeforces.com/problemset/problem/116/A",
+     "difficulty": "800",
+     "platform": "codeforces",
+     "tags": [
+      "implementation"
+     ]
+    },
+    {
+     "title": "Petya and Strings",
+     "url": "https://codeforces.com/problemset/problem/112/A",
+     "difficulty": "800",
+     "platform": "codeforces",
+     "tags": [
+      "implementation",
+      "strings"
+     ]
+    },
+    {
+     "title": "Array",
+     "url": "https://codeforces.com/problemset/problem/300/A",
+     "difficulty": "1100",
+     "platform": "codeforces",
+     "tags": [
+      "brute force",
+      "constructive algorithms",
+      "implementation"
+     ]
+    },
+    {
+     "title": "Little Elephant and Chess",
+     "url": "https://codeforces.com/problemset/problem/259/A",
+     "difficulty": "1000",
+     "platform": "codeforces",
+     "tags": [
+      "brute force",
+      "strings"
+     ]
+    },
+    {
+     "title": "Dubstep",
+     "url": "https://codeforces.com/problemset/problem/208/A",
+     "difficulty": "900",
+     "platform": "codeforces",
+     "tags": [
+      "strings"
+     ]
+    },
+    {
+     "title": "Permutation",
+     "url": "https://codeforces.com/problemset/problem/137/B",
+     "difficulty": "1000",
+     "platform": "codeforces",
+     "tags": [
+      "greedy"
+     ]
+    },
+    {
+     "title": "Magic Numbers",
+     "url": "https://codeforces.com/problemset/problem/320/A",
+     "difficulty": "900",
+     "platform": "codeforces",
+     "tags": [
+      "brute force",
+      "greedy"
+     ]
+    },
+    {
+     "title": "Heads or Tails",
+     "url": "https://codeforces.com/problemset/problem/242/A",
+     "difficulty": "1100",
+     "platform": "codeforces",
+     "tags": [
+      "brute force",
+      "implementation"
+     ]
+    },
+    {
+     "title": "Present from Lena",
+     "url": "https://codeforces.com/problemset/problem/118/B",
+     "difficulty": "1000",
+     "platform": "codeforces",
+     "tags": [
+      "constructive algorithms",
+      "implementation"
+     ]
+    },
+    {
+     "title": "Marks",
+     "url": "https://codeforces.com/problemset/problem/152/A",
+     "difficulty": "900",
+     "platform": "codeforces",
+     "tags": [
+      "implementation"
+     ]
+    },
+    {
+     "title": "Xenia and Ringroad",
+     "url": "https://codeforces.com/problemset/problem/339/B",
+     "difficulty": "1000",
+     "platform": "codeforces",
+     "tags": [
+      "implementation"
+     ]
+    },
+    {
+     "title": "Lucky Division",
+     "url": "https://codeforces.com/problemset/problem/122/A",
+     "difficulty": "1000",
+     "platform": "codeforces",
+     "tags": [
+      "brute force",
+      "number theory"
+     ]
+    },
+    {
+     "title": "Twins",
+     "url": "https://codeforces.com/problemset/problem/160/A",
+     "difficulty": "900",
+     "platform": "codeforces",
+     "tags": [
+      "greedy",
+      "sortings"
+     ]
+    },
+    {
+     "title": "Translation",
+     "url": "https://codeforces.com/problemset/problem/41/A",
+     "difficulty": "800",
+     "platform": "codeforces",
+     "tags": [
+      "implementation",
+      "strings"
+     ]
+    },
+    {
+     "title": "Chat room",
+     "url": "https://codeforces.com/problemset/problem/58/A",
+     "difficulty": "1000",
+     "platform": "codeforces",
+     "tags": [
+      "greedy",
+      "strings"
+     ]
+    },
+    {
+     "title": "Football",
+     "url": "https://codeforces.com/problemset/problem/96/A",
+     "difficulty": "900",
+     "platform": "codeforces",
+     "tags": [
+      "implementation",
+      "strings"
+     ]
+    },
+    {
+     "title": "Ilya and Bank Account",
+     "url": "https://codeforces.com/problemset/problem/313/A",
+     "difficulty": "900",
+     "platform": "codeforces",
+     "tags": [
+      "implementation",
+      "number theory"
+     ]
+    },
+    {
+     "title": "Parallelepiped",
+     "url": "https://codeforces.com/problemset/problem/224/A",
+     "difficulty": "1100",
+     "platform": "codeforces",
+     "tags": [
+      "brute force",
+      "geometry",
+      "math"
+     ]
+    },
+    {
+     "title": "String Task",
+     "url": "https://codeforces.com/problemset/problem/118/A",
+     "difficulty": "1000",
+     "platform": "codeforces",
+     "tags": [
+      "implementation",
+      "strings"
+     ]
+    },
+    {
+     "title": "k-String",
+     "url": "https://codeforces.com/problemset/problem/219/A",
+     "difficulty": "1000",
+     "platform": "codeforces",
+     "tags": [
+      "implementation",
+      "strings"
+     ]
+    },
+    {
+     "title": "Dragons",
+     "url": "https://codeforces.com/problemset/problem/230/A",
+     "difficulty": "1000",
+     "platform": "codeforces",
+     "tags": [
+      "greedy",
+      "sortings"
+     ]
+    },
+    {
+     "title": "Puzzles",
+     "url": "https://codeforces.com/problemset/problem/337/A",
+     "difficulty": "900",
+     "platform": "codeforces",
+     "tags": [
+      "greedy"
+     ]
+    },
+    {
+     "title": "Playing Cubes",
+     "url": "https://codeforces.com/problemset/problem/257/B",
+     "difficulty": "1300",
+     "platform": "codeforces",
+     "tags": [
+      "games",
+      "greedy",
+      "implementation"
+     ]
+    },
+    {
+     "title": "Two Bags of Potatoes",
+     "url": "https://codeforces.com/problemset/problem/239/A",
+     "difficulty": "1200",
+     "platform": "codeforces",
+     "tags": [
+      "greedy",
+      "implementation",
+      "math"
+     ]
+    },
+    {
+     "title": "Big Segment",
+     "url": "https://codeforces.com/problemset/problem/242/B",
+     "difficulty": "1100",
+     "platform": "codeforces",
+     "tags": [
+      "implementation",
+      "sortings"
+     ]
+    },
+    {
+     "title": "Pashmak and Flowers",
+     "url": "https://codeforces.com/problemset/problem/459/B",
+     "difficulty": "1300",
+     "platform": "codeforces",
+     "tags": [
+      "combinatorics",
+      "implementation",
+      "sortings"
+     ]
+    },
+    {
+     "title": "Building Permutation",
+     "url": "https://codeforces.com/problemset/problem/285/C",
+     "difficulty": "1200",
+     "platform": "codeforces",
+     "tags": [
+      "greedy",
+      "implementation",
+      "sortings"
+     ]
+    },
+    {
+     "title": "Boys and Girls",
+     "url": "https://codeforces.com/problemset/problem/253/A",
+     "difficulty": "1100",
+     "platform": "codeforces",
+     "tags": [
+      "greedy"
+     ]
+    },
+    {
+     "title": "Cinema Line",
+     "url": "https://codeforces.com/problemset/problem/349/A",
+     "difficulty": "1100",
+     "platform": "codeforces",
+     "tags": [
+      "greedy",
+      "implementation"
+     ]
+    },
+    {
+     "title": "Rank List",
+     "url": "https://codeforces.com/problemset/problem/166/A",
+     "difficulty": "1100",
+     "platform": "codeforces",
+     "tags": [
+      "binary search",
+      "implementation",
+      "sortings"
+     ]
+    },
+    {
+     "title": "Points on Line",
+     "url": "https://codeforces.com/problemset/problem/251/A",
+     "difficulty": "1300",
+     "platform": "codeforces",
+     "tags": [
+      "binary search",
+      "combinatorics",
+      "two pointers"
+     ]
+    },
+    {
+     "title": "Little Girl and Game",
+     "url": "https://codeforces.com/problemset/problem/276/B",
+     "difficulty": "1300",
+     "platform": "codeforces",
+     "tags": [
+      "games",
+      "greedy"
+     ]
+    },
+    {
+     "title": "Little Pony and Expected Maximum",
+     "url": "https://codeforces.com/problemset/problem/453/A",
+     "difficulty": "1600",
+     "platform": "codeforces",
+     "tags": [
+      "probabilities"
+     ]
+    },
+    {
+     "title": "Cosmic Tables",
+     "url": "https://codeforces.com/problemset/problem/222/B",
+     "difficulty": "1300",
+     "platform": "codeforces",
+     "tags": [
+      "data structures",
+      "implementation"
+     ]
+    },
+    {
+     "title": "Lucky Sum of Digits",
+     "url": "https://codeforces.com/problemset/problem/109/A",
+     "difficulty": "1000",
+     "platform": "codeforces",
+     "tags": [
+      "brute force",
+      "implementation"
+     ]
+    },
+    {
+     "title": "Ice Skating",
+     "url": "https://codeforces.com/problemset/problem/217/A",
+     "difficulty": "1200",
+     "platform": "codeforces",
+     "tags": [
+      "brute force",
+      "dfs and similar",
+      "dsu",
+      "graphs"
+     ]
+    },
+    {
+     "title": "Sereja and Suffixes",
+     "url": "https://codeforces.com/problemset/problem/368/B",
+     "difficulty": "1100",
+     "platform": "codeforces",
+     "tags": [
+      "data structures",
+      "dp"
+     ]
+    },
+    {
+     "title": "Free Cash",
+     "url": "https://codeforces.com/problemset/problem/237/A",
+     "difficulty": "1000",
+     "platform": "codeforces",
+     "tags": [
+      "implementation"
+     ]
+    },
+    {
+     "title": "Mashmokh and ACM",
+     "url": "https://codeforces.com/problemset/problem/414/B",
+     "difficulty": "1400",
+     "platform": "codeforces",
+     "tags": [
+      "combinatorics",
+      "dp",
+      "number theory"
+     ]
+    },
+    {
+     "title": "Domino",
+     "url": "https://codeforces.com/problemset/problem/353/A",
+     "difficulty": "1200",
+     "platform": "codeforces",
+     "tags": [
+      "implementation",
+      "math"
+     ]
+    },
+    {
+     "title": "Hungry Sequence",
+     "url": "https://codeforces.com/problemset/problem/327/B",
+     "difficulty": "1200",
+     "platform": "codeforces",
+     "tags": [
+      "math"
+     ]
+    },
+    {
+     "title": "Ilya and Queries",
+     "url": "https://codeforces.com/problemset/problem/313/B",
+     "difficulty": "1100",
+     "platform": "codeforces",
+     "tags": [
+      "dp",
+      "implementation"
+     ]
+    },
+    {
+     "title": "Fence",
+     "url": "https://codeforces.com/problemset/problem/363/B",
+     "difficulty": "1100",
+     "platform": "codeforces",
+     "tags": [
+      "brute force",
+      "dp"
+     ]
+    },
+    {
+     "title": "T-primes",
+     "url": "https://codeforces.com/problemset/problem/230/B",
+     "difficulty": "1300",
+     "platform": "codeforces",
+     "tags": [
+      "binary search",
+      "implementation",
+      "math",
+      "number theory"
+     ]
+    },
+    {
+     "title": "Flipping Game",
+     "url": "https://codeforces.com/problemset/problem/327/A",
+     "difficulty": "1200",
+     "platform": "codeforces",
+     "tags": [
+      "brute force",
+      "dp",
+      "implementation"
+     ]
+    },
+    {
+     "title": "Cut Ribbon",
+     "url": "https://codeforces.com/problemset/problem/189/A",
+     "difficulty": "1300",
+     "platform": "codeforces",
+     "tags": [
+      "brute force",
+      "dp"
+     ]
+    },
+    {
+     "title": "Counting Kangaroos is Fun",
+     "url": "https://codeforces.com/problemset/problem/372/A",
+     "difficulty": "1600",
+     "platform": "codeforces",
+     "tags": [
+      "binary search",
+      "greedy",
+      "sortings",
+      "two pointers"
+     ]
+    },
+    {
+     "title": "Median",
+     "url": "https://codeforces.com/problemset/problem/166/C",
+     "difficulty": "1500",
+     "platform": "codeforces",
+     "tags": [
+      "greedy",
+      "math",
+      "sortings"
+     ]
+    },
+    {
+     "title": "Ciel and Flowers",
+     "url": "https://codeforces.com/problemset/problem/322/B",
+     "difficulty": "1600",
+     "platform": "codeforces",
+     "tags": [
+      "combinatorics",
+      "math"
+     ]
+    },
+    {
+     "title": "Vanya and Exams",
+     "url": "https://codeforces.com/problemset/problem/492/C",
+     "difficulty": "1400",
+     "platform": "codeforces",
+     "tags": [
+      "greedy",
+      "sortings"
+     ]
+    },
+    {
+     "title": "Fixing Typos",
+     "url": "https://codeforces.com/problemset/problem/363/C",
+     "difficulty": "1400",
+     "platform": "codeforces",
+     "tags": [
+      "greedy",
+      "implementation"
+     ]
+    },
+    {
+     "title": "LCM Challenge",
+     "url": "https://codeforces.com/problemset/problem/235/A",
+     "difficulty": "1600",
+     "platform": "codeforces",
+     "tags": [
+      "number theory"
+     ]
+    },
+    {
+     "title": "Caesar's Legions",
+     "url": "https://codeforces.com/problemset/problem/118/D",
+     "difficulty": "1700",
+     "platform": "codeforces",
+     "tags": [
+      "dp"
+     ]
+    },
+    {
+     "title": "Xenia and Bit Operations",
+     "url": "https://codeforces.com/problemset/problem/339/D",
+     "difficulty": "1700",
+     "platform": "codeforces",
+     "tags": [
+      "data structures",
+      "trees"
+     ]
+    },
+    {
+     "title": "Little Girl and Maximum Sum",
+     "url": "https://codeforces.com/problemset/problem/276/C",
+     "difficulty": "1500",
+     "platform": "codeforces",
+     "tags": [
+      "data structures",
+      "greedy",
+      "implementation",
+      "sortings"
+     ]
+    },
+    {
+     "title": "Palindrome Transformation",
+     "url": "https://codeforces.com/problemset/problem/486/C",
+     "difficulty": "1700",
+     "platform": "codeforces",
+     "tags": [
+      "brute force",
+      "greedy",
+      "implementation"
+     ]
+    },
+    {
+     "title": "Array",
+     "url": "https://codeforces.com/problemset/problem/224/B",
+     "difficulty": "1500",
+     "platform": "codeforces",
+     "tags": [
+      "bitmasks",
+      "implementation",
+      "two pointers"
+     ]
+    },
+    {
+     "title": "Factory",
+     "url": "https://codeforces.com/problemset/problem/485/A",
+     "difficulty": "1400",
+     "platform": "codeforces",
+     "tags": [
+      "implementation",
+      "math",
+      "matrices"
+     ]
+    },
+    {
+     "title": "Ping-Pong (Easy Version)",
+     "url": "https://codeforces.com/problemset/problem/320/B",
+     "difficulty": "1500",
+     "platform": "codeforces",
+     "tags": [
+      "dfs and similar",
+      "graphs"
+     ]
+    },
+    {
+     "title": "Routine Problem",
+     "url": "https://codeforces.com/problemset/problem/337/B",
+     "difficulty": "1400",
+     "platform": "codeforces",
+     "tags": [
+      "greedy",
+      "math",
+      "number theory"
+     ]
+    },
+    {
+     "title": "Tourist Problem",
+     "url": "https://codeforces.com/problemset/problem/340/C",
+     "difficulty": "1600",
+     "platform": "codeforces",
+     "tags": [
+      "combinatorics",
+      "implementation",
+      "math"
+     ]
+    },
+    {
+     "title": "Color Stripe",
+     "url": "https://codeforces.com/problemset/problem/219/C",
+     "difficulty": "1600",
+     "platform": "codeforces",
+     "tags": [
+      "brute force",
+      "dp",
+      "greedy"
+     ]
+    },
+    {
+     "title": "Maze",
+     "url": "https://codeforces.com/problemset/problem/377/A",
+     "difficulty": "1600",
+     "platform": "codeforces",
+     "tags": [
+      "dfs and similar"
+     ]
+    },
+    {
+     "title": "Valera and Tubes ",
+     "url": "https://codeforces.com/problemset/problem/441/C",
+     "difficulty": "1500",
+     "platform": "codeforces",
+     "tags": [
+      "constructive algorithms",
+      "dfs and similar",
+      "implementation"
+     ]
+    },
+    {
+     "title": "Polo the Penguin and Matrix",
+     "url": "https://codeforces.com/problemset/problem/289/B",
+     "difficulty": "1400",
+     "platform": "codeforces",
+     "tags": [
+      "brute force",
+      "dp",
+      "implementation",
+      "sortings",
+      "ternary search"
+     ]
+    },
+    {
+     "title": "Boredom",
+     "url": "https://codeforces.com/problemset/problem/455/A",
+     "difficulty": "1500",
+     "platform": "codeforces",
+     "tags": [
+      "dp"
+     ]
+    },
+    {
+     "title": "Funky Numbers",
+     "url": "https://codeforces.com/problemset/problem/192/A",
+     "difficulty": "1300",
+     "platform": "codeforces",
+     "tags": [
+      "binary search",
+      "brute force",
+      "implementation"
+     ]
+    },
+    {
+     "title": "George and Job",
+     "url": "https://codeforces.com/problemset/problem/467/C",
+     "difficulty": "1700",
+     "platform": "codeforces",
+     "tags": [
+      "dp",
+      "implementation"
+     ]
+    },
+    {
+     "title": "Xenia and Weights",
+     "url": "https://codeforces.com/problemset/problem/339/C",
+     "difficulty": "1700",
+     "platform": "codeforces",
+     "tags": [
+      "constructive algorithms",
+      "dfs and similar",
+      "dp",
+      "graphs",
+      "greedy",
+      "shortest paths"
+     ]
+    },
+    {
+     "title": "Physics Practical",
+     "url": "https://codeforces.com/problemset/problem/253/B",
+     "difficulty": "1400",
+     "platform": "codeforces",
+     "tags": [
+      "binary search",
+      "dp",
+      "sortings",
+      "two pointers"
+     ]
+    },
+    {
+     "title": "Little Pony and Sort by Shift",
+     "url": "https://codeforces.com/problemset/problem/454/B",
+     "difficulty": "1200",
+     "platform": "codeforces",
+     "tags": [
+      "implementation"
+     ]
+    },
+    {
+     "title": "Bombs",
+     "url": "https://codeforces.com/problemset/problem/350/C",
+     "difficulty": "1600",
+     "platform": "codeforces",
+     "tags": [
+      "greedy",
+      "implementation",
+      "sortings"
+     ]
+    },
+    {
+     "title": "Number of Ways",
+     "url": "https://codeforces.com/problemset/problem/466/C",
+     "difficulty": "1700",
+     "platform": "codeforces",
+     "tags": [
+      "binary search",
+      "brute force",
+      "data structures",
+      "dp",
+      "two pointers"
+     ]
+    },
+    {
+     "title": "Team",
+     "url": "https://codeforces.com/problemset/problem/401/C",
+     "difficulty": "1400",
+     "platform": "codeforces",
+     "tags": [
+      "constructive algorithms",
+      "greedy",
+      "implementation"
+     ]
+    },
+    {
+     "title": "Another Problem on Strings",
+     "url": "https://codeforces.com/problemset/problem/165/C",
+     "difficulty": "1600",
+     "platform": "codeforces",
+     "tags": [
+      "binary search",
+      "brute force",
+      "dp",
+      "math",
+      "strings",
+      "two pointers"
+     ]
+    },
+    {
+     "title": "Color the Fence",
+     "url": "https://codeforces.com/problemset/problem/349/B",
+     "difficulty": "1700",
+     "platform": "codeforces",
+     "tags": [
+      "data structures",
+      "dp",
+      "greedy",
+      "implementation"
+     ]
+    },
+    {
+     "title": "Tetrahedron",
+     "url": "https://codeforces.com/problemset/problem/166/E",
+     "difficulty": "1500",
+     "platform": "codeforces",
+     "tags": [
+      "dp",
+      "math",
+      "matrices"
+     ]
+    },
+    {
+     "title": "k-Tree",
+     "url": "https://codeforces.com/problemset/problem/431/C",
+     "difficulty": "1600",
+     "platform": "codeforces",
+     "tags": [
+      "dp",
+      "implementation",
+      "trees"
+     ]
+    },
+    {
+     "title": "Vasya and Basketball",
+     "url": "https://codeforces.com/problemset/problem/493/C",
+     "difficulty": "1600",
+     "platform": "codeforces",
+     "tags": [
+      "binary search",
+      "brute force",
+      "data structures",
+      "implementation",
+      "sortings",
+      "two pointers"
+     ]
+    },
+    {
+     "title": "Gargari and Bishops",
+     "url": "https://codeforces.com/problemset/problem/463/C",
+     "difficulty": "1900",
+     "platform": "codeforces",
+     "tags": [
+      "greedy",
+      "hashing",
+      "implementation"
+     ]
+    }
+   ]
+  }
+ ]
+}

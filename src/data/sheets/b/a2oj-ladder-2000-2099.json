@@ -1,0 +1,1114 @@
+{
+ "id": "a2oj-ladder-2000-2099",
+ "title": "A2OJ Ladder: Rating 2000–2099",
+ "description": "A2OJ's classic 100-problem Codeforces ladder for Codeforces ratings 2000–2099, ordered from most to least solved.",
+ "author": "Ahmed Aly (A2 Online Judge)",
+ "sourceUrl": "https://earthshakira.github.io/a2oj-clientside/server/Ladder19.html",
+ "category": "Competitive programming",
+ "sections": [
+  {
+   "name": "Rating 2000–2099",
+   "problems": [
+    {
+     "title": "Fox And Snake",
+     "url": "https://codeforces.com/problemset/problem/510/A",
+     "difficulty": "800",
+     "platform": "codeforces",
+     "tags": [
+      "implementation"
+     ]
+    },
+    {
+     "title": "Pangram",
+     "url": "https://codeforces.com/problemset/problem/520/A",
+     "difficulty": "800",
+     "platform": "codeforces",
+     "tags": [
+      "implementation",
+      "strings"
+     ]
+    },
+    {
+     "title": "Vanya and Cubes",
+     "url": "https://codeforces.com/problemset/problem/492/A",
+     "difficulty": "800",
+     "platform": "codeforces",
+     "tags": [
+      "implementation"
+     ]
+    },
+    {
+     "title": "Minimum Difficulty",
+     "url": "https://codeforces.com/problemset/problem/496/A",
+     "difficulty": "900",
+     "platform": "codeforces",
+     "tags": [
+      "brute force",
+      "implementation",
+      "math"
+     ]
+    },
+    {
+     "title": "Dreamoon and WiFi",
+     "url": "https://codeforces.com/problemset/problem/476/B",
+     "difficulty": "1300",
+     "platform": "codeforces",
+     "tags": [
+      "bitmasks",
+      "brute force",
+      "combinatorics",
+      "dp",
+      "math",
+      "probabilities"
+     ]
+    },
+    {
+     "title": "Giga Tower",
+     "url": "https://codeforces.com/problemset/problem/488/A",
+     "difficulty": "1100",
+     "platform": "codeforces",
+     "tags": [
+      "brute force"
+     ]
+    },
+    {
+     "title": "Vanya and Lanterns",
+     "url": "https://codeforces.com/problemset/problem/492/B",
+     "difficulty": "1200",
+     "platform": "codeforces",
+     "tags": [
+      "binary search",
+      "implementation",
+      "math",
+      "sortings"
+     ]
+    },
+    {
+     "title": "Two Buttons",
+     "url": "https://codeforces.com/problemset/problem/520/B",
+     "difficulty": "1400",
+     "platform": "codeforces",
+     "tags": [
+      "dfs and similar",
+      "graphs",
+      "greedy",
+      "implementation",
+      "math",
+      "shortest paths"
+     ]
+    },
+    {
+     "title": "Good Sequences",
+     "url": "https://codeforces.com/problemset/problem/264/B",
+     "difficulty": "1500",
+     "platform": "codeforces",
+     "tags": [
+      "dp",
+      "number theory"
+     ]
+    },
+    {
+     "title": "Long Path",
+     "url": "https://codeforces.com/problemset/problem/407/B",
+     "difficulty": "1600",
+     "platform": "codeforces",
+     "tags": [
+      "dp",
+      "implementation"
+     ]
+    },
+    {
+     "title": "Maximum Submatrix 2",
+     "url": "https://codeforces.com/problemset/problem/375/B",
+     "difficulty": "1600",
+     "platform": "codeforces",
+     "tags": [
+      "data structures",
+      "dp",
+      "implementation",
+      "sortings"
+     ]
+    },
+    {
+     "title": "Glass Carving",
+     "url": "https://codeforces.com/problemset/problem/527/C",
+     "difficulty": "1500",
+     "platform": "codeforces",
+     "tags": [
+      "binary search",
+      "data structures",
+      "implementation"
+     ]
+    },
+    {
+     "title": "Factory",
+     "url": "https://codeforces.com/problemset/problem/485/A",
+     "difficulty": "1400",
+     "platform": "codeforces",
+     "tags": [
+      "implementation",
+      "math",
+      "matrices"
+     ]
+    },
+    {
+     "title": "Mr. Kitayuta, the Treasure Hunter",
+     "url": "https://codeforces.com/problemset/problem/505/C",
+     "difficulty": "1900",
+     "platform": "codeforces",
+     "tags": [
+      "dfs and similar",
+      "dp",
+      "two pointers"
+     ]
+    },
+    {
+     "title": "Number of Ways",
+     "url": "https://codeforces.com/problemset/problem/466/C",
+     "difficulty": "1700",
+     "platform": "codeforces",
+     "tags": [
+      "binary search",
+      "brute force",
+      "data structures",
+      "dp",
+      "two pointers"
+     ]
+    },
+    {
+     "title": "Vanya and Exams",
+     "url": "https://codeforces.com/problemset/problem/492/C",
+     "difficulty": "1400",
+     "platform": "codeforces",
+     "tags": [
+      "greedy",
+      "sortings"
+     ]
+    },
+    {
+     "title": "Clique Problem",
+     "url": "https://codeforces.com/problemset/problem/527/D",
+     "difficulty": "1800",
+     "platform": "codeforces",
+     "tags": [
+      "data structures",
+      "dp",
+      "greedy",
+      "implementation",
+      "sortings"
+     ]
+    },
+    {
+     "title": "Triangle",
+     "url": "https://codeforces.com/problemset/problem/407/A",
+     "difficulty": "1600",
+     "platform": "codeforces",
+     "tags": [
+      "brute force",
+      "geometry",
+      "implementation",
+      "math"
+     ]
+    },
+    {
+     "title": "DZY Loves Sequences",
+     "url": "https://codeforces.com/problemset/problem/446/A",
+     "difficulty": "1600",
+     "platform": "codeforces",
+     "tags": [
+      "dp",
+      "implementation",
+      "two pointers"
+     ]
+    },
+    {
+     "title": "Boredom",
+     "url": "https://codeforces.com/problemset/problem/455/A",
+     "difficulty": "1500",
+     "platform": "codeforces",
+     "tags": [
+      "dp"
+     ]
+    },
+    {
+     "title": "Fox and Card Game",
+     "url": "https://codeforces.com/problemset/problem/388/C",
+     "difficulty": "2000",
+     "platform": "codeforces",
+     "tags": [
+      "games",
+      "greedy",
+      "sortings"
+     ]
+    },
+    {
+     "title": "Fox and Minimal path",
+     "url": "https://codeforces.com/problemset/problem/388/B",
+     "difficulty": "1900",
+     "platform": "codeforces",
+     "tags": [
+      "bitmasks",
+      "constructive algorithms",
+      "graphs",
+      "implementation",
+      "math"
+     ]
+    },
+    {
+     "title": "Drazil and Tiles",
+     "url": "https://codeforces.com/problemset/problem/515/D",
+     "difficulty": "2000",
+     "platform": "codeforces",
+     "tags": [
+      "constructive algorithms",
+      "greedy"
+     ]
+    },
+    {
+     "title": "Vanya and Field",
+     "url": "https://codeforces.com/problemset/problem/492/E",
+     "difficulty": "2000",
+     "platform": "codeforces",
+     "tags": [
+      "math"
+     ]
+    },
+    {
+     "title": "Watching Fireworks is Fun",
+     "url": "https://codeforces.com/problemset/problem/372/C",
+     "difficulty": "2100",
+     "platform": "codeforces",
+     "tags": [
+      "data structures",
+      "dp",
+      "math"
+     ]
+    },
+    {
+     "title": "Sereja and Table ",
+     "url": "https://codeforces.com/problemset/problem/425/B",
+     "difficulty": "2200",
+     "platform": "codeforces",
+     "tags": [
+      "bitmasks",
+      "greedy"
+     ]
+    },
+    {
+     "title": "Ciel and Duel",
+     "url": "https://codeforces.com/problemset/problem/321/B",
+     "difficulty": "1900",
+     "platform": "codeforces",
+     "tags": [
+      "dp",
+      "flows",
+      "greedy"
+     ]
+    },
+    {
+     "title": "Three States",
+     "url": "https://codeforces.com/problemset/problem/590/C",
+     "difficulty": "2200",
+     "platform": "codeforces",
+     "tags": [
+      "dfs and similar",
+      "graphs",
+      "shortest paths"
+     ]
+    },
+    {
+     "title": "Little Pony and Harmony Chest",
+     "url": "https://codeforces.com/problemset/problem/453/B",
+     "difficulty": "2000",
+     "platform": "codeforces",
+     "tags": [
+      "bitmasks",
+      "brute force",
+      "dp"
+     ]
+    },
+    {
+     "title": "Increase Sequence",
+     "url": "https://codeforces.com/problemset/problem/466/D",
+     "difficulty": "2100",
+     "platform": "codeforces",
+     "tags": [
+      "combinatorics",
+      "dp"
+     ]
+    },
+    {
+     "title": "Pashmak and Parmida's problem",
+     "url": "https://codeforces.com/problemset/problem/459/D",
+     "difficulty": "1800",
+     "platform": "codeforces",
+     "tags": [
+      "data structures",
+      "divide and conquer",
+      "sortings"
+     ]
+    },
+    {
+     "title": "Levko and Array",
+     "url": "https://codeforces.com/problemset/problem/360/B",
+     "difficulty": "2000",
+     "platform": "codeforces",
+     "tags": [
+      "binary search",
+      "dp"
+     ]
+    },
+    {
+     "title": "Vanya and Computer Game",
+     "url": "https://codeforces.com/problemset/problem/492/D",
+     "difficulty": "1800",
+     "platform": "codeforces",
+     "tags": [
+      "binary search",
+      "implementation",
+      "math",
+      "sortings"
+     ]
+    },
+    {
+     "title": "Appleman and a Sheet of Paper",
+     "url": "https://codeforces.com/problemset/problem/461/C",
+     "difficulty": "2200",
+     "platform": "codeforces",
+     "tags": [
+      "data structures",
+      "implementation"
+     ]
+    },
+    {
+     "title": "Jeff and Permutation",
+     "url": "https://codeforces.com/problemset/problem/351/E",
+     "difficulty": "2200",
+     "platform": "codeforces",
+     "tags": [
+      "greedy"
+     ]
+    },
+    {
+     "title": "Ciel the Commander",
+     "url": "https://codeforces.com/problemset/problem/321/C",
+     "difficulty": "2100",
+     "platform": "codeforces",
+     "tags": [
+      "constructive algorithms",
+      "dfs and similar",
+      "divide and conquer",
+      "greedy",
+      "trees"
+     ]
+    },
+    {
+     "title": "Pair of Numbers",
+     "url": "https://codeforces.com/problemset/problem/359/D",
+     "difficulty": "2000",
+     "platform": "codeforces",
+     "tags": [
+      "binary search",
+      "brute force",
+      "data structures",
+      "math",
+      "two pointers"
+     ]
+    },
+    {
+     "title": "Wonder Room",
+     "url": "https://codeforces.com/problemset/problem/466/B",
+     "difficulty": "2000",
+     "platform": "codeforces",
+     "tags": [
+      "brute force",
+      "math"
+     ]
+    },
+    {
+     "title": "Upgrading Array",
+     "url": "https://codeforces.com/problemset/problem/402/D",
+     "difficulty": "1800",
+     "platform": "codeforces",
+     "tags": [
+      "dp",
+      "greedy",
+      "math",
+      "number theory"
+     ]
+    },
+    {
+     "title": "Pashmak and Graph",
+     "url": "https://codeforces.com/problemset/problem/459/E",
+     "difficulty": "1900",
+     "platform": "codeforces",
+     "tags": [
+      "dp",
+      "sortings"
+     ]
+    },
+    {
+     "title": "DZY Loves Modification",
+     "url": "https://codeforces.com/problemset/problem/446/B",
+     "difficulty": "2000",
+     "platform": "codeforces",
+     "tags": [
+      "brute force",
+      "data structures",
+      "greedy"
+     ]
+    },
+    {
+     "title": "Water Tree",
+     "url": "https://codeforces.com/problemset/problem/343/D",
+     "difficulty": "2100",
+     "platform": "codeforces",
+     "tags": [
+      "data structures",
+      "dfs and similar",
+      "graphs",
+      "trees"
+     ]
+    },
+    {
+     "title": "Appleman and Tree",
+     "url": "https://codeforces.com/problemset/problem/461/B",
+     "difficulty": "2000",
+     "platform": "codeforces",
+     "tags": [
+      "dfs and similar",
+      "dp",
+      "trees"
+     ]
+    },
+    {
+     "title": "Gerald and Giant Chess",
+     "url": "https://codeforces.com/problemset/problem/559/C",
+     "difficulty": "2200",
+     "platform": "codeforces",
+     "tags": [
+      "combinatorics",
+      "dp",
+      "math",
+      "number theory"
+     ]
+    },
+    {
+     "title": "Array and Operations",
+     "url": "https://codeforces.com/problemset/problem/498/C",
+     "difficulty": "2100",
+     "platform": "codeforces",
+     "tags": [
+      "flows",
+      "graph matchings",
+      "number theory"
+     ]
+    },
+    {
+     "title": "Restore Cube ",
+     "url": "https://codeforces.com/problemset/problem/464/B",
+     "difficulty": "2000",
+     "platform": "codeforces",
+     "tags": [
+      "brute force",
+      "geometry"
+     ]
+    },
+    {
+     "title": "Lucky Subsequence",
+     "url": "https://codeforces.com/problemset/problem/145/C",
+     "difficulty": "2100",
+     "platform": "codeforces",
+     "tags": [
+      "combinatorics",
+      "dp",
+      "math"
+     ]
+    },
+    {
+     "title": "Little Elephant and Array",
+     "url": "https://codeforces.com/problemset/problem/220/B",
+     "difficulty": "1800",
+     "platform": "codeforces",
+     "tags": [
+      "constructive algorithms",
+      "data structures"
+     ]
+    },
+    {
+     "title": "Strip",
+     "url": "https://codeforces.com/problemset/problem/487/B",
+     "difficulty": "2000",
+     "platform": "codeforces",
+     "tags": [
+      "binary search",
+      "data structures",
+      "dp",
+      "two pointers"
+     ]
+    },
+    {
+     "title": "Sereja and Brackets",
+     "url": "https://codeforces.com/problemset/problem/380/C",
+     "difficulty": "2000",
+     "platform": "codeforces",
+     "tags": [
+      "data structures",
+      "schedules"
+     ]
+    },
+    {
+     "title": "Mashmokh and Reverse Operation",
+     "url": "https://codeforces.com/problemset/problem/414/C",
+     "difficulty": "2100",
+     "platform": "codeforces",
+     "tags": [
+      "combinatorics",
+      "divide and conquer"
+     ]
+    },
+    {
+     "title": "Prefixes and Suffixes",
+     "url": "https://codeforces.com/problemset/problem/432/D",
+     "difficulty": "2000",
+     "platform": "codeforces",
+     "tags": [
+      "dp",
+      "string suffix structures",
+      "strings",
+      "two pointers"
+     ]
+    },
+    {
+     "title": "Propagating tree",
+     "url": "https://codeforces.com/problemset/problem/383/C",
+     "difficulty": "2000",
+     "platform": "codeforces",
+     "tags": [
+      "data structures",
+      "dfs and similar",
+      "trees"
+     ]
+    },
+    {
+     "title": "Two Sets",
+     "url": "https://codeforces.com/problemset/problem/468/B",
+     "difficulty": "2000",
+     "platform": "codeforces",
+     "tags": [
+      "2-sat",
+      "dfs and similar",
+      "dsu",
+      "graph matchings",
+      "greedy"
+     ]
+    },
+    {
+     "title": "Civilization",
+     "url": "https://codeforces.com/problemset/problem/455/C",
+     "difficulty": "2100",
+     "platform": "codeforces",
+     "tags": [
+      "dfs and similar",
+      "dp",
+      "dsu",
+      "ternary search",
+      "trees"
+     ]
+    },
+    {
+     "title": "Little Pony and Summer Sun Celebration",
+     "url": "https://codeforces.com/problemset/problem/453/C",
+     "difficulty": "2200",
+     "platform": "codeforces",
+     "tags": [
+      "constructive algorithms",
+      "dfs and similar",
+      "graphs"
+     ]
+    },
+    {
+     "title": "Watto and Mechanism",
+     "url": "https://codeforces.com/problemset/problem/514/C",
+     "difficulty": "2000",
+     "platform": "codeforces",
+     "tags": [
+      "binary search",
+      "data structures",
+      "hashing",
+      "string suffix structures",
+      "strings"
+     ]
+    },
+    {
+     "title": "Substitutes in Number",
+     "url": "https://codeforces.com/problemset/problem/464/C",
+     "difficulty": "2100",
+     "platform": "codeforces",
+     "tags": [
+      "dp"
+     ]
+    },
+    {
+     "title": "A Lot of Games",
+     "url": "https://codeforces.com/problemset/problem/455/B",
+     "difficulty": "1900",
+     "platform": "codeforces",
+     "tags": [
+      "dfs and similar",
+      "dp",
+      "games",
+      "implementation",
+      "strings",
+      "trees"
+     ]
+    },
+    {
+     "title": "Jzzhu and Cities",
+     "url": "https://codeforces.com/problemset/problem/449/B",
+     "difficulty": "2000",
+     "platform": "codeforces",
+     "tags": [
+      "graphs",
+      "greedy",
+      "shortest paths"
+     ]
+    },
+    {
+     "title": "Caisa and Tree",
+     "url": "https://codeforces.com/problemset/problem/463/E",
+     "difficulty": "2100",
+     "platform": "codeforces",
+     "tags": [
+      "brute force",
+      "dfs and similar",
+      "math",
+      "number theory",
+      "trees"
+     ]
+    },
+    {
+     "title": "Hill Climbing",
+     "url": "https://codeforces.com/problemset/problem/406/D",
+     "difficulty": "2200",
+     "platform": "codeforces",
+     "tags": [
+      "dfs and similar",
+      "geometry",
+      "trees"
+     ]
+    },
+    {
+     "title": "Mr. Kitayuta's Colorful Graph",
+     "url": "https://codeforces.com/problemset/problem/506/D",
+     "difficulty": "2400",
+     "platform": "codeforces",
+     "tags": [
+      "brute force",
+      "dfs and similar",
+      "dsu",
+      "graphs"
+     ]
+    },
+    {
+     "title": "Double Profiles",
+     "url": "https://codeforces.com/problemset/problem/154/C",
+     "difficulty": "2300",
+     "platform": "codeforces",
+     "tags": [
+      "graphs",
+      "hashing",
+      "sortings"
+     ]
+    },
+    {
+     "title": "Number Transformation II",
+     "url": "https://codeforces.com/problemset/problem/346/C",
+     "difficulty": "2200",
+     "platform": "codeforces",
+     "tags": [
+      "greedy",
+      "math"
+     ]
+    },
+    {
+     "title": "Darth Vader and Tree",
+     "url": "https://codeforces.com/problemset/problem/514/E",
+     "difficulty": "2200",
+     "platform": "codeforces",
+     "tags": [
+      "dp",
+      "matrices"
+     ]
+    },
+    {
+     "title": "Divisors",
+     "url": "https://codeforces.com/problemset/problem/448/E",
+     "difficulty": "2200",
+     "platform": "codeforces",
+     "tags": [
+      "brute force",
+      "dfs and similar",
+      "implementation",
+      "number theory"
+     ]
+    },
+    {
+     "title": "Captains Mode",
+     "url": "https://codeforces.com/problemset/problem/377/C",
+     "difficulty": "2200",
+     "platform": "codeforces",
+     "tags": [
+      "bitmasks",
+      "dp",
+      "games"
+     ]
+    },
+    {
+     "title": "Mike and Frog",
+     "url": "https://codeforces.com/problemset/problem/547/A",
+     "difficulty": "2200",
+     "platform": "codeforces",
+     "tags": [
+      "brute force",
+      "greedy",
+      "implementation",
+      "math"
+     ]
+    },
+    {
+     "title": "Sereja and Two Sequences",
+     "url": "https://codeforces.com/problemset/problem/425/C",
+     "difficulty": "2300",
+     "platform": "codeforces",
+     "tags": [
+      "data structures",
+      "dp"
+     ]
+    },
+    {
+     "title": "A Simple Task",
+     "url": "https://codeforces.com/problemset/problem/558/E",
+     "difficulty": "2300",
+     "platform": "codeforces",
+     "tags": [
+      "data structures",
+      "sortings",
+      "strings"
+     ]
+    },
+    {
+     "title": "Devu and Birthday Celebration",
+     "url": "https://codeforces.com/problemset/problem/439/E",
+     "difficulty": "2100",
+     "platform": "codeforces",
+     "tags": [
+      "combinatorics",
+      "dp",
+      "math"
+     ]
+    },
+    {
+     "title": "Sereja and Squares",
+     "url": "https://codeforces.com/problemset/problem/425/D",
+     "difficulty": "2300",
+     "platform": "codeforces",
+     "tags": [
+      "binary search",
+      "data structures",
+      "hashing"
+     ]
+    },
+    {
+     "title": "Traffic Jams in the Land",
+     "url": "https://codeforces.com/problemset/problem/498/D",
+     "difficulty": "2400",
+     "platform": "codeforces",
+     "tags": [
+      "data structures",
+      "dp",
+      "number theory"
+     ]
+    },
+    {
+     "title": "Match & Catch",
+     "url": "https://codeforces.com/problemset/problem/427/D",
+     "difficulty": "2200",
+     "platform": "codeforces",
+     "tags": [
+      "dp",
+      "string suffix structures",
+      "strings"
+     ]
+    },
+    {
+     "title": "DZY Loves FFT",
+     "url": "https://codeforces.com/problemset/problem/444/B",
+     "difficulty": "2300",
+     "platform": "codeforces",
+     "tags": [
+      "probabilities"
+     ]
+    },
+    {
+     "title": "The Child and Sequence",
+     "url": "https://codeforces.com/problemset/problem/438/D",
+     "difficulty": "2300",
+     "platform": "codeforces",
+     "tags": [
+      "data structures",
+      "math"
+     ]
+    },
+    {
+     "title": "Vasya and Beautiful Arrays",
+     "url": "https://codeforces.com/problemset/problem/354/C",
+     "difficulty": "2100",
+     "platform": "codeforces",
+     "tags": [
+      "brute force",
+      "dp",
+      "number theory"
+     ]
+    },
+    {
+     "title": "Beautiful Pairs of Numbers",
+     "url": "https://codeforces.com/problemset/problem/403/D",
+     "difficulty": "2300",
+     "platform": "codeforces",
+     "tags": [
+      "combinatorics",
+      "dp"
+     ]
+    },
+    {
+     "title": "Tricky Function",
+     "url": "https://codeforces.com/problemset/problem/429/D",
+     "difficulty": "2200",
+     "platform": "codeforces",
+     "tags": [
+      "data structures",
+      "divide and conquer",
+      "geometry"
+     ]
+    },
+    {
+     "title": "Antimatter",
+     "url": "https://codeforces.com/problemset/problem/383/D",
+     "difficulty": "2300",
+     "platform": "codeforces",
+     "tags": [
+      "dp"
+     ]
+    },
+    {
+     "title": "DZY Loves Colors",
+     "url": "https://codeforces.com/problemset/problem/444/C",
+     "difficulty": "2400",
+     "platform": "codeforces",
+     "tags": [
+      "data structures"
+     ]
+    },
+    {
+     "title": "Information Graph",
+     "url": "https://codeforces.com/problemset/problem/466/E",
+     "difficulty": "2100",
+     "platform": "codeforces",
+     "tags": [
+      "dfs and similar",
+      "dsu",
+      "graphs",
+      "trees"
+     ]
+    },
+    {
+     "title": "Jzzhu and Numbers",
+     "url": "https://codeforces.com/problemset/problem/449/D",
+     "difficulty": "2400",
+     "platform": "codeforces",
+     "tags": [
+      "bitmasks",
+      "combinatorics",
+      "dp"
+     ]
+    },
+    {
+     "title": "Little Elephant and Inversions",
+     "url": "https://codeforces.com/problemset/problem/220/E",
+     "difficulty": "2400",
+     "platform": "codeforces",
+     "tags": [
+      "data structures",
+      "two pointers"
+     ]
+    },
+    {
+     "title": "Subset Sums",
+     "url": "https://codeforces.com/problemset/problem/348/C",
+     "difficulty": "2500",
+     "platform": "codeforces",
+     "tags": [
+      "brute force",
+      "data structures"
+     ]
+    },
+    {
+     "title": "Arthur and Walls",
+     "url": "https://codeforces.com/problemset/problem/525/D",
+     "difficulty": "2400",
+     "platform": "codeforces",
+     "tags": [
+      "constructive algorithms",
+      "data structures",
+      "graphs",
+      "greedy",
+      "shortest paths"
+     ]
+    },
+    {
+     "title": "Mashmokh and Water Tanks",
+     "url": "https://codeforces.com/problemset/problem/414/D",
+     "difficulty": "2300",
+     "platform": "codeforces",
+     "tags": [
+      "binary search",
+      "data structures",
+      "greedy",
+      "trees",
+      "two pointers"
+     ]
+    },
+    {
+     "title": "Square Tiling",
+     "url": "https://codeforces.com/problemset/problem/432/E",
+     "difficulty": "2300",
+     "platform": "codeforces",
+     "tags": [
+      "constructive algorithms",
+      "greedy"
+     ]
+    },
+    {
+     "title": "Alex and Complicated Task",
+     "url": "https://codeforces.com/problemset/problem/467/E",
+     "difficulty": "2300",
+     "platform": "codeforces",
+     "tags": [
+      "data structures",
+      "dp",
+      "greedy"
+     ]
+    },
+    {
+     "title": "Fedor and Essay",
+     "url": "https://codeforces.com/problemset/problem/467/D",
+     "difficulty": "2400",
+     "platform": "codeforces",
+     "tags": [
+      "dfs and similar",
+      "dp",
+      "graphs",
+      "hashing",
+      "strings"
+     ]
+    },
+    {
+     "title": "Case of a Top Secret",
+     "url": "https://codeforces.com/problemset/problem/555/D",
+     "difficulty": "2500",
+     "platform": "codeforces",
+     "tags": [
+      "binary search",
+      "implementation",
+      "math"
+     ]
+    },
+    {
+     "title": "Xenia and Tree",
+     "url": "https://codeforces.com/problemset/problem/342/E",
+     "difficulty": "2400",
+     "platform": "codeforces",
+     "tags": [
+      "data structures",
+      "divide and conquer",
+      "trees"
+     ]
+    },
+    {
+     "title": "Kindergarten",
+     "url": "https://codeforces.com/problemset/problem/484/D",
+     "difficulty": "2400",
+     "platform": "codeforces",
+     "tags": [
+      "data structures",
+      "dp",
+      "greedy"
+     ]
+    },
+    {
+     "title": "Artem and Array ",
+     "url": "https://codeforces.com/problemset/problem/442/C",
+     "difficulty": "2500",
+     "platform": "codeforces",
+     "tags": [
+      "data structures",
+      "greedy"
+     ]
+    },
+    {
+     "title": "Jzzhu and Apples",
+     "url": "https://codeforces.com/problemset/problem/449/C",
+     "difficulty": "2500",
+     "platform": "codeforces",
+     "tags": [
+      "constructive algorithms",
+      "number theory"
+     ]
+    },
+    {
+     "title": "DZY Loves Fibonacci Numbers",
+     "url": "https://codeforces.com/problemset/problem/446/C",
+     "difficulty": "2400",
+     "platform": "codeforces",
+     "tags": [
+      "data structures",
+      "math",
+      "number theory"
+     ]
+    },
+    {
+     "title": "Polo the Penguin and Trees ",
+     "url": "https://codeforces.com/problemset/problem/288/D",
+     "difficulty": "2400",
+     "platform": "codeforces",
+     "tags": [
+      "combinatorics",
+      "dfs and similar",
+      "trees"
+     ]
+    },
+    {
+     "title": "Sign on Fence",
+     "url": "https://codeforces.com/problemset/problem/484/E",
+     "difficulty": "2500",
+     "platform": "codeforces",
+     "tags": [
+      "binary search",
+      "constructive algorithms",
+      "data structures"
+     ]
+    },
+    {
+     "title": "Serega and Fun",
+     "url": "https://codeforces.com/problemset/problem/455/D",
+     "difficulty": "2700",
+     "platform": "codeforces",
+     "tags": [
+      "data structures"
+     ]
+    }
+   ]
+  }
+ ]
+}

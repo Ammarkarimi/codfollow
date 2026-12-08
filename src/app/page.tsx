@@ -1,19 +1,23 @@
 import Link from "next/link";
-import { BookOpenCheck, CalendarDays, Gauge, Image as ImageIcon, Layers, Lock, RefreshCw, Sigma, Users } from "lucide-react";
+import { BookOpenCheck, Building2, CalendarDays, Code2, Flame, Gauge, Image as ImageIcon, Layers, Lock, RefreshCw, Sigma, UsersRound } from "lucide-react";
 import { DEMO_PROFILE } from "@/lib/demo";
 import { PLATFORMS } from "@/lib/platforms/meta";
 import { profileQuery } from "@/lib/share";
 import { PlatformDot } from "@/components/PlatformDot";
 
 const FEATURES = [
+  { icon: Code2, title: "Practice arena with an editor", body: "Original problems with a built-in judge. Write JavaScript or Python in the browser, run the samples, submit against hidden tests, or take a timed mock interview." },
+  { icon: Layers, title: "Every popular DSA sheet", body: "Striver, Love Babbar 450, NeetCode, Blind 75, Grind, LeetCode study plans, CP-31 and the A2OJ ladders, with progress saved per problem." },
+  { icon: Building2, title: "Company-wise questions", body: "Browse problems asked at Amazon, Google, Microsoft and hundreds more, built from public company tags, with direct links to solve them." },
+  { icon: UsersRound, title: "Study groups", body: "Make a group with friends and see who solved which problem. Set challenges and climb the weekly leaderboard together." },
+  { icon: Flame, title: "Streaks, XP and a daily plan", body: "Today's problem, your due revisions and the next item on your sheet in one place. Earn XP and achievements, keep a streak with rest-day freezes." },
   { icon: RefreshCw, title: "Live for every viewer", body: "Stats refresh whenever anyone opens your profile (10-minute cache), not only when you log in. Recruiters never see stale numbers." },
   { icon: Sigma, title: "A score you can audit", body: "CodScore shows every part of its formula: problem solving, contest strength, consistency and development. Nothing hidden." },
   { icon: CalendarDays, title: "Contest calendar feed", body: "Codeforces, LeetCode, CodeChef and AtCoder in one list, plus a subscribable calendar URL with reminders that reaches your phone." },
   { icon: BookOpenCheck, title: "Spaced-repetition revision", body: "Track problems with notes and tags. Each one comes back for review just before you'd forget it, so solving turns into remembering." },
-  { icon: Layers, title: "A ladder built for you", body: "Unsolved Codeforces problems from your rating up to +300, weighted toward the tags you've practised least. Free curated sheets and CSV import." },
-  { icon: Users, title: "Friends leaderboard", body: "Compare with classmates across different platforms, with ratings normalised so a Codeforces Expert and a LeetCode Knight can be compared fairly." },
+  { icon: Gauge, title: "A ladder built for you", body: "Unsolved Codeforces problems from your rating up to +300, weighted toward the tags you've practised least." },
   { icon: ImageIcon, title: "README card", body: "One line of Markdown puts a self-updating SVG stats card on your GitHub profile, portfolio or Notion." },
-  { icon: Lock, title: "No account, no email", body: "Public usernames only. Your share link carries your handles. The server stores nothing about you, so there's no personal data to leak." },
+  { icon: Lock, title: "No email, no passwords", body: "Public usernames only. Progress stays in your browser; groups store just a display name you choose, so there's no personal data to leak." },
 ];
 
 export default function Landing() {
@@ -30,7 +34,7 @@ export default function Landing() {
         </div>
         <h1 className="mx-auto max-w-3xl text-4xl font-semibold tracking-tight sm:text-6xl">Every coding profile. One live page.</h1>
         <p className="mx-auto mt-5 max-w-2xl text-lg text-ink-2">
-          CodFollow merges your problem solving, contest ratings and projects into a single dashboard. It tells you what to practise next and reminds you before every contest. Free, with no sign-up.
+          CodFollow merges your problem solving, contest ratings and projects into a single dashboard. Practise in the built-in editor, follow any DSA sheet, prepare company-wise and solve alongside friends in groups. Free, with no sign-up.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link href="/connect" className="btn btn-primary !px-5 !py-2.5 !text-base">

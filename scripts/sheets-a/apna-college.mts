@@ -51,7 +51,7 @@ const out = assemble(
   {
     id: "apna-college-375",
     title: "Apna College DSA Sheet (375)",
-    description: "Apna College's 375-question placement sheet, topic by topic, with a few bonus problems at the end.",
+    description: "Apna College's 375-question placement sheet, topic by topic, plus its bonus tab; entries that only link to an article are left out.",
     author: "Shradha Khapra & Aman Dhattarwal (Apna College)",
     sourceUrl: `https://docs.google.com/spreadsheets/d/${SHEET_ID}/htmlview`,
   },

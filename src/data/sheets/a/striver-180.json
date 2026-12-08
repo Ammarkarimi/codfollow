@@ -1,7 +1,7 @@
 {
  "id": "striver-180",
- "title": "Striver's 180: Master DSA Patterns (SDE Sheet successor)",
- "description": "The interview sheet takeuforward now serves in place of the SDE Sheet, grouped by topic and the pattern each problem teaches.",
+ "title": "Striver's 180 (SDE Sheet successor)",
+ "description": "Striver's 180 Master DSA Patterns, which takeuforward now serves in place of the SDE Sheet, grouped by topic and the pattern each problem teaches.",
  "author": "Striver (Raj Vikramaditya, takeuforward)",
  "sourceUrl": "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
  "category": "DSA sheets",

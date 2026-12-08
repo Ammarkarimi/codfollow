@@ -2,13 +2,14 @@
   "name": "codfollow",
   "version": "0.1.0",
   "private": true,
-  "description": "CodFollow — a live, privacy-first coding portfolio, contest calendar and revision tracker.",
+  "description": "CodFollow \u2014 a live, privacy-first coding portfolio, contest calendar and revision tracker.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "arena:build": "tsx scripts/arena/build.mts"
   },
   "dependencies": {
     "@codemirror/lang-cpp": "^6.0.3",

@@ -166,8 +166,11 @@ export function addSubmission(slug: string, s: Omit<Submission, "id" | "at">): S
 
 /* ---------- editor drafts ---------- */
 
+/** Draft slot: a language, or "stdin" for the scratchpad's saved input. */
+export type DraftSlot = ArenaLanguage | "stdin";
+
 /** `id` is a problem slug, "mock-<session>:<slug>", or "url:<external url>" for the scratchpad. */
-export function loadCode(id: string, language: ArenaLanguage): string | null {
+export function loadCode(id: string, language: DraftSlot): string | null {
   if (!hasWindow()) return null;
   try {
     return localStorage.getItem(`${CODE_PREFIX}${id}:${language}`);
@@ -176,7 +179,7 @@ export function loadCode(id: string, language: ArenaLanguage): string | null {
   }
 }
 
-export function saveCode(id: string, language: ArenaLanguage, code: string) {
+export function saveCode(id: string, language: DraftSlot, code: string) {
   if (!hasWindow()) return;
   try {
     localStorage.setItem(`${CODE_PREFIX}${id}:${language}`, code);
@@ -185,7 +188,7 @@ export function saveCode(id: string, language: ArenaLanguage, code: string) {
   }
 }
 
-export function clearCode(id: string, language: ArenaLanguage) {
+export function clearCode(id: string, language: DraftSlot) {
   if (!hasWindow()) return;
   try {
     localStorage.removeItem(`${CODE_PREFIX}${id}:${language}`);

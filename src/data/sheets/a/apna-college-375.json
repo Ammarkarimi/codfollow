@@ -1,7 +1,7 @@
 {
  "id": "apna-college-375",
  "title": "Apna College DSA Sheet (375)",
- "description": "Apna College's 375-question placement sheet, topic by topic, with a few bonus problems at the end.",
+ "description": "Apna College's 375-question placement sheet, topic by topic, plus its bonus tab; entries that only link to an article are left out.",
  "author": "Shradha Khapra & Aman Dhattarwal (Apna College)",
  "sourceUrl": "https://docs.google.com/spreadsheets/d/1hXserPuxVoWMG9Hs7y8wVdRCJTcj3xMBAEYUOXQ5Xag/htmlview",
  "category": "DSA sheets",
@@ -9,6 +9,18 @@
   {
    "name": "Arrays",
    "problems": [
+    {
+     "title": "Min and Max in Array",
+     "url": "https://www.geeksforgeeks.org/problems/find-minimum-and-maximum-element-in-an-array4428/1",
+     "difficulty": "Easy",
+     "platform": "gfg"
+    },
+    {
+     "title": "Reverse Array",
+     "url": "https://www.geeksforgeeks.org/problems/reverse-an-array/1",
+     "difficulty": "Easy",
+     "platform": "gfg"
+    },
     {
      "title": "Maximum Subarray",
      "url": "https://leetcode.com/problems/maximum-subarray/",
@@ -30,6 +42,12 @@
       "Hash Table",
       "Sorting"
      ]
+    },
+    {
+     "title": "Chocolate Distribution Problem",
+     "url": "https://www.geeksforgeeks.org/problems/chocolate-distribution-problem3825/1",
+     "difficulty": "Easy",
+     "platform": "gfg"
     },
     {
      "title": "Search in Rotated Sorted Array",
@@ -122,6 +140,12 @@
      ]
     },
     {
+     "title": "Pair Sum in Sorted and Rotated",
+     "url": "https://www.geeksforgeeks.org/problems/pair-sum-in-a-sorted-and-rotated-array/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
      "title": "3Sum",
      "url": "https://leetcode.com/problems/3sum/",
      "difficulty": "Medium",
@@ -147,6 +171,30 @@
      "title": "Kth Smallest",
      "url": "https://www.geeksforgeeks.org/problems/kth-smallest-element5635/1",
      "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Overlapping Intervals",
+     "url": "https://www.geeksforgeeks.org/problems/overlapping-intervals--170633/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Largest by Concatenating Array Elements",
+     "url": "https://www.geeksforgeeks.org/problems/largest-number-formed-from-an-array1117/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Longest Subarray Sum Divisible by K",
+     "url": "https://www.geeksforgeeks.org/problems/longest-subarray-with-sum-divisible-by-k1259/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Range Queries for At Least K Frequent",
+     "url": "https://www.geeksforgeeks.org/problems/interesting-queries4742/1",
+     "difficulty": "Hard",
      "platform": "gfg"
     }
    ]
@@ -202,6 +250,12 @@
       "String",
       "Trie"
      ]
+    },
+    {
+     "title": "Sentence to Mobile Numeric Sequence",
+     "url": "https://www.geeksforgeeks.org/problems/convert-a-sentence-into-its-equivalent-mobile-numeric-keypad-sequence0547/1",
+     "difficulty": "Easy",
+     "platform": "gfg"
     },
     {
      "title": "Longest Substring Without Repeating Characters",
@@ -285,6 +339,18 @@
      "platform": "gfg"
     },
     {
+     "title": "Search Pattern",
+     "url": "https://www.geeksforgeeks.org/problems/search-pattern0205/1",
+     "difficulty": "Hard",
+     "platform": "gfg"
+    },
+    {
+     "title": "Transform String",
+     "url": "https://www.geeksforgeeks.org/problems/transform-string5648/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
      "title": "Minimum Window Substring",
      "url": "https://leetcode.com/problems/minimum-window-substring/",
      "difficulty": "Hard",
@@ -350,6 +416,24 @@
       "Backtracking",
       "Depth-First Search"
      ]
+    },
+    {
+     "title": "Count Islands",
+     "url": "https://www.geeksforgeeks.org/problems/find-the-number-of-islands/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Replace O's with X's",
+     "url": "https://www.geeksforgeeks.org/problems/replace-os-with-xs0052/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Max Rectangle",
+     "url": "https://www.geeksforgeeks.org/problems/max-rectangle/1",
+     "difficulty": "Hard",
+     "platform": "gfg"
     }
    ]
   },
@@ -357,8 +441,92 @@
    "name": "Searching & Sorting",
    "problems": [
     {
+     "title": "Permute Arrays for Sum Threshold",
+     "url": "https://www.geeksforgeeks.org/problems/permutations-in-array1747/1",
+     "difficulty": "Easy",
+     "platform": "gfg"
+    },
+    {
+     "title": "Common in 3 Sorted",
+     "url": "https://www.geeksforgeeks.org/problems/common-elements1132/1",
+     "difficulty": "Easy",
+     "platform": "gfg"
+    },
+    {
+     "title": "Search in K-Step Array",
+     "url": "https://www.geeksforgeeks.org/problems/searching-in-an-array-where-adjacent-differ-by-at-most-k0456/1",
+     "difficulty": "Easy",
+     "platform": "gfg"
+    },
+    {
+     "title": "Ceil in Sorted Array",
+     "url": "https://www.geeksforgeeks.org/problems/ceil-in-a-sorted-array/1",
+     "difficulty": "Easy",
+     "platform": "gfg"
+    },
+    {
+     "title": "Pair With Difference",
+     "url": "https://www.geeksforgeeks.org/problems/find-pair-given-difference1559/1",
+     "difficulty": "Easy",
+     "platform": "gfg"
+    },
+    {
+     "title": "Majority Element",
+     "url": "https://www.geeksforgeeks.org/problems/majority-element-1587115620/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Triplets with Smaller Sum",
+     "url": "https://www.geeksforgeeks.org/problems/count-triplets-with-sum-smaller-than-x5549/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Stickler Thief",
+     "url": "https://www.geeksforgeeks.org/problems/stickler-theif-1587115621/1",
+     "difficulty": "Easy",
+     "platform": "gfg"
+    },
+    {
+     "title": "Merge Without Extra Space",
+     "url": "https://www.geeksforgeeks.org/problems/merge-two-sorted-arrays-1587115620/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
      "title": "Count Inversions",
      "url": "https://www.geeksforgeeks.org/problems/inversion-of-array-1587115620/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Radix Sort",
+     "url": "https://www.geeksforgeeks.org/problems/radix-sort/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Product Array Puzzle",
+     "url": "https://www.geeksforgeeks.org/problems/product-array-puzzle4525/1",
+     "difficulty": "Easy",
+     "platform": "gfg"
+    },
+    {
+     "title": "4 Sum - All Quadruples",
+     "url": "https://www.geeksforgeeks.org/problems/find-all-four-sum-numbers1732/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Median of 2 Sorted Arrays of Different Sizes",
+     "url": "https://www.geeksforgeeks.org/problems/median-of-2-sorted-arrays-of-different-sizes/1",
+     "difficulty": "Hard",
+     "platform": "gfg"
+    },
+    {
+     "title": "Median in Stream",
+     "url": "https://www.geeksforgeeks.org/problems/find-median-in-a-stream-1587115620/1",
      "difficulty": "Medium",
      "platform": "gfg"
     },
@@ -373,6 +541,12 @@
      "url": "https://www.geeksforgeeks.org/problems/allocate-minimum-number-of-pages0937/1",
      "difficulty": "Medium",
      "platform": "gfg"
+    },
+    {
+     "title": "Minimum Swaps to Sort",
+     "url": "https://www.geeksforgeeks.org/problems/minimum-swaps/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
     }
    ]
   },
@@ -380,10 +554,34 @@
    "name": "Backtracking",
    "problems": [
     {
+     "title": "Rat in Maze",
+     "url": "https://www.geeksforgeeks.org/problems/rat-in-a-maze-problem/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Target Sum Combinations",
+     "url": "https://www.geeksforgeeks.org/problems/combination-sum-1587115620/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
      "title": "Crossword-Puzzle",
      "url": "https://www.hackerrank.com/challenges/crossword-puzzle/problem",
      "difficulty": "Medium",
      "platform": "hackerrank"
+    },
+    {
+     "title": "Longest Possible Route in a Matrix with Hurdles",
+     "url": "https://www.geeksforgeeks.org/problems/longest-possible-route-in-a-matrix-with-hurdles/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "N-Queen Problem",
+     "url": "https://www.geeksforgeeks.org/problems/n-queen-problem0315/1",
+     "difficulty": "Hard",
+     "platform": "gfg"
     },
     {
      "title": "Solve the Sudoku",
@@ -400,6 +598,48 @@
     {
      "title": "M-Coloring Problem",
      "url": "https://www.geeksforgeeks.org/problems/m-coloring-problem-1587115620/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Knight's Tour",
+     "url": "https://www.geeksforgeeks.org/problems/the-knights-tour-problem/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Remove Invalid Parentheses",
+     "url": "https://www.geeksforgeeks.org/problems/remove-invalid-parentheses/1",
+     "difficulty": "Hard",
+     "platform": "gfg"
+    },
+    {
+     "title": "Word Break Combinations",
+     "url": "https://www.geeksforgeeks.org/problems/word-break-part-23249/1",
+     "difficulty": "Hard",
+     "platform": "gfg"
+    },
+    {
+     "title": "All Palindromic Partitions",
+     "url": "https://www.geeksforgeeks.org/problems/find-all-possible-palindromic-partitions-of-a-string/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Shortest Safe Route in Grid",
+     "url": "https://www.geeksforgeeks.org/problems/find-shortest-safe-route-in-a-matrix/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Partition into k Subsets with Equal Sum",
+     "url": "https://www.geeksforgeeks.org/problems/partition-array-to-k-subsets/1",
+     "difficulty": "Hard",
+     "platform": "gfg"
+    },
+    {
+     "title": "Largest With K Swaps",
+     "url": "https://www.geeksforgeeks.org/problems/largest-number-in-k-swaps-1587115620/1",
      "difficulty": "Medium",
      "platform": "gfg"
     },
@@ -447,6 +687,30 @@
      ]
     },
     {
+     "title": "Delete Node Without Linked List Head",
+     "url": "https://www.geeksforgeeks.org/problems/delete-without-head-pointer/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Remove Duplicates from Linked List",
+     "url": "https://www.geeksforgeeks.org/problems/remove-duplicates-from-an-unsorted-linked-list/1",
+     "difficulty": "Easy",
+     "platform": "gfg"
+    },
+    {
+     "title": "Sort Llinked List of 0s, 1s and 2s",
+     "url": "https://www.geeksforgeeks.org/problems/given-a-linked-list-of-0s-1s-and-2s-sort-it/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Multiply Two Linked Lists",
+     "url": "https://www.geeksforgeeks.org/problems/multiply-two-linked-lists/1",
+     "difficulty": "Hard",
+     "platform": "gfg"
+    },
+    {
      "title": "Remove Nth Node From End of List",
      "url": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
      "difficulty": "Medium",
@@ -469,9 +733,45 @@
      ]
     },
     {
+     "title": "Remove Cycle in Linked List",
+     "url": "https://www.geeksforgeeks.org/problems/remove-loop-in-linked-list/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Intersection in Y Shaped Lists",
+     "url": "https://www.geeksforgeeks.org/problems/intersection-point-in-y-shapped-linked-lists/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Linked List in Zig-Zag fashion",
+     "url": "https://www.geeksforgeeks.org/problems/linked-list-in-zig-zag-fashion/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
      "title": "Reverse a Doubly Linked List",
      "url": "https://www.geeksforgeeks.org/problems/reverse-a-doubly-linked-list/1",
      "difficulty": "Easy",
+     "platform": "gfg"
+    },
+    {
+     "title": "Delete Nodes with Greater on Right",
+     "url": "https://www.geeksforgeeks.org/problems/delete-nodes-having-greater-value-on-right/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Segregate Evens and Odds in a Linked List",
+     "url": "https://www.geeksforgeeks.org/problems/segregate-even-and-odd-nodes-in-a-linked-list5035/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Reorder List",
+     "url": "https://www.geeksforgeeks.org/problems/reorder-list/1",
+     "difficulty": "Hard",
      "platform": "gfg"
     },
     {
@@ -485,12 +785,60 @@
       "Heap (Priority Queue)",
       "Merge Sort"
      ]
+    },
+    {
+     "title": "Merge Sort for Linked List",
+     "url": "https://www.geeksforgeeks.org/problems/sort-a-linked-list/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Quick Sort on Linked List",
+     "url": "https://www.geeksforgeeks.org/problems/quick-sort-on-linked-list/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Add Number Linked Lists",
+     "url": "https://www.geeksforgeeks.org/problems/add-two-numbers-represented-by-linked-lists/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Flatten Linked List",
+     "url": "https://www.geeksforgeeks.org/problems/flattening-a-linked-list/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Clone List with Next and Random",
+     "url": "https://www.geeksforgeeks.org/problems/clone-a-linked-list-with-next-and-random-pointer/1",
+     "difficulty": "Hard",
+     "platform": "gfg"
+    },
+    {
+     "title": "Subtraction in Linked List",
+     "url": "https://www.geeksforgeeks.org/problems/subtraction-in-linked-list/1",
+     "difficulty": "Hard",
+     "platform": "gfg"
     }
    ]
   },
   {
    "name": "Stacks & Queues",
    "problems": [
+    {
+     "title": "Two Stacks in Array",
+     "url": "https://www.geeksforgeeks.org/problems/implement-two-stacks-in-an-array/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Postfix Evaluation",
+     "url": "https://www.geeksforgeeks.org/problems/evaluation-of-postfix-expression1735/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
     {
      "title": "Implement Stack using Queues",
      "url": "https://leetcode.com/problems/implement-stack-using-queues/",
@@ -512,6 +860,42 @@
      "title": "Reverse First K of Queue",
      "url": "https://www.geeksforgeeks.org/problems/reverse-first-k-elements-of-queue/1",
      "difficulty": "Easy",
+     "platform": "gfg"
+    },
+    {
+     "title": "Delete Mid of Stack",
+     "url": "https://www.geeksforgeeks.org/problems/delete-middle-element-of-a-stack/1",
+     "difficulty": "Easy",
+     "platform": "gfg"
+    },
+    {
+     "title": "Infix to Postfix",
+     "url": "https://www.geeksforgeeks.org/problems/infix-to-postfix-1587115620/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Longest Valid Parentheses Substring",
+     "url": "https://www.geeksforgeeks.org/problems/longest-valid-parentheses5657/1",
+     "difficulty": "Hard",
+     "platform": "gfg"
+    },
+    {
+     "title": "Validate Stack Operations",
+     "url": "https://www.geeksforgeeks.org/problems/stack-permutations/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Sort Stack",
+     "url": "https://www.geeksforgeeks.org/problems/sort-a-stack/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Stream First Non-Repeating",
+     "url": "https://www.geeksforgeeks.org/problems/first-non-repeating-character-in-a-stream1216/1",
+     "difficulty": "Medium",
      "platform": "gfg"
     },
     {
@@ -539,9 +923,27 @@
      "platform": "gfg"
     },
     {
+     "title": "Next Smaller Element",
+     "url": "https://www.geeksforgeeks.org/problems/immediate-smaller-element1142/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
      "title": "Gas Station",
      "url": "https://www.geeksforgeeks.org/problems/circular-tour-1587115620/1",
      "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "K Stacks in Array",
+     "url": "https://www.geeksforgeeks.org/problems/implement-k-stacks-in-an-array/1",
+     "difficulty": "Hard",
+     "platform": "gfg"
+    },
+    {
+     "title": "Max of Min for Every Window Size",
+     "url": "https://www.geeksforgeeks.org/problems/maximum-of-minimum-for-every-window-size3453/1",
+     "difficulty": "Hard",
      "platform": "gfg"
     }
    ]
@@ -550,10 +952,94 @@
    "name": "Greedy",
    "problems": [
     {
+     "title": "Activity Selection",
+     "url": "https://www.geeksforgeeks.org/problems/activity-selection-1587115620/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Minimum Coins of 1, 2, 5 and 10",
+     "url": "https://www.geeksforgeeks.org/problems/-minimum-number-of-coins4426/1",
+     "difficulty": "Easy",
+     "platform": "gfg"
+    },
+    {
+     "title": "Minimum Sum of Absolute Differences of Pairs",
+     "url": "https://www.geeksforgeeks.org/problems/minimum-sum-of-absolute-differences-of-pairs/1",
+     "difficulty": "Easy",
+     "platform": "gfg"
+    },
+    {
+     "title": "Max Equal Sum in 3 Stacks",
+     "url": "https://www.geeksforgeeks.org/problems/find-maximum-equal-sum-of-three-stacks/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Job Sequencing Problem",
+     "url": "https://www.geeksforgeeks.org/problems/job-sequencing-problem-1587115620/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Fractional Knapsack",
+     "url": "https://www.geeksforgeeks.org/problems/fractional-knapsack-1587115620/1",
+     "difficulty": "Easy",
+     "platform": "gfg"
+    },
+    {
+     "title": "Maximum Length Chain of Pairs",
+     "url": "https://www.geeksforgeeks.org/problems/maximum-length-chain-of-pairs/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Smallest with d Digits and s Sum",
+     "url": "https://www.geeksforgeeks.org/problems/smallest-number5829/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Maximize Adjacent Diff Sum in Circular",
+     "url": "https://www.geeksforgeeks.org/problems/swap-and-maximize5859/1",
+     "difficulty": "Easy",
+     "platform": "gfg"
+    },
+    {
+     "title": "Min Cut Square",
+     "url": "https://www.geeksforgeeks.org/problems/min-cut-square3303/1",
+     "difficulty": "Hard",
+     "platform": "gfg"
+    },
+    {
      "title": "Problems-CHOCOLA",
      "url": "https://www.spoj.com/problems/CHOCOLA/",
      "difficulty": "Medium",
      "platform": "other"
+    },
+    {
+     "title": "Rearrange To Make Adjacent Different",
+     "url": "https://www.geeksforgeeks.org/problems/rearrange-characters4649/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Min Edge Reversals for Path",
+     "url": "https://www.geeksforgeeks.org/problems/minimum-edges/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Minimize Cash Flow",
+     "url": "https://www.geeksforgeeks.org/problems/minimize-cash-flow/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Minimum Cost to cut a board into squares",
+     "url": "https://www.geeksforgeeks.org/problems/minimum-cost-to-cut-a-board-into-squares/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
     }
    ]
   },
@@ -704,9 +1190,27 @@
      "platform": "gfg"
     },
     {
+     "title": "Diagonal Tree Traversal",
+     "url": "https://www.geeksforgeeks.org/problems/diagonal-traversal-of-binary-tree/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
      "title": "Tree Boundary Traversal",
      "url": "https://www.geeksforgeeks.org/problems/boundary-traversal-of-binary-tree/1",
      "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Binary Tree from Bracket String",
+     "url": "https://www.geeksforgeeks.org/problems/construct-binary-tree-from-string-with-bracket-representation/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Minimum Array Swaps for Compelete BST",
+     "url": "https://www.geeksforgeeks.org/problems/minimum-swap-required-to-convert-binary-tree-to-binary-search-tree/1",
+     "difficulty": "Hard",
      "platform": "gfg"
     },
     {
@@ -716,7 +1220,13 @@
      "platform": "gfg"
     },
     {
-     "title": "LCA in  Binary Tree",
+     "title": "Graph is Tree or Not",
+     "url": "https://www.geeksforgeeks.org/problems/is-it-a-tree/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "LCA in Binary Tree",
      "url": "https://www.geeksforgeeks.org/problems/lowest-common-ancestor-in-a-binary-tree/1",
      "difficulty": "Medium",
      "platform": "gfg"
@@ -758,7 +1268,7 @@
      ]
     },
     {
-     "title": "Binary Tree  to DLL",
+     "title": "Binary Tree to DLL",
      "url": "https://www.geeksforgeeks.org/problems/binary-tree-to-dll/1",
      "difficulty": "Hard",
      "platform": "gfg"
@@ -779,6 +1289,12 @@
       "Binary Search Tree",
       "Binary Tree"
      ]
+    },
+    {
+     "title": "Search in BST",
+     "url": "https://www.geeksforgeeks.org/problems/search-a-node-in-bst/1",
+     "difficulty": "Easy",
+     "platform": "gfg"
     },
     {
      "title": "Minimum in BST",
@@ -846,6 +1362,12 @@
      ]
     },
     {
+     "title": "Flatten BST to Sorted List",
+     "url": "https://www.geeksforgeeks.org/problems/flatten-bst-to-sorted-list--111950/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
      "title": "Preorder to BST",
      "url": "https://www.geeksforgeeks.org/problems/preorder-to-postorder4423/1",
      "difficulty": "Medium",
@@ -862,12 +1384,42 @@
      "url": "https://www.geeksforgeeks.org/problems/populate-inorder-successor-for-all-nodes/1",
      "difficulty": "Medium",
      "platform": "gfg"
+    },
+    {
+     "title": "Normal BST to Balanced BST",
+     "url": "https://www.geeksforgeeks.org/problems/normal-bst-to-balanced-bst/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Replace with Least Greater on Right",
+     "url": "https://www.geeksforgeeks.org/problems/replace-every-element-with-the-least-greater-element-on-its-right/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Median of BST",
+     "url": "https://www.geeksforgeeks.org/problems/median-of-bst/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Largest BST Subtree",
+     "url": "https://www.geeksforgeeks.org/problems/largest-bst/1",
+     "difficulty": "Hard",
+     "platform": "gfg"
     }
    ]
   },
   {
    "name": "Heaps & Hashing",
    "problems": [
+    {
+     "title": "Heap Sort",
+     "url": "https://www.geeksforgeeks.org/problems/heap-sort/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
     {
      "title": "Top K Frequent Elements",
      "url": "https://leetcode.com/problems/top-k-frequent-elements/",
@@ -881,6 +1433,60 @@
      ]
     },
     {
+     "title": "k Largest Elements",
+     "url": "https://www.geeksforgeeks.org/problems/k-largest-elements4206/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Most Frequent in a Limited Range Array",
+     "url": "https://www.geeksforgeeks.org/problems/maximum-repeating-number4858/1",
+     "difficulty": "Easy",
+     "platform": "gfg"
+    },
+    {
+     "title": "K-th Missing in Natural Numbers",
+     "url": "https://www.geeksforgeeks.org/problems/k-th-missing-element-in-natural-numbers/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "K Closest in Sorted Array",
+     "url": "https://www.geeksforgeeks.org/problems/k-closest-elements3619/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Kth Largest in Stream",
+     "url": "https://www.geeksforgeeks.org/problems/kth-largest-element-in-a-stream2220/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Min Cost to Connect Ropes",
+     "url": "https://www.geeksforgeeks.org/problems/minimum-cost-of-ropes-1587115620/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Largest Subarray with 0 Sum",
+     "url": "https://www.geeksforgeeks.org/problems/largest-subarray-with-0-sum/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Count Distinct Elements in Every Window",
+     "url": "https://www.geeksforgeeks.org/problems/count-distinct-elements-in-every-window/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Group Shifted String",
+     "url": "https://www.geeksforgeeks.org/problems/group-shifted-string/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
      "title": "Find Median from Data Stream",
      "url": "https://leetcode.com/problems/find-median-from-data-stream/",
      "difficulty": "Hard",
@@ -891,6 +1497,48 @@
       "Sorting",
       "Heap (Priority Queue)"
      ]
+    },
+    {
+     "title": "K Sized Subarray Maximum",
+     "url": "https://www.geeksforgeeks.org/problems/maximum-of-all-subarrays-of-size-k3101/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Smallest Positive Missing",
+     "url": "https://www.geeksforgeeks.org/problems/smallest-positive-missing-number-1587115621/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Surpasser Count",
+     "url": "https://www.geeksforgeeks.org/problems/surpasser-count0615/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Palindrome Substring Queries",
+     "url": "https://www.geeksforgeeks.org/problems/palindrome-substring-queries/1",
+     "difficulty": "Hard",
+     "platform": "gfg"
+    },
+    {
+     "title": "Sum of Distinct Element Subarray Lengths",
+     "url": "https://www.geeksforgeeks.org/problems/sum-of-length3345/1",
+     "difficulty": "Easy",
+     "platform": "gfg"
+    },
+    {
+     "title": "Fraction to Repeating Decimal",
+     "url": "https://www.geeksforgeeks.org/problems/a-simple-fraction0921/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Maximum Sum Combination",
+     "url": "https://www.geeksforgeeks.org/problems/maximum-sum-combination/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
     }
    ]
   },
@@ -900,6 +1548,12 @@
     {
      "title": "BFS of Graph",
      "url": "https://www.geeksforgeeks.org/problems/bfs-traversal-of-graph/1",
+     "difficulty": "Easy",
+     "platform": "gfg"
+    },
+    {
+     "title": "DFS of Graph",
+     "url": "https://www.geeksforgeeks.org/problems/depth-first-traversal-for-a-graph/1",
      "difficulty": "Easy",
      "platform": "gfg"
     },
@@ -916,14 +1570,14 @@
      ]
     },
     {
-     "title": "Undirected Graph Cycle",
-     "url": "https://www.geeksforgeeks.org/problems/detect-cycle-in-an-undirected-graph/1",
+     "title": "Directed Graph Cycle",
+     "url": "https://www.geeksforgeeks.org/problems/detect-cycle-in-a-directed-graph/1",
      "difficulty": "Medium",
      "platform": "gfg"
     },
     {
-     "title": "Rat in Maze",
-     "url": "https://www.geeksforgeeks.org/problems/rat-in-a-maze-problem/1",
+     "title": "Undirected Graph Cycle",
+     "url": "https://www.geeksforgeeks.org/problems/detect-cycle-in-an-undirected-graph/1",
      "difficulty": "Medium",
      "platform": "gfg"
     },
@@ -958,6 +1612,12 @@
      ]
     },
     {
+     "title": "Dijkstra Algorithm",
+     "url": "https://www.geeksforgeeks.org/problems/implementing-dijkstra-set-1-adjacency-matrix/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
      "title": "Topological Sort",
      "url": "https://www.geeksforgeeks.org/problems/topological-sort/1",
      "difficulty": "Medium",
@@ -970,8 +1630,20 @@
      "platform": "other"
     },
     {
-     "title": "Count Islands",
-     "url": "https://www.geeksforgeeks.org/problems/find-the-number-of-islands/1",
+     "title": "Earliest Completion Time of Jobs",
+     "url": "https://www.geeksforgeeks.org/problems/minimum-time-taken-by-each-job-to-be-completed-given-by-a-directed-acyclic-graph/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Prerequisite Tasks",
+     "url": "https://www.geeksforgeeks.org/problems/prerequisite-tasks/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Minimum Spanning Tree",
+     "url": "https://www.geeksforgeeks.org/problems/minimum-spanning-tree/1",
      "difficulty": "Medium",
      "platform": "gfg"
     },
@@ -1011,6 +1683,12 @@
      "platform": "hackerrank"
     },
     {
+     "title": "Vertex Cover",
+     "url": "https://www.geeksforgeeks.org/problems/vertex-cover/1",
+     "difficulty": "Hard",
+     "platform": "gfg"
+    },
+    {
      "title": "Cheapest Flights Within K Stops",
      "url": "https://leetcode.com/problems/cheapest-flights-within-k-stops/",
      "difficulty": "Medium",
@@ -1021,6 +1699,18 @@
       "Breadth-First Search",
       "Graph Theory"
      ]
+    },
+    {
+     "title": "Path of Total Weight Greater Than or Equal to K",
+     "url": "https://www.geeksforgeeks.org/problems/path-of-greater-than-equal-to-k-length1034/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Bipartite Graph",
+     "url": "https://www.geeksforgeeks.org/problems/bipartite-graph/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
     },
     {
      "title": "Word Ladder",
@@ -1039,6 +1729,42 @@
      "url": "https://www.geeksforgeeks.org/problems/alien-dictionary/1",
      "difficulty": "Hard",
      "platform": "gfg"
+    },
+    {
+     "title": "Kruskal's Algorithm",
+     "url": "https://www.geeksforgeeks.org/problems/minimum-spanning-tree-kruskals-algorithm/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Count Spanning Trees in Graph",
+     "url": "https://www.geeksforgeeks.org/problems/total-number-of-spanning-trees-in-a-graph/1",
+     "difficulty": "Hard",
+     "platform": "gfg"
+    },
+    {
+     "title": "Travelling Salesman Problem",
+     "url": "https://www.geeksforgeeks.org/problems/travelling-salesman-problem2732/1",
+     "difficulty": "Hard",
+     "platform": "gfg"
+    },
+    {
+     "title": "Longest Path in a Directed Acyclic Graph",
+     "url": "https://www.geeksforgeeks.org/problems/longest-path-in-a-directed-acyclic-graph/1",
+     "difficulty": "Hard",
+     "platform": "gfg"
+    },
+    {
+     "title": "Minimum Cost Edge Tour",
+     "url": "https://www.geeksforgeeks.org/problems/chinese-postman/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Two water Jug problem",
+     "url": "https://www.geeksforgeeks.org/problems/two-water-jug-problem3402/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
     }
    ]
   },
@@ -1046,15 +1772,33 @@
    "name": "Tries",
    "problems": [
     {
+     "title": "Implement Trie",
+     "url": "https://www.geeksforgeeks.org/problems/trie-insert-and-search0651/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
      "title": "Unique Rows in Boolean Matrix",
      "url": "https://www.geeksforgeeks.org/problems/unique-rows-in-boolean-matrix/1",
      "difficulty": "Easy",
      "platform": "gfg"
     },
     {
+     "title": "Word Break Check",
+     "url": "https://www.geeksforgeeks.org/problems/word-break1352/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
      "title": "Arrange Anagrams Together",
      "url": "https://www.geeksforgeeks.org/problems/print-anagrams-together/1",
      "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Shortest Unique Prefix for Every Word",
+     "url": "https://www.geeksforgeeks.org/problems/shortest-unique-prefix-for-every-word/1",
+     "difficulty": "Hard",
      "platform": "gfg"
     },
     {
@@ -1237,9 +1981,27 @@
      "platform": "gfg"
     },
     {
+     "title": "Nth Catalan Number",
+     "url": "https://www.geeksforgeeks.org/problems/nth-catalan-number0817/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
      "title": "Edit Distance",
      "url": "https://www.geeksforgeeks.org/problems/edit-distance3702/1",
      "difficulty": "Hard",
+     "platform": "gfg"
+    },
+    {
+     "title": "Gold Mine Problem",
+     "url": "https://www.geeksforgeeks.org/problems/gold-mine-problem2608/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Assembly Line Scheduling",
+     "url": "https://www.geeksforgeeks.org/problems/assembly-line-scheduling/1",
+     "difficulty": "Medium",
      "platform": "gfg"
     },
     {
@@ -1251,6 +2013,12 @@
     {
      "title": "Max Sum Increasing Subsequence",
      "url": "https://www.geeksforgeeks.org/problems/maximum-sum-increasing-subsequence4749/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Max Sum Without 3 Adjacent",
+     "url": "https://www.geeksforgeeks.org/problems/max-sum-without-adjacents-2/1",
      "difficulty": "Medium",
      "platform": "gfg"
     },
@@ -1285,14 +2053,44 @@
      "platform": "gfg"
     },
     {
+     "title": "Array Removals to Limit Max-Min Diff",
+     "url": "https://www.geeksforgeeks.org/problems/array-removals/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
      "title": "Longest Common Substring",
      "url": "https://www.geeksforgeeks.org/problems/longest-common-substring1452/1",
      "difficulty": "Medium",
      "platform": "gfg"
     },
     {
+     "title": "Longest Palindromic Subsequence",
+     "url": "https://www.geeksforgeeks.org/problems/longest-palindromic-subsequence-1612327878/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
      "title": "Longest Alternating Subsequence",
      "url": "https://www.geeksforgeeks.org/problems/longest-alternating-subsequence5951/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Weighted Job Scheduling",
+     "url": "https://www.geeksforgeeks.org/problems/weighted-job-scheduling/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Geek and Game of Coins",
+     "url": "https://www.geeksforgeeks.org/problems/geek-and-its-game-of-coins4043/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Count Derangements",
+     "url": "https://www.geeksforgeeks.org/problems/dearrangement-of-balls0918/1",
      "difficulty": "Medium",
      "platform": "gfg"
     },
@@ -1319,6 +2117,30 @@
       "Greedy",
       "Sorting"
      ]
+    },
+    {
+     "title": "Matrix Chain Multiplication",
+     "url": "https://www.geeksforgeeks.org/problems/matrix-chain-multiplication0303/1",
+     "difficulty": "Hard",
+     "platform": "gfg"
+    },
+    {
+     "title": "Stock Buy and Sell – Max 2 Transactions Allowed",
+     "url": "https://www.geeksforgeeks.org/problems/buy-and-sell-a-share-at-most-twice/1",
+     "difficulty": "Hard",
+     "platform": "gfg"
+    },
+    {
+     "title": "Optimal binary search tree",
+     "url": "https://www.geeksforgeeks.org/problems/optimal-binary-search-tree2214/1",
+     "difficulty": "Hard",
+     "platform": "gfg"
+    },
+    {
+     "title": "Largest 0 Sum Submatrix",
+     "url": "https://www.geeksforgeeks.org/problems/largest-rectangular-sub-matrix-whose-sum-is-0/1",
+     "difficulty": "Hard",
+     "platform": "gfg"
     }
    ]
   },
@@ -1358,6 +2180,18 @@
     {
      "title": "Count Set Bits in 1 to n",
      "url": "https://www.geeksforgeeks.org/problems/count-total-set-bits-1587115620/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Copy Set Bits in Range",
+     "url": "https://www.geeksforgeeks.org/problems/copy-set-bits-in-range0623/1",
+     "difficulty": "Easy",
+     "platform": "gfg"
+    },
+    {
+     "title": "Division without /, * and % Operators",
+     "url": "https://www.geeksforgeeks.org/problems/division-without-using-multiplication-division-and-mod-operator/1",
      "difficulty": "Medium",
      "platform": "gfg"
     },
@@ -1437,9 +2271,39 @@
    "name": "Bonus questions",
    "problems": [
     {
+     "title": "Nearly Sorted",
+     "url": "https://www.geeksforgeeks.org/problems/nearly-sorted-1587115620/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Missing And Repeating",
+     "url": "https://www.geeksforgeeks.org/problems/find-missing-and-repeating2512/1",
+     "difficulty": "Easy",
+     "platform": "gfg"
+    },
+    {
+     "title": "Sort by Set Bit Count",
+     "url": "https://www.geeksforgeeks.org/problems/sort-by-set-bit-count1153/1",
+     "difficulty": "Easy",
+     "platform": "gfg"
+    },
+    {
+     "title": "Insert Interval",
+     "url": "https://www.geeksforgeeks.org/problems/insert-interval-1666733333/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
      "title": "K Queues in Array",
      "url": "https://www.geeksforgeeks.org/problems/implement-k-queues-in-a-single-array/1",
      "difficulty": "Hard",
+     "platform": "gfg"
+    },
+    {
+     "title": "Maximize Sum After k Negations",
+     "url": "https://www.geeksforgeeks.org/problems/maximize-sum-after-k-negations1149/1",
+     "difficulty": "Easy",
      "platform": "gfg"
     },
     {
@@ -1464,6 +2328,24 @@
      "title": "Sum Pairs Across Two BSTs",
      "url": "https://www.geeksforgeeks.org/problems/brothers-from-different-root/1",
      "difficulty": "Easy",
+     "platform": "gfg"
+    },
+    {
+     "title": "Two Pairs with Same Sum",
+     "url": "https://www.geeksforgeeks.org/problems/satisfy-the-equation5847/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Divide Array into Pairs with Sum Divisible by K",
+     "url": "https://www.geeksforgeeks.org/problems/array-pair-sum-divisibility-problem3257/1",
+     "difficulty": "Medium",
+     "platform": "gfg"
+    },
+    {
+     "title": "Bridges in Graph",
+     "url": "https://www.geeksforgeeks.org/problems/critical-connections/1",
+     "difficulty": "Hard",
      "platform": "gfg"
     },
     {

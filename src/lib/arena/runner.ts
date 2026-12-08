@@ -54,7 +54,7 @@ class WorkerRunner {
     this.booting = new Promise<void>((resolve, reject) => {
       const onMsg = (e: MessageEvent<WorkerMsg>) => {
         const m = e.data;
-        if (m.type === "status") this.onStatus?.(m.text ?? null);
+        if (m.type === "status") this.onStatus?.(this.loaded ? `Restarting ${this.label}…` : (m.text ?? null));
         else if (m.type === "ready") {
           w.removeEventListener("message", onMsg);
           this.loaded = true;

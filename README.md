@@ -58,6 +58,7 @@ npm run dev        # http://localhost:3000
 npm test           # unit tests
 npm run build
 npx tsx scripts/smoke.mts   # live check of every platform adapter
+npm run arena:build         # rebuild arena problem data and verify reference solutions
 ```
 
 Optional environment variables are listed in [`.env.example`](.env.example):

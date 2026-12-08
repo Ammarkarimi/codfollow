@@ -213,7 +213,7 @@ export function SheetsBrowser({ summaries }: { summaries: SheetSummary[] }) {
 
   let shown = 0;
   const rendered = groups.map(([category, list]) => {
-    const visible = list.filter((s) => !s.id.startsWith(A2OJ_PREFIX) && matchesQuery(q, s.title, s.author, category));
+    const visible = list.filter((s) => !s.id.startsWith(A2OJ_PREFIX) && matchesQuery(q, s.title, s.author, s.description, category));
     const ladders = list.filter((s) => s.id.startsWith(A2OJ_PREFIX));
     const showA2oj = ladders.length > 0 && (matchesQuery(q, "A2OJ rating ladders", category, ladders[0].author) || ladders.some((s) => matchesQuery(q, s.title)));
     const showLadder = category === "CodFollow" && matchesQuery(q, "Personal Codeforces ladder", category);
@@ -245,7 +245,7 @@ export function SheetsBrowser({ summaries }: { summaries: SheetSummary[] }) {
       <label className="relative mb-6 block max-w-md">
         <span className="sr-only">Search sheets</span>
         <Search size={14} aria-hidden className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-ink-3" />
-        <input className="input !pl-8" type="search" placeholder="Search sheets by name or author" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <input className="input !pl-8" type="search" placeholder="Search sheets by name, author or topic" value={query} onChange={(e) => setQuery(e.target.value)} />
       </label>
 
       <div className="space-y-8">

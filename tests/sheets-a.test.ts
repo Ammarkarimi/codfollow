@@ -12,6 +12,8 @@ const BALLPARK: Record<string, [number, number]> = {
   "striver-75": [70, 80],
   "love-babbar-450": [380, 450],
   "apna-college-375": [300, 420],
+  "arsh-goyal-dsa": [250, 310],
+  "fraz-leadcoding": [280, 330],
 };
 
 const count = (s: (typeof SHEETS_A)[number]) => s.sections.reduce((n, x) => n + x.problems.length, 0);

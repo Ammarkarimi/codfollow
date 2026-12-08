@@ -52,8 +52,8 @@ const SHEETS: TufSheet[] = [
     slug: "strivers-180-master-dsa-patterns",
     meta: {
       id: "striver-180",
-      title: "Striver's 180: Master DSA Patterns (SDE Sheet successor)",
-      description: "The interview sheet takeuforward now serves in place of the SDE Sheet, grouped by topic and the pattern each problem teaches.",
+      title: "Striver's 180 (SDE Sheet successor)",
+      description: "Striver's 180 Master DSA Patterns, which takeuforward now serves in place of the SDE Sheet, grouped by topic and the pattern each problem teaches.",
       author: AUTHOR,
       sourceUrl: "https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns",
     },
@@ -63,7 +63,7 @@ const SHEETS: TufSheet[] = [
     slug: "strivers-150-master-patterns-in-dsa",
     meta: {
       id: "striver-150",
-      title: "Striver's 150: Master Patterns in DSA",
+      title: "Striver's 150 Master Patterns",
       description: "A mid-length pattern sheet between Striver's 75 and 180, organised by topic and technique.",
       author: AUTHOR,
       sourceUrl: "https://takeuforward.org/prep-hub/strivers-150-master-patterns-in-dsa",
@@ -74,8 +74,8 @@ const SHEETS: TufSheet[] = [
     slug: "strivers-75-sheet",
     meta: {
       id: "striver-75",
-      title: "Striver's 75 (Last-moment revision, successor to the 79 sheet)",
-      description: "A short last-week revision list with one strong problem per core pattern; it replaced Striver's 79 Last-Moment sheet.",
+      title: "Striver's 75 (last-moment revision)",
+      description: "A short last-week revision list with one strong problem per core pattern; it replaced Striver's 79 Last-Moment DSA sheet.",
       author: AUTHOR,
       sourceUrl: "https://takeuforward.org/prep-hub/strivers-75-sheet",
     },

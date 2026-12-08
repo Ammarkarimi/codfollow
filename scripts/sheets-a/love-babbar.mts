@@ -40,7 +40,9 @@ const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "");
 const byTitle = new Map(mirror.map((m) => [`${norm(m.Topic)}|${norm(m.Problem)}`, m]));
 
 const entries: RawEntry[] = rows.map((row, i) => {
-  const m = mirror[i] && norm(mirror[i].Problem) === norm(row.title) ? mirror[i] : byTitle.get(`${norm(row.topic)}|${norm(row.title)}`);
+  // Same row order in both; the mirror fixed a few typos, so a matching topic at the same index is enough.
+  const sameRow = mirror.length === rows.length && mirror[i] && norm(mirror[i].Topic) === norm(row.topic);
+  const m = sameRow ? mirror[i] : byTitle.get(`${norm(row.topic)}|${norm(row.title)}`);
   if (!m) report.note(`no mirror row for "${row.title}"`);
   return {
     title: row.title,
@@ -55,7 +57,7 @@ const out = assemble(
   {
     id: "love-babbar-450",
     title: "Love Babbar DSA Cracker (450)",
-    description: "Love Babbar's topic-wise list of classic placement problems, from arrays and strings to graphs and dynamic programming.",
+    description: "Love Babbar's topic-wise list of classic placement problems, from arrays to dynamic programming; repeats and article-only entries are left out.",
     author: "Love Babbar (CodeHelp)",
     sourceUrl: `https://drive.google.com/file/d/${DRIVE_ID}/view`,
   },

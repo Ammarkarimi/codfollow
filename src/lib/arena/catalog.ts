@@ -29,6 +29,17 @@ export const arenaHref = (slug: string) => `/arena/${slug}`;
 export const arenaScratchHref = (url: string, title?: string) =>
   `/arena/scratch?u=${encodeURIComponent(url)}${title ? `&t=${encodeURIComponent(title)}` : ""}`;
 
+/** The scratchpad only links back to http(s) URLs. */
+export function safeExternalUrl(raw: string | undefined | null): string | null {
+  if (!raw) return null;
+  try {
+    const u = new URL(raw);
+    return u.protocol === "https:" || u.protocol === "http:" ? u.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
 /** Tags beyond CORE_TOPICS that the arena also uses (all canonical names from src/lib/topics.ts). */
 export const EXTRA_ARENA_TAGS = ["Sorting", "Prefix Sum", "Union Find", "Queue"];
 

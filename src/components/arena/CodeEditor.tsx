@@ -47,7 +47,8 @@ function themeFor(dark: boolean): Extension {
       },
       { dark },
     ),
-    syntaxHighlighting(dark ? oneDarkHighlightStyle : defaultHighlightStyle, { fallback: true }),
+    // basicSetup registers defaultHighlightStyle as a fallback; a non-fallback style overrides it in dark mode.
+    dark ? syntaxHighlighting(oneDarkHighlightStyle) : syntaxHighlighting(defaultHighlightStyle, { fallback: true }),
   ];
 }
 

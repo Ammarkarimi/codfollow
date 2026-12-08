@@ -67,13 +67,16 @@ export async function fetchRaw(url: string, { gapMs = 150, cache = true }: { gap
         redirect: "follow",
         signal: AbortSignal.timeout(30_000),
       });
-      // CDNs answer bursts with 403/429: back off and retry rather than record a false miss.
-      if ((res.status === 403 || res.status === 429 || res.status >= 500) && attempt < 4) {
+      const out: Fetched = { status: res.status, url: res.url, body: Buffer.from(await res.arrayBuffer()) };
+      // A CDN answers bursts with 429 or an HTML 403 page: back off and retry rather than record
+      // a false miss. A JSON 401/403 from an API is a real answer (e.g. a members-only problem).
+      const isJson = (res.headers.get("content-type") ?? "").includes("json");
+      const throttled = res.status === 429 || res.status >= 500 || (res.status === 403 && !isJson);
+      if (throttled && attempt < 2) {
         await sleep(5000 * 2 ** attempt);
         continue;
       }
-      const out: Fetched = { status: res.status, url: res.url, body: Buffer.from(await res.arrayBuffer()) };
-      if (cache && (res.status === 200 || res.status === 404 || res.status === 410)) {
+      if (cache && !throttled && [200, 401, 403, 404, 410].includes(res.status)) {
         writeFileSync(bodyFile, out.body);
         writeFileSync(metaFile, JSON.stringify({ status: out.status, url: out.url }));
       }
@@ -120,6 +123,7 @@ export class Report {
 /** Slugs LeetCode renamed after a source list was written (old → current). */
 export const LEETCODE_RENAMES: Record<string, string> = {
   "implement-strstr": "find-the-index-of-the-first-occurrence-in-a-string",
+  "minimum-deletion-cost-to-avoid-repeating-letters": "minimum-time-to-make-rope-colorful",
 };
 
 const lcCacheFile = join(CACHE_DIR, "leetcode.json");
@@ -163,6 +167,9 @@ export function leetcodeSlug(url: string): string | null {
 // GeeksforGeeks
 // ---------------------------------------------------------------------------------------------
 
+/** A site kept refusing with rate-limit answers: retry the entry later instead of failing the build. */
+export class Throttled extends Error {}
+
 export interface GfgProblem {
   slug: string;
   title: string;
@@ -181,8 +188,8 @@ const isGfgArticle = (url: string) => /geeksforgeeks\.org\//i.test(url) && !gfgP
 /** Official title + difficulty for a GFG practice problem (null when it no longer exists). */
 export async function gfgProblem(slug: string): Promise<GfgProblem | null> {
   const r = await fetchRaw(`https://practiceapi.geeksforgeeks.org/api/vr/problems/${encodeURIComponent(slug)}/`, { gapMs: 300 });
-  if (r.status === 401 || r.status === 404 || r.status === 410) return null; // retired or login-only
-  if (r.status !== 200) throw new Error(`${r.status} from GFG problem API (${slug}): try again later`);
+  if ([401, 403, 404, 410].includes(r.status)) return null; // retired or members-only
+  if (r.status !== 200) throw new Throttled(`${r.status} from GFG problem API (${slug})`);
   try {
     const j = JSON.parse(r.body.toString("utf8")) as { results?: { slug?: string; problem_name?: string; difficulty?: string } };
     const res = j.results;
@@ -199,9 +206,9 @@ export async function gfgProblem(slug: string): Promise<GfgProblem | null> {
  * something the user can actually submit to.
  */
 export async function gfgArticlePractice(url: string): Promise<string | null> {
-  const r = await fetchRaw(url, { gapMs: 1200 });
+  const r = await fetchRaw(url, { gapMs: 1500 });
   if (r.status === 404 || r.status === 410) return null;
-  if (r.status !== 200) throw new Error(`${r.status} from ${url}: try again later`);
+  if (r.status !== 200) throw new Throttled(`${r.status} from ${url}`);
   const html = r.body.toString("utf8");
   const slugs = new Set<string>();
   for (const m of html.matchAll(/href="https?:\/\/(?:practice\.|www\.)?geeksforgeeks\.org\/problems\/([^/"?#]+)/gi)) slugs.add(m[1]);
@@ -240,7 +247,7 @@ export interface ResolvedProblem extends SheetProblem {
  * Returns null when the entry only links to an article or video with no practice problem.
  */
 export async function resolveEntry(e: RawEntry, report: Report): Promise<ResolvedProblem | null> {
-  const links = e.links.filter((l) => /^https?:\/\//i.test(l?.trim() ?? "")).map((l) => l.trim());
+  const links = [...new Set(e.links.filter((l) => /^https?:\/\//i.test(l?.trim() ?? "")).map((l) => l.trim()))];
 
   // 1. LeetCode
   for (const l of links) {
@@ -325,19 +332,39 @@ export function writeSheet(sheet: Sheet, report: Report, extra: Record<string, n
   report.print();
 }
 
-/** Runs the resolver over entries with a progress line. */
+/**
+ * Runs the resolver over entries with a progress line. Entries that hit rate limiting (GFG's CDN
+ * throttles bursts for minutes at a time) are retried after a pause, up to three more rounds.
+ */
 export async function resolveAll(entries: RawEntry[], report: Report) {
+  const results: (ResolvedProblem | null | undefined)[] = new Array(entries.length);
+  let pending = entries.map((_, k) => k);
+  for (let round = 0; pending.length && round < 4; round++) {
+    if (round) {
+      console.log(`  [${report.sheetId}] ${pending.length} rate-limited, retrying in ${60 * round}s`);
+      await sleep(60_000 * round);
+    }
+    const retry: number[] = [];
+    for (const [n, k] of pending.entries()) {
+      if ((n + 1) % 50 === 0) console.log(`  [${report.sheetId}] ${n + 1}/${pending.length}`);
+      try {
+        results[k] = await resolveEntry(entries[k], report);
+      } catch (e) {
+        if (!(e instanceof Throttled)) throw e;
+        retry.push(k);
+      }
+    }
+    pending = retry;
+  }
+  for (const k of pending) report.issue(`gave up after rate limiting: "${entries[k].title}" ${entries[k].links.join(", ")}`);
+
   const out: { section: string; problem: ResolvedProblem; fallback?: SheetProblem }[] = [];
   const skipped: RawEntry[] = [];
-  let i = 0;
-  for (const e of entries) {
-    i++;
-    if (i % 50 === 0) console.log(`  [${report.sheetId}] ${i}/${entries.length}`);
-    const p = await resolveEntry(e, report);
+  entries.forEach((e, k) => {
+    const p = results[k];
     if (p) out.push({ section: e.section, problem: p, fallback: e.fallback });
-    else skipped.push(e);
-  }
+    else if (p === null) skipped.push(e);
+  });
   for (const s of skipped) report.note(`skipped "${s.title}" (${s.section}): no practice problem behind ${s.links.join(", ") || "no link"}`);
   return { resolved: out, skipped };
 }
-

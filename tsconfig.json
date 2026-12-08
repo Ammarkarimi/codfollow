@@ -39,7 +39,9 @@
     ".next-co/types/**/*.ts",
     ".next-co/dev/types/**/*.ts",
     ".next-gr/types/**/*.ts",
-    ".next-gr/dev/types/**/*.ts"
+    ".next-gr/dev/types/**/*.ts",
+    ".next-arena/types/**/*.ts",
+    ".next-arena/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",

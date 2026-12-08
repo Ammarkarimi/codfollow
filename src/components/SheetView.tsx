@@ -73,7 +73,6 @@ export function SheetView({ sheet }: { sheet: Sheet }) {
     const first = sheet.sections.findIndex((sec) => sec.problems.some((p) => !done[p.url]));
     setOpen((o) => o ?? { [Math.max(0, first)]: true });
     // Only once, when progress first loads: later ticks must not re-fold the page.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hydrated]);
   const isOpen = (s: number) => (q ? true : open ? !!open[s] : total <= FOLD_ABOVE || s === 0);
   const setAll = (value: boolean) => setOpen(Object.fromEntries(sheet.sections.map((_, s) => [s, value])));

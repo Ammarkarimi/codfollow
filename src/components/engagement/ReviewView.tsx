@@ -185,7 +185,7 @@ export function ReviewView() {
                 <BarList items={review.topSheets.map((s) => ({ name: sheetTitle(s.id), count: s.count }))} unit="ticked" limit={5} />
               ) : (
                 <p className="py-6 text-center text-sm text-ink-2">
-                  No sheet ticks this year. <Link href="/sheets" className="text-accent hover:underline">Pick a sheet</Link>
+                  No sheet ticks this year. <Link href="/sheets" className="text-accent underline underline-offset-2">Pick a sheet</Link>
                 </p>
               )}
             </Card>

@@ -38,6 +38,8 @@ export function UserMenu({ compact = false }: { compact?: boolean }) {
     await fetch("/api/auth/signout", { method: "POST" }).catch(() => {});
     clearLocalAccountData();
     resetSession({ status: "unauthenticated", user: null, authRequired: true });
+    // A full page load on purpose: it drops every in-memory copy of the signed-out account.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
     location.href = "/";
   }
 

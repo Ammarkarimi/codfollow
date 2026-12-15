@@ -4,6 +4,7 @@ import { addDays, todayKey } from "@/lib/dates";
 import { INK, SEQ_BLUE, SERIES } from "@/lib/palette";
 import { fetchAll } from "@/lib/platforms";
 import { PLATFORM_BY_ID, PLATFORMS } from "@/lib/platforms/meta";
+import { upstreamLimit } from "@/lib/rate-limit";
 import { hasAnyHandle, parseProfileParams } from "@/lib/share";
 
 export const maxDuration = 30;
@@ -23,6 +24,9 @@ export async function GET(req: NextRequest) {
   if (!hasAnyHandle(cfg.handles))
     return new Response("Add handles, e.g. /api/card?cf=tourist&lc=lee215", { status: 400 });
 
+  // Public (README embeds); the CDN caches each URL, so this only bites on cache misses.
+  const limited = upstreamLimit(req, "card", 60);
+  if (limited) return limited;
   const a = aggregate(await fetchAll(cfg.handles));
   const name = esc((cfg.name || a.identity.name || "Coder").slice(0, 32));
   const W = 520;

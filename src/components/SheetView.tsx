@@ -68,12 +68,15 @@ export function SheetView({ sheet }: { sheet: Sheet }) {
   const shown = visible.reduce((n, l) => n + l.length, 0);
 
   // Long sheets open folded, with only the section holding your next unsolved problem expanded.
-  useEffect(() => {
-    if (!hydrated || total <= FOLD_ABOVE) return;
-    const first = sheet.sections.findIndex((sec) => sec.problems.some((p) => !done[p.url]));
-    setOpen((o) => o ?? { [Math.max(0, first)]: true });
-    // Only once, when progress first loads: later ticks must not re-fold the page.
-  }, [hydrated]);
+  // Decided once, when progress first loads (during render, not in an effect): later ticks must not re-fold the page.
+  const [foldDecided, setFoldDecided] = useState(false);
+  if (hydrated && !foldDecided) {
+    setFoldDecided(true);
+    if (total > FOLD_ABOVE && open === null) {
+      const first = sheet.sections.findIndex((sec) => sec.problems.some((p) => !done[p.url]));
+      setOpen({ [Math.max(0, first)]: true });
+    }
+  }
   const isOpen = (s: number) => (q ? true : open ? !!open[s] : total <= FOLD_ABOVE || s === 0);
   const setAll = (value: boolean) => setOpen(Object.fromEntries(sheet.sections.map((_, s) => [s, value])));
   const toggleSection = (s: number) => setOpen((o) => ({ ...(o ?? Object.fromEntries(sheet.sections.map((_, k) => [k, isOpen(k)]))), [s]: !isOpen(s) }));
@@ -102,7 +105,17 @@ export function SheetView({ sheet }: { sheet: Sheet }) {
   }, [flash]);
 
   const allOpen = sheet.sections.every((_, s) => isOpen(s));
-  let lastGroup: string | undefined;
+  // A group heading ("Step 1: Basics") is shown above the first visible section of each group.
+  const groupHeaders: (string | undefined)[] = [];
+  for (let s = 0, last: string | undefined; s < sheet.sections.length; s++) {
+    if (!visible[s].length) {
+      groupHeaders.push(undefined);
+      continue;
+    }
+    const { group } = splitSection(sheet.sections[s].name);
+    groupHeaders.push(group && group !== last ? group : undefined);
+    last = group;
+  }
 
   return (
     <div className="max-w-4xl">
@@ -115,7 +128,7 @@ export function SheetView({ sheet }: { sheet: Sheet }) {
           {sheet.author && <>Curated by {sheet.author}</>}
           {sheet.author && sheet.sourceUrl && " · "}
           {sheet.sourceUrl && (
-            <a href={sheet.sourceUrl} target="_blank" rel="noreferrer" className="text-accent hover:underline">
+            <a href={sheet.sourceUrl} target="_blank" rel="noreferrer" className="text-accent underline underline-offset-2">
               original sheet ↗
             </a>
           )}
@@ -166,7 +179,7 @@ export function SheetView({ sheet }: { sheet: Sheet }) {
             <input type="checkbox" checked={hideDone} onChange={(e) => setHideDone(e.target.checked)} /> Hide solved
           </label>
           {sheet.sections.length > 1 && !q && (
-            <button className="ml-auto text-accent hover:underline" onClick={() => setAll(!allOpen)}>
+            <button className="ml-auto text-accent underline underline-offset-2" onClick={() => setAll(!allOpen)}>
               {allOpen ? "Collapse all" : "Expand all"}
             </button>
           )}
@@ -183,9 +196,8 @@ export function SheetView({ sheet }: { sheet: Sheet }) {
         {sheet.sections.map((sec, s) => {
           const list = visible[s];
           if (!list.length) return null;
-          const { group, label } = splitSection(sec.name);
-          const groupHeader = group && group !== lastGroup ? group : undefined;
-          lastGroup = group;
+          const { label } = splitSection(sec.name);
+          const groupHeader = groupHeaders[s];
           const secDone = sec.problems.filter((p) => solvedMap[p.url]).length;
           const expanded = isOpen(s);
           const bodyId = `sheet-section-${s}`;

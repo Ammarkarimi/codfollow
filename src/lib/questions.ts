@@ -23,7 +23,9 @@ export function parseQuestionUrl(raw: string): ParsedQuestionUrl | null {
   const host = u.hostname.replace(/^www\./, "");
   const parts = u.pathname.split("/").filter(Boolean);
 
-  if (host.endsWith("leetcode.com") || host.endsWith("leetcode.cn")) {
+  const isHost = (domain: string) => host === domain || host.endsWith(`.${domain}`);
+
+  if (isHost("leetcode.com") || isHost("leetcode.cn")) {
     const i = parts.indexOf("problems");
     const slug = i >= 0 ? parts[i + 1] : undefined;
     if (!slug) return null;
@@ -50,7 +52,7 @@ export function parseQuestionUrl(raw: string): ParsedQuestionUrl | null {
     if (!slug) return null;
     return { platform: "codechef", url: `https://www.codechef.com/problems/${slug}`, key: `codechef:${slug}`, slug, guessTitle: slug };
   }
-  if (host.endsWith("geeksforgeeks.org")) {
+  if (isHost("geeksforgeeks.org")) {
     const i = parts.indexOf("problems");
     const slug = i >= 0 ? parts[i + 1] : parts[parts.length - 1];
     if (!slug) return null;

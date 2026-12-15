@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback } from "react";
+import { useCallback, useMemo } from "react";
 import { recordActivity } from "@/lib/activity";
 import { newQuestion, type TrackedQuestion } from "@/lib/tracker";
 import { initialSrs } from "@/lib/srs";
@@ -10,7 +10,7 @@ import { STORAGE, useLocalStorage } from "./useLocalStorage";
 export function useSheetProgress(sheetId: string) {
   const [progress, setProgress, hydrated] = useLocalStorage<Record<string, Record<string, boolean>>>(STORAGE.sheetProgress, {});
   const [, setTracker] = useLocalStorage<TrackedQuestion[]>(STORAGE.tracker, []);
-  const done = progress[sheetId] ?? {};
+  const done = useMemo(() => progress[sheetId] ?? {}, [progress, sheetId]);
 
   const toggle = useCallback(
     (p: { url: string; title: string; difficulty?: string; tags?: string[] }, syncToTracker: boolean) => {

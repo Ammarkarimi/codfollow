@@ -532,7 +532,11 @@ Find the longest walk between two clearings that never reuses a trail, and print
         while (st.length) {
           const u = st.pop()!;
           best = Math.max(best, d[u]);
-          for (const [v, w] of adj[u]) if (d[v] < 0) (d[v] = d[u] + w), st.push(v);
+          for (const [v, w] of adj[u])
+            if (d[v] < 0) {
+              d[v] = d[u] + w;
+              st.push(v);
+            }
         }
       }
       return String(best);

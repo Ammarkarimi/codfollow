@@ -4,6 +4,7 @@ import { getDb } from "@/lib/db";
 import { sessionFrom, ensureUserRow } from "@/lib/auth/server";
 import { getUser, userByToken } from "./repo";
 import type { PublicUser } from "./types";
+import { allow, clientIp } from "@/lib/rate-limit";
 import { ApiError } from "./validate";
 
 /** Shared plumbing for the groups route handlers: auth, JSON bodies, errors, rate limits. */
@@ -64,21 +65,9 @@ export async function authed(req: NextRequest): Promise<{ db: Client; user: Publ
   return { db, user };
 }
 
-/* ---------- in-memory sliding-window rate limit (per process; good enough for abuse spikes) ---------- */
+/* ---------- rate limits (see lib/rate-limit) ---------- */
 
-const hits = new Map<string, number[]>();
-
-export function allow(key: string, limit: number, windowMs: number, now = Date.now()): boolean {
-  const list = (hits.get(key) ?? []).filter((t) => now - t < windowMs);
-  if (list.length >= limit) {
-    hits.set(key, list);
-    return false;
-  }
-  list.push(now);
-  hits.set(key, list);
-  if (hits.size > 10_000) for (const [k, v] of hits) if (!v.length || now - v[v.length - 1] > 3600_000) hits.delete(k);
-  return true;
-}
+export { allow, clientIp };
 
 export function limit(key: string, max: number, windowMs: number): void {
   if (!allow(key, max, windowMs)) throw new ApiError(429, "Too many requests. Slow down a little and try again.");
@@ -87,8 +76,5 @@ export function limit(key: string, max: number, windowMs: number): void {
 /** Writes: 60 a minute per user. */
 export const writeLimit = (userId: string) => limit(`w:${userId}`, 60, 60_000);
 
-export function clientIp(req: NextRequest): string {
-  return req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || req.headers.get("x-real-ip") || "local";
-}
 
 export type IdCtx = { params: Promise<{ id: string }> };

@@ -15,7 +15,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const sheet = getSheet(id);
-  if (!sheet) return { title: "Imported sheet", robots: { index: false } };
+  if (!sheet) return { title: "Your sheet", robots: { index: false } };
   return {
     title: sheet.title,
     description: sheet.author ? `${sheet.description} Curated by ${sheet.author}; track your progress on CodFollow.` : sheet.description,

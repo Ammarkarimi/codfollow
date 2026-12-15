@@ -13,7 +13,8 @@ import { PlatformDot, PlatformName } from "./PlatformDot";
 import { Card, StatTile, fmt } from "./ui";
 
 const INSIGHT_ICON: Record<Insight["kind"], typeof Target> = { focus: Target, tier: TrendingUp, streak: Flame, momentum: TrendingUp, info: Lightbulb };
-const SERIES_INK = (slot: number) => (slot === 4 ? "#0b0b0b" : "#ffffff");
+/** Label colour on a series fill (1-based slot), chosen per theme in globals.css for ≥4.5:1 contrast. */
+const SERIES_INK = (slot: number) => `var(--series-${slot}-ink)`;
 
 export function ProfileView({ platforms, name, actions }: { platforms: PlatformStats[]; name?: string; actions?: React.ReactNode }) {
   const [filter, setFilter] = useState<PlatformId | "all">("all");
@@ -54,7 +55,7 @@ export function ProfileView({ platforms, name, actions }: { platforms: PlatformS
                 {p.ok ? (
                   <CheckCircle2 size={14} className="ml-auto shrink-0 text-[var(--good-ink)]" aria-label="connected" />
                 ) : (
-                  <AlertTriangle size={14} className="ml-auto shrink-0 text-[var(--critical)]" aria-label="error" />
+                  <AlertTriangle size={14} className="ml-auto shrink-0 text-[var(--critical-ink)]" aria-label="error" />
                 )}
                 <a href={p.profileUrl} target="_blank" rel="noreferrer" className="text-ink-3 hover:text-ink" aria-label={`Open ${PLATFORM_BY_ID[p.platform].name} profile`}>
                   <ExternalLink size={13} />
@@ -66,7 +67,7 @@ export function ProfileView({ platforms, name, actions }: { platforms: PlatformS
             <div className="mt-3 rounded-lg bg-surface-2 p-2.5 text-xs text-ink-2">
               {failed.map((f) => (
                 <div key={f.platform}>
-                  <AlertTriangle size={12} className="mr-1 inline text-[var(--critical)]" aria-hidden />
+                  <AlertTriangle size={12} className="mr-1 inline text-[var(--critical-ink)]" aria-hidden />
                   <strong>{PLATFORM_BY_ID[f.platform].name}:</strong> {f.error}
                 </div>
               ))}

@@ -145,7 +145,7 @@ function Running({ session, setSession }: { session: MockSession; setSession: Se
         </div>
         <div
           className="rounded-lg border border-line bg-surface px-3 py-1 font-mono text-lg font-semibold tabular"
-          style={{ color: left < 5 * 60_000 ? "var(--critical)" : undefined }}
+          style={{ color: left < 5 * 60_000 ? "var(--critical-ink)" : undefined }}
           role="timer"
           aria-label="Time left"
         >
@@ -183,7 +183,7 @@ function Running({ session, setSession }: { session: MockSession; setSession: Se
         })}
       </div>
 
-      {error && <p className="text-sm" style={{ color: "var(--critical)" }}>{error}</p>}
+      {error && <p className="text-sm" style={{ color: "var(--critical-ink)" }}>{error}</p>}
       {session.slugs.map((s, i) => {
         const p = problems[s];
         if (!p) return active === i && !error ? <Loader2 key={s} size={18} className="animate-spin text-ink-3" aria-label="Loading" /> : null;

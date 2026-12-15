@@ -5,17 +5,6 @@ function grid(r: Rng, rows: number, cols: number, density: number): string[] {
   return Array.from({ length: rows }, () => Array.from({ length: cols }, () => (r.bool(density) ? "#" : ".")).join(""));
 }
 
-/** Random tree on nodes 1..n as an edge list [u, v]. */
-function treeEdges(r: Rng, n: number, deep = false): [number, number][] {
-  const perm = r.shuffle(Array.from({ length: n }, (_, i) => i + 1));
-  const edges: [number, number][] = [];
-  for (let k = 1; k < n; k++) {
-    const p = perm[deep ? r.int(Math.max(0, k - 2), k - 1) : r.int(0, k - 1)];
-    edges.push(r.bool() ? [p, perm[k]] : [perm[k], p]);
-  }
-  return r.shuffle(edges);
-}
-
 export const MEDIUM_A: ProblemDef[] = [
   {
     slug: "longest-fresh-streak",

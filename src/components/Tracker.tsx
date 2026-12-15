@@ -54,10 +54,12 @@ export function Tracker() {
       .filter((q) => (status === "any" || q.status === status) && (!tag || q.tags.includes(tag)) && (!s || q.title.toLowerCase().includes(s) || q.notes.toLowerCase().includes(s)))
       .sort((a, b) => b.addedAt.localeCompare(a.addedAt));
   }, [items, search, status, tag]);
+  // Captured once per visit: render must stay pure, and "due this week" doesn't need live ticking.
+  const [loadedAt] = useState(() => Date.now());
   const upcoming = useMemo(() => {
-    const in7 = new Date(Date.now() + 7 * 86400_000).toISOString().slice(0, 10);
+    const in7 = new Date(loadedAt + 7 * 86400_000).toISOString().slice(0, 10);
     return items.filter((q) => q.srs && q.srs.due > today() && q.srs.due <= in7).length;
-  }, [items]);
+  }, [items, loadedAt]);
 
   const update = (id: string, patch: Partial<TrackedQuestion> | ((q: TrackedQuestion) => Partial<TrackedQuestion>)) =>
     setItems((list) => list.map((q) => (q.id === id ? { ...q, ...(typeof patch === "function" ? patch(q) : patch) } : q)));

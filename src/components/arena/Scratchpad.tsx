@@ -77,7 +77,7 @@ export function Scratchpad({ url, title }: { url: string | null; title: string }
         title={title || "Scratchpad"}
         sub={
           url ? (
-            <a href={url} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 text-accent hover:underline">
+            <a href={url} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 text-accent underline underline-offset-2">
               Open the original problem on {host} <ExternalLink size={12} aria-hidden />
             </a>
           ) : (

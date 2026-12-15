@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check, CircleDashed, ExternalLink, Pin, Swords, Trash2 } from "lucide-react";
 import { Meter } from "@/components/charts/Bars";
 import { Card } from "@/components/ui";
@@ -8,7 +8,7 @@ import { useSheetProgress } from "@/hooks/useSheetProgress";
 import { api, timeAgo } from "@/lib/groups/client";
 import type { Challenge, GroupDetail, SourceStatus } from "@/lib/groups/types";
 import { LIMITS } from "@/lib/groups/validate";
-import { ErrorNote, Initials, SourcesNote, Spinner, useApiGet } from "./shared";
+import { ErrorNote, SourcesNote, Spinner, useApiGet } from "./shared";
 
 /** Any member pins a problem as the group challenge; everyone sees who has solved it so far. */
 export function ChallengesTab({ detail }: { detail: GroupDetail }) {
@@ -16,7 +16,7 @@ export function ChallengesTab({ detail }: { detail: GroupDetail }) {
   const { data, error, loading, reload } = useApiGet<{ challenges: Challenge[]; sources: SourceStatus[] }>(`/api/groups/${groupId}/challenges`);
   // Ticking a challenge works like a one-problem sheet: it records sheet_tick activity that syncs.
   const { done, toggle, hydrated } = useSheetProgress(`group-${groupId}`);
-  const now = Date.now();
+  const now = useNow();
   const list = data?.challenges ?? [];
   const open = list.filter((c) => !c.endsAt || Date.parse(c.endsAt) > now);
   const past = list.filter((c) => c.endsAt && Date.parse(c.endsAt) <= now);
@@ -36,13 +36,13 @@ export function ChallengesTab({ detail }: { detail: GroupDetail }) {
           <>
             <SourcesNote sources={data.sources} members={detail.members} loading={loading} onRefresh={reload} />
             {open.map((c) => (
-              <ChallengeCard key={c.id} c={c} detail={detail} ticked={hydrated && c.ref in done ? !!done[c.ref] : undefined} onTick={() => toggle({ url: c.ref, title: c.title }, true)} onRemoved={reload} />
+              <ChallengeCard now={now} key={c.id} c={c} detail={detail} ticked={hydrated && c.ref in done ? !!done[c.ref] : undefined} onTick={() => toggle({ url: c.ref, title: c.title }, true)} onRemoved={reload} />
             ))}
             {past.length > 0 && (
               <>
                 <h2 className="mt-2 text-sm font-semibold text-ink-2">Ended</h2>
                 {past.map((c) => (
-                  <ChallengeCard key={c.id} c={c} detail={detail} ticked={hydrated && c.ref in done ? !!done[c.ref] : undefined} onTick={() => toggle({ url: c.ref, title: c.title }, true)} onRemoved={reload} />
+                  <ChallengeCard now={now} key={c.id} c={c} detail={detail} ticked={hydrated && c.ref in done ? !!done[c.ref] : undefined} onTick={() => toggle({ url: c.ref, title: c.title }, true)} onRemoved={reload} />
                 ))}
               </>
             )}
@@ -54,7 +54,7 @@ export function ChallengesTab({ detail }: { detail: GroupDetail }) {
   );
 }
 
-function ChallengeCard({ c, detail, ticked, onTick, onRemoved }: { c: Challenge; detail: GroupDetail; ticked?: boolean; onTick: () => void; onRemoved: () => void }) {
+function ChallengeCard({ c, detail, now, ticked, onTick, onRemoved }: { c: Challenge; detail: GroupDetail; now: number; ticked?: boolean; onTick: () => void; onRemoved: () => void }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const me = detail.me;
@@ -68,7 +68,7 @@ function ChallengeCard({ c, detail, ticked, onTick, onRemoved }: { c: Challenge;
   const memberIds = new Set(detail.members.map((m) => m.id));
   const solvedCount = [...solverIds].filter((id) => memberIds.has(id)).length;
   const canRemove = c.setBy === me || detail.group.ownerId === me;
-  const ended = !!c.endsAt && Date.parse(c.endsAt) <= Date.now();
+  const ended = !!c.endsAt && Date.parse(c.endsAt) <= now;
   const internal = c.url.startsWith("/");
 
   const remove = async () => {
@@ -149,8 +149,11 @@ function PinForm({ groupId, onPinned }: { groupId: string; onPinned: () => void 
   const [endsOn, setEndsOn] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Latest URL for the async title lookup: a pasted URL may change before the response arrives.
   const urlRef = useRef(url);
-  urlRef.current = url;
+  useEffect(() => {
+    urlRef.current = url;
+  }, [url]);
 
   // Fill the title from the problem URL (same resolver as the revision tracker).
   const resolve = async () => {
@@ -209,4 +212,14 @@ function PinForm({ groupId, onPinned }: { groupId: string; onPinned: () => void 
       </form>
     </Card>
   );
+}
+
+/** Current time, refreshed every minute, so challenge deadlines flip to "ended" while the page is open. */
+function useNow(): number {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const t = setInterval(() => setNow(Date.now()), 60_000);
+    return () => clearInterval(t);
+  }, []);
+  return now;
 }

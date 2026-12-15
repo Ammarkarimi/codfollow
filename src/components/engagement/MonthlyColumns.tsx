@@ -96,7 +96,8 @@ export function MonthlyColumns({ months, year }: { months: MonthDatum[]; year: n
         <svg
           width={width}
           height={H}
-          role="img"
+          // A group, not one image: each month column below is focusable and announces its own numbers.
+          role="group"
           aria-label={`Problems solved per month in ${year}: ${months.map((m) => `${MONTHS[m.month]} ${m.problems}`).join(", ")}`}
           onPointerLeave={() => {
             hide();
@@ -132,6 +133,7 @@ export function MonthlyColumns({ months, year }: { months: MonthDatum[]; year: n
                   height={plotH}
                   fill="transparent"
                   tabIndex={0}
+                  role="img"
                   aria-label={`${MONTHS[m.month]}: ${m.problems} problems, ${m.xp} XP, ${m.activeDays} active days`}
                   onPointerMove={(e) => {
                     setHover(i);

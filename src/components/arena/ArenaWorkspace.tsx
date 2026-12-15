@@ -104,7 +104,7 @@ export function ArenaWorkspace({ problem, prev, next }: { problem: ArenaProblem;
                     </span>
                     <span className="ml-auto text-xs text-ink-3">{ago(s.at)}</span>
                     <button
-                      className="text-xs text-accent hover:underline"
+                      className="text-xs text-accent underline underline-offset-2"
                       onClick={() => {
                         setLoadReq({ code: s.code, language: s.language, nonce: Date.now() });
                         setPane("problem");

@@ -8,7 +8,6 @@
 import { parseQuestionUrl } from "../../src/lib/questions";
 import { assemble, fetchRaw, readXlsx, Report, resolveAll, writeSheet, type RawEntry, type XlsxSheet } from "./lib.mts";
 
-const isUrl = (s: string | undefined): s is string => !!s && /^https?:\/\/\S+$/i.test(s.trim());
 const guessTitle = (url: string) => parseQuestionUrl(url)?.guessTitle ?? url;
 
 async function exportXlsx(id: string): Promise<XlsxSheet> {

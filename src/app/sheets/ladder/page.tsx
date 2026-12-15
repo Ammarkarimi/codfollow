@@ -61,7 +61,7 @@ export default function LadderPage() {
           handle ? (
             <>Built for <strong>@{handle}</strong> from your accepted submissions.</>
           ) : (
-            <>No Codeforces handle connected, so this ladder is generic. <Link className="text-accent hover:underline" href="/connect">Connect one</Link> to skip problems you&apos;ve solved.</>
+            <>No Codeforces handle connected, so this ladder is generic. <Link className="text-accent underline underline-offset-2" href="/connect">Connect one</Link> to skip problems you&apos;ve solved.</>
           )
         }
       >
@@ -79,7 +79,7 @@ export default function LadderPage() {
         </form>
       </PageHeader>
 
-      {error && <div className="card mb-4 p-4 text-sm text-[var(--critical)]">{error}</div>}
+      {error && <div className="card mb-4 p-4 text-sm text-[var(--critical-ink)]">{error}</div>}
       {!data && !error && <div className="py-16 text-center text-sm text-ink-2">Building your ladder from the Codeforces problemset…</div>}
       {data && (
         <div className={loading ? "opacity-60" : ""}>

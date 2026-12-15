@@ -44,7 +44,11 @@ const writeJson = (key: string, v: unknown) => {
 function enqueue(events: ActivityEvent[]) {
   const queue = readJson<ActivityEvent[]>(QUEUE_KEY, []);
   const ids = new Set(queue.map((e) => e.id));
-  for (const e of events) if (isSyncKind(e.kind) && !ids.has(e.id)) (ids.add(e.id), queue.push(e));
+  for (const e of events)
+    if (isSyncKind(e.kind) && !ids.has(e.id)) {
+      ids.add(e.id);
+      queue.push(e);
+    }
   writeJson(QUEUE_KEY, queue.slice(-MAX_QUEUE));
 }
 

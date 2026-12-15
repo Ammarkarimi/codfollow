@@ -73,7 +73,7 @@ export default function DashboardPage() {
       <div className="py-24 text-center text-sm text-ink-2">
         {error ? (
           <>
-            <p className="text-[var(--critical)]">{error}</p>
+            <p className="text-[var(--critical-ink)]">{error}</p>
             <button className="btn mt-3" onClick={load}>Try again</button>
           </>
         ) : (

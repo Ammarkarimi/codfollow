@@ -99,7 +99,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen">
       <AccountSync />
       <ActivitySync />
-      <AchievementToast />
+      {/* Achievements belong to an account: a signed-out visitor has none to announce (or to mark as seen). */}
+      {signedIn && <AchievementToast />}
       <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-line bg-surface/90 px-4 backdrop-blur">
         {!isLanding && !isSignin && (
           <button className="btn !px-2 lg:hidden" aria-label="Open navigation" onClick={() => setOpen((o) => !o)}>

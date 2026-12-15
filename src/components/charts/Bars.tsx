@@ -41,7 +41,7 @@ export function BarList({
         ))}
       </ul>
       {items.length > limit && (
-        <button className="mt-3 text-xs text-accent hover:underline" onClick={() => setExpanded((e) => !e)}>
+        <button className="mt-3 text-xs text-accent underline underline-offset-2" onClick={() => setExpanded((e) => !e)}>
           {expanded ? "Show fewer" : `Show all ${items.length}`}
         </button>
       )}

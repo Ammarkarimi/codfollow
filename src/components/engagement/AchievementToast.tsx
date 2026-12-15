@@ -133,7 +133,7 @@ function ToastCard({ toast, onDismiss }: { toast: Toast; onDismiss: (key: number
         ) : (
           <div className="text-sm">{toast.text}</div>
         )}
-        <Link href="/today#achievements" className="mt-1 inline-block text-xs text-accent hover:underline" onClick={close}>
+        <Link href="/today#achievements" className="mt-1 inline-block text-xs text-accent underline underline-offset-2" onClick={close}>
           See all achievements
         </Link>
       </div>

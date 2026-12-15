@@ -201,7 +201,8 @@ export function LibraryBrowser({ initialQuery, initial }: { initialQuery: Librar
   const showTagOption = query.tag && !tagOptions.some((t) => t.name === query.tag);
   const sourceName = SOURCES.find((s) => s.id === query.source)!.name;
 
-  const RowActions = ({ p }: { p: LibraryProblem }) => {
+  // Plain render helpers (not components): defining components inside render remounts them every time.
+  const rowActions = (p: LibraryProblem) => {
     const { inTracker } = statusOf(p);
     return (
       <div className="flex justify-end gap-1">
@@ -221,7 +222,7 @@ export function LibraryBrowser({ initialQuery, initial }: { initialQuery: Librar
     );
   };
 
-  const Level = ({ p }: { p: LibraryProblem }) =>
+  const level = (p: LibraryProblem) =>
     p.difficulty ? <span className="chip !py-0">{p.difficulty}</span> : p.rating !== undefined ? <span className="tabular">{p.rating}</span> : <span className="text-ink-3">–</span>;
 
   return (
@@ -281,7 +282,7 @@ export function LibraryBrowser({ initialQuery, initial }: { initialQuery: Librar
           </label>
         )}
         {filtered && (
-          <button className="text-xs text-accent hover:underline" onClick={clearFilters}>
+          <button className="text-xs text-accent underline underline-offset-2" onClick={clearFilters}>
             Clear filters
           </button>
         )}
@@ -304,8 +305,8 @@ export function LibraryBrowser({ initialQuery, initial }: { initialQuery: Librar
                 {trackerTitle(pick.p)}
                 <ExternalLink size={11} className="text-ink-3" aria-hidden />
               </a>
-              <Level p={pick.p} />
-              <RowActions p={pick.p} />
+              {level(pick.p)}
+              {rowActions(pick.p)}
               <button className="btn !py-1 text-xs" onClick={randomUnsolved} disabled={picking}>
                 Another
               </button>
@@ -338,14 +339,14 @@ export function LibraryBrowser({ initialQuery, initial }: { initialQuery: Librar
             </span>
           ) : (
             <span className="sm:ml-auto">
-              <Link href="/connect" className="text-accent hover:underline">Connect your Codeforces handle</Link> to see what you&apos;ve solved.
+              <Link href="/connect" className="text-accent underline underline-offset-2">Connect your Codeforces handle</Link> to see what you&apos;ve solved.
             </span>
           ))}
       </div>
 
       {error && (
         <div className="card mb-3 flex flex-wrap items-center gap-3 p-4 text-sm">
-          <span className="text-[var(--critical)]">{error}</span>
+          <span className="text-[var(--critical-ink)]">{error}</span>
           <button className="btn ml-auto" onClick={() => setRetry((n) => n + 1)}>
             Try again
           </button>
@@ -382,7 +383,7 @@ export function LibraryBrowser({ initialQuery, initial }: { initialQuery: Librar
                   <tr>
                     <td colSpan={7} className="px-4 py-10 text-center text-ink-2">
                       No problems match these filters.{" "}
-                      <button className="text-accent hover:underline" onClick={clearFilters}>
+                      <button className="text-accent underline underline-offset-2" onClick={clearFilters}>
                         Clear filters
                       </button>
                     </td>
@@ -406,7 +407,7 @@ export function LibraryBrowser({ initialQuery, initial }: { initialQuery: Librar
                         </a>
                       </td>
                       <td className="whitespace-nowrap px-2 py-2">
-                        <Level p={p} />
+                        {level(p)}
                       </td>
                       <td className="px-2 py-2">
                         <div className="flex flex-wrap items-center gap-1">
@@ -426,7 +427,7 @@ export function LibraryBrowser({ initialQuery, initial }: { initialQuery: Librar
                         {p.acRate !== undefined ? `${p.acRate.toFixed(1)}%` : p.solvedCount !== undefined ? fmt(p.solvedCount) : "–"}
                       </td>
                       <td className="px-4 py-2">
-                        <RowActions p={p} />
+                        {rowActions(p)}
                       </td>
                     </tr>
                   );

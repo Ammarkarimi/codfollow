@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { basicSetup } from "codemirror";
 import { cpp } from "@codemirror/lang-cpp";
 import { java } from "@codemirror/lang-java";
 import { javascript } from "@codemirror/lang-javascript";
 import { python } from "@codemirror/lang-python";
-import { indentUnit, syntaxHighlighting, defaultHighlightStyle } from "@codemirror/language";
+import { HighlightStyle, indentUnit, syntaxHighlighting, defaultHighlightStyle } from "@codemirror/language";
 import { indentWithTab } from "@codemirror/commands";
 import { Compartment, EditorState, Prec, type Extension } from "@codemirror/state";
 import { EditorView, keymap } from "@codemirror/view";
@@ -21,6 +21,10 @@ const LANG_EXT: Record<ArenaLanguage, () => Extension> = {
 };
 
 const INDENT: Record<ArenaLanguage, string> = { javascript: "  ", python: "    ", cpp: "    ", java: "    " };
+
+/** CodeMirror's default light colours, with the few that miss 4.5:1 on white (regex, escapes, invalid, types) darkened. */
+const DARKER: Record<string, string> = { "#e40": "#b83300", "#f00": "#c00", "#085": "#06703f" };
+const lightHighlightStyle = HighlightStyle.define(defaultHighlightStyle.specs.map((s) => (s.color && DARKER[s.color] ? { ...s, color: DARKER[s.color] } : s)));
 
 /** Chrome follows the app's CSS variables; only the syntax colours differ between light and dark. */
 function themeFor(dark: boolean): Extension {
@@ -47,8 +51,8 @@ function themeFor(dark: boolean): Extension {
       },
       { dark },
     ),
-    // basicSetup registers defaultHighlightStyle as a fallback; a non-fallback style overrides it in dark mode.
-    dark ? syntaxHighlighting(oneDarkHighlightStyle) : syntaxHighlighting(defaultHighlightStyle, { fallback: true }),
+    // basicSetup registers defaultHighlightStyle as a fallback; a non-fallback style overrides it.
+    syntaxHighlighting(dark ? oneDarkHighlightStyle : lightHighlightStyle),
   ];
 }
 
@@ -75,7 +79,9 @@ export function CodeEditor({ value, language, onChange, onRun, onSubmit, classNa
   const view = useRef<EditorView | null>(null);
   const lastEmitted = useRef(value);
   const handlers = useRef({ onChange, onRun, onSubmit });
-  handlers.current = { onChange, onRun, onSubmit };
+  useLayoutEffect(() => {
+    handlers.current = { onChange, onRun, onSubmit };
+  });
   const langComp = useRef(new Compartment());
   const themeComp = useRef(new Compartment());
 
@@ -93,6 +99,8 @@ export function CodeEditor({ value, language, onChange, onRun, onSubmit, classNa
             ]),
           ),
           basicSetup,
+          // Wrap long lines: no sideways scrolling on phones, and no keyboard-unreachable scroll region.
+          EditorView.lineWrapping,
           keymap.of([indentWithTab]),
           langComp.current.of([LANG_EXT[language](), indentUnit.of(INDENT[language])]),
           themeComp.current.of(themeFor(isDark())),

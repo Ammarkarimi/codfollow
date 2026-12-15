@@ -211,14 +211,19 @@ export function SheetsBrowser({ summaries }: { summaries: SheetSummary[] }) {
     sections: s.sections.length,
   }));
 
-  let shown = 0;
-  const rendered = groups.map(([category, list]) => {
+  // Filter first, then render: the "no matches" count is derived, never accumulated during render.
+  const filteredGroups = groups.map(([category, list]) => {
     const visible = list.filter((s) => !s.id.startsWith(A2OJ_PREFIX) && matchesQuery(q, s.title, s.author, s.description, category));
     const ladders = list.filter((s) => s.id.startsWith(A2OJ_PREFIX));
     const showA2oj = ladders.length > 0 && (matchesQuery(q, "A2OJ rating ladders", category, ladders[0].author) || ladders.some((s) => matchesQuery(q, s.title)));
     const showLadder = category === "CodFollow" && matchesQuery(q, "Personal Codeforces ladder", category);
     const count = visible.length + (showA2oj ? 1 : 0) + (showLadder ? 1 : 0);
-    shown += count;
+    return { category, visible, ladders, showA2oj, showLadder, count };
+  });
+  const visibleCustom = customSummaries.filter((s) => matchesQuery(q, s.title, "Your sheets"));
+  const shown = filteredGroups.reduce((n, g) => n + g.count, 0) + visibleCustom.length;
+
+  const rendered = filteredGroups.map(({ category, visible, ladders, showA2oj, showLadder, count }) => {
     if (!count) return null;
     return (
       <section key={category} aria-labelledby={`cat-${category}`}>
@@ -236,9 +241,6 @@ export function SheetsBrowser({ summaries }: { summaries: SheetSummary[] }) {
       </section>
     );
   });
-
-  const visibleCustom = customSummaries.filter((s) => matchesQuery(q, s.title, "Your sheets"));
-  shown += visibleCustom.length;
 
   return (
     <div>

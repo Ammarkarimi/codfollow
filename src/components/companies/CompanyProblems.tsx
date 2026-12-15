@@ -108,7 +108,7 @@ export function CompanyProblems({
         </span>
       </div>
 
-      {error && <div className="card mb-4 p-4 text-sm text-[var(--critical)]">{error}</div>}
+      {error && <div className="card mb-4 p-4 text-sm text-[var(--critical-ink)]">{error}</div>}
 
       {problems.length === 0 ? (
         !error && (
@@ -118,7 +118,7 @@ export function CompanyProblems({
               <>
                 {" "}
                 LeetCode tags {problemsLabel(company.lcCount)} with {company.name}, but that list needs LeetCode Premium:{" "}
-                <a href={leetcodeCompanyUrl(company.lcSlug)} target="_blank" rel="noreferrer" className="text-accent hover:underline">
+                <a href={leetcodeCompanyUrl(company.lcSlug)} target="_blank" rel="noreferrer" className="text-accent underline underline-offset-2">
                   open it on LeetCode
                 </a>
                 .
@@ -126,7 +126,7 @@ export function CompanyProblems({
             ) : null}
             <div className="mt-3">
               Meanwhile, practise by topic in the{" "}
-              <Link href="/library" className="text-accent hover:underline">
+              <Link href="/library" className="text-accent underline underline-offset-2">
                 problem library
               </Link>
               .
@@ -176,7 +176,7 @@ export function CompanyProblems({
             </label>
             {filtered && (
               <button
-                className="text-xs text-accent hover:underline"
+                className="text-xs text-accent underline underline-offset-2"
                 onClick={() => {
                   setQ("");
                   setDifficulty("");

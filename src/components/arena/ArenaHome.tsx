@@ -145,7 +145,7 @@ export function ArenaHome({ initialTag = "", initialDifficulty = "" }: { initial
         Showing {list.length} of {ARENA_PROBLEMS.length}
         {filtered && (
           <button
-            className="ml-2 text-accent hover:underline"
+            className="ml-2 text-accent underline underline-offset-2"
             onClick={() => {
               setQ("");
               setDiff("");

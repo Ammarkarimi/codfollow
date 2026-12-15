@@ -9,18 +9,21 @@
   --surface: #ffffff;
   --surface-2: #f3f4f6;
   --text: #191919;
-  --text-2: #5f6368;
-  --text-3: #8a8f98;
+  --text-2: #4d5259;
+  --text-3: #646a73; /* AA (≥4.5:1) on plane, surface and surface-2 */
   --border: rgba(11, 11, 11, 0.1);
   --grid: #e7e7e7;
   --axis: #c2c2c2;
-  --accent: #2370cd;
+  --accent: #1f63b6; /* AA as text on surface-2 and accent-soft */
   --accent-ink: #ffffff;
   --accent-soft: #e6f0fc;
   --good-ink: #006c10;
   --good: #0aac23;
   --warning: #fbb315;
   --critical: #dc3c3d;
+  /* text-safe versions of the status colors (≥4.5:1) */
+  --warning-ink: #8f5b00;
+  --critical-ink: #b42f30;
 
   /* categorical slots — fixed order, validated for CVD separation on adjacent pairs */
   --series-1: #257de0;
@@ -31,6 +34,15 @@
   --series-6: #008a17;
   --series-7: #6a4ce2;
   --series-8: #ec4647;
+  /* text on each series fill (≥4.5:1) */
+  --series-1-ink: #0b0b0b;
+  --series-2-ink: #0b0b0b;
+  --series-3-ink: #0b0b0b;
+  --series-4-ink: #0b0b0b;
+  --series-5-ink: #0b0b0b;
+  --series-6-ink: #ffffff;
+  --series-7-ink: #ffffff;
+  --series-8-ink: #0b0b0b;
 
   /* sequential blue (heatmap) */
   --seq-0: #efefef;
@@ -55,15 +67,17 @@
   --surface: #191919;
   --surface-2: #222222;
   --text: #efefef;
-  --text-2: #a8a8a8;
-  --text-3: #7c7c7c;
+  --text-2: #b3b3b3;
+  --text-3: #959595;
   --border: rgba(255, 255, 255, 0.1);
   --grid: #303030;
   --axis: #474747;
-  --accent: #338ced;
+  --accent: #4596ee;
   --accent-ink: #0b0b0b;
   --accent-soft: #14273d;
   --good-ink: #53c556;
+  --warning-ink: #f2b84b;
+  --critical-ink: #f07374;
 
   --series-1: #338ced;
   --series-2: #e76624;
@@ -73,6 +87,14 @@
   --series-6: #0aac23;
   --series-7: #9887ef;
   --series-8: #eb6263;
+  --series-1-ink: #0b0b0b;
+  --series-2-ink: #0b0b0b;
+  --series-3-ink: #0b0b0b;
+  --series-4-ink: #0b0b0b;
+  --series-5-ink: #0b0b0b;
+  --series-6-ink: #0b0b0b;
+  --series-7-ink: #0b0b0b;
+  --series-8-ink: #0b0b0b;
 
   --seq-0: #262626;
   --seq-1: #0e3d7e;
@@ -85,7 +107,7 @@
   --ord-2: #338ced;
   --ord-3: #9dc8f7;
   --ord-1-ink: #ffffff;
-  --ord-2-ink: #ffffff;
+  --ord-2-ink: #0b0b0b;
   --ord-3-ink: #0b0b0b;
 }
 

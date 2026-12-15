@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { notifyLocalStorage } from "@/hooks/useLocalStorage";
 import { getSession } from "@/hooks/useSession";
 import { readIdentity, writeIdentity } from "@/lib/groups/client";
 import { hashString, isSyncedKey, mergeRaw } from "@/lib/sync/keys";
@@ -63,6 +64,7 @@ export function clearLocalAccountData() {
   for (const k of syncedKeys()) localStorage.removeItem(k);
   for (const k of [META_KEY, OWNER_KEY, "cf:activity-queue", "cf:activity-sync"]) localStorage.removeItem(k);
   writeIdentity(null);
+  notifyLocalStorage();
 }
 
 function setLocal(key: string, value: string) {

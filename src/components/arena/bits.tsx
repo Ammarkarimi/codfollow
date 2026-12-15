@@ -24,12 +24,12 @@ export function DifficultyTag({ d, className = "" }: { d: ArenaDifficulty; class
 
 export function StatusIcon({ status, size = 16 }: { status?: "solved" | "attempted"; size?: number }) {
   if (status === "solved") return <CheckCircle2 size={size} style={{ color: "var(--good-ink)" }} aria-label="Solved" />;
-  if (status === "attempted") return <CircleDot size={size} style={{ color: "var(--warning)" }} aria-label="Attempted" />;
+  if (status === "attempted") return <CircleDot size={size} style={{ color: "var(--warning-ink)" }} aria-label="Attempted" />;
   return <Circle size={size} className="text-ink-3" aria-label="Not started" />;
 }
 
 export const verdictColor = (v: Verdict | "Running") =>
-  v === "Accepted" ? "var(--good-ink)" : v === "Time limit exceeded" ? "var(--warning)" : v === "Running" ? "var(--text-2)" : "var(--critical)";
+  v === "Accepted" ? "var(--good-ink)" : v === "Time limit exceeded" ? "var(--warning-ink)" : v === "Running" ? "var(--text-2)" : "var(--critical-ink)";
 
 /* ---------- statement markup ---------- */
 

@@ -711,8 +711,14 @@ What is the smallest total number of cookies? Two sweeps are enough: left to rig
       for (let changed = true; changed; ) {
         changed = false;
         for (let i = 0; i < n; i++) {
-          if (i > 0 && a[i] > a[i - 1] && c[i] <= c[i - 1]) (c[i] = c[i - 1] + 1), (changed = true);
-          if (i + 1 < n && a[i] > a[i + 1] && c[i] <= c[i + 1]) (c[i] = c[i + 1] + 1), (changed = true);
+          if (i > 0 && a[i] > a[i - 1] && c[i] <= c[i - 1]) {
+            c[i] = c[i - 1] + 1;
+            changed = true;
+          }
+          if (i + 1 < n && a[i] > a[i + 1] && c[i] <= c[i + 1]) {
+            c[i] = c[i + 1] + 1;
+            changed = true;
+          }
         }
       }
       return String(c.reduce((x, y) => x + y, 0));

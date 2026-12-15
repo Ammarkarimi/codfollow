@@ -41,7 +41,7 @@ export function HandleDots({ handles }: { handles: GroupMember["handles"] }) {
 export function ErrorNote({ error, onRetry }: { error: string; onRetry?: () => void }) {
   return (
     <div role="alert" className="card flex items-center gap-2 p-4 text-sm text-ink-2">
-      <AlertCircle size={16} className="shrink-0 text-[var(--critical)]" aria-hidden />
+      <AlertCircle size={16} className="shrink-0 text-[var(--critical-ink)]" aria-hidden />
       <span>
         <span className="sr-only">Error: </span>
         {error}
@@ -111,7 +111,7 @@ export function SourcesNote({ sources, members, loading, onRefresh }: { sources:
       {pending.length > 0 && <Spinner label={`${pending.length} profile${pending.length > 1 ? "s" : ""} still loading`} />}
       {failed.length > 0 && (
         <span className="inline-flex items-center gap-1" title={failed.map((s) => `${nameOf(s.userId)} · ${s.source}: ${s.error}`).join("\n")}>
-          <AlertCircle size={13} className="text-[var(--critical)]" aria-hidden />
+          <AlertCircle size={13} className="text-[var(--critical-ink)]" aria-hidden />
           Couldn&apos;t read {failed.map((s) => `${nameOf(s.userId)}'s ${s.source === "codeforces" ? "Codeforces" : "LeetCode"}`).join(", ")}
         </span>
       )}

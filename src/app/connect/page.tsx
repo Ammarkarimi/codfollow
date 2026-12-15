@@ -69,7 +69,7 @@ export default function ConnectPage() {
                   value={draft.handles[p.id] ?? ""}
                   onChange={(e) => setDraft((d) => ({ ...d, handles: { ...d.handles, [p.id]: e.target.value } }))}
                 />
-                {bad && <span className="mt-1 block text-xs text-[var(--critical)]">That doesn&apos;t look like a valid username.</span>}
+                {bad && <span className="mt-1 block text-xs text-[var(--critical-ink)]">That doesn&apos;t look like a valid username.</span>}
               </label>
             );
           })}
@@ -117,7 +117,7 @@ export default function ConnectPage() {
             </div>
             <p className="mt-2 text-xs text-ink-3">
               Add <code>&amp;theme=dark</code> for the dark variant.{" "}
-              <a className="text-accent hover:underline" href={`/api/card?${q}`} target="_blank" rel="noreferrer">
+              <a className="text-accent underline underline-offset-2" href={`/api/card?${q}`} target="_blank" rel="noreferrer">
                 Preview card
               </a>
             </p>

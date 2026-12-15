@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Loader2, Play, RotateCcw, Send, Server } from "lucide-react";
 import { recordActivity } from "@/lib/activity";
 import { arenaRef } from "@/lib/arena/catalog";
@@ -59,8 +59,11 @@ export function Solver({
   const [customInput, setCustomInput] = useState(problem.samples[0]?.input ?? "");
   const [customOut, setCustomOut] = useState<RunOutcome | null>(null);
   const [mod, setMod] = useState("Ctrl");
+  // Latest code for keyboard shortcuts and async runs (updated after each commit, never during render).
   const codeRef = useRef(code);
-  codeRef.current = code;
+  useLayoutEffect(() => {
+    codeRef.current = code;
+  }, [code]);
 
   // Load the preferred language and the saved draft once on the client.
   useEffect(() => {
@@ -312,7 +315,7 @@ function Pre({ label, text, tone }: { label: string; text: string; tone?: string
 /** Output of a single custom run (no expected answer). */
 export function OutcomeView({ o }: { o: RunOutcome }) {
   const label = { ok: "Finished", tle: "Time limit exceeded", re: "Runtime error", ce: "Compilation error", unavailable: "Could not run" }[o.status];
-  const color = o.status === "ok" ? "var(--good-ink)" : o.status === "tle" ? "var(--warning)" : "var(--critical)";
+  const color = o.status === "ok" ? "var(--good-ink)" : o.status === "tle" ? "var(--warning-ink)" : "var(--critical-ink)";
   return (
     <div className="space-y-2">
       <div className="text-sm font-medium" style={{ color }}>
@@ -320,7 +323,7 @@ export function OutcomeView({ o }: { o: RunOutcome }) {
       </div>
       {o.status !== "ce" && o.status !== "unavailable" && <Pre label="Output" text={o.stdout} />}
       {o.stderr && <Pre label="Debug output (stderr)" text={o.stderr} />}
-      {o.message && <Pre label={o.status === "ce" ? "Compiler" : "Error"} text={o.message} tone="var(--critical)" />}
+      {o.message && <Pre label={o.status === "ce" ? "Compiler" : "Error"} text={o.message} tone="var(--critical-ink)" />}
     </div>
   );
 }
@@ -328,7 +331,7 @@ export function OutcomeView({ o }: { o: RunOutcome }) {
 function ResultsView({ results, busy }: { results: Results | null; busy: boolean }) {
   if (!results)
     return <p className="text-xs text-ink-2">Run checks your code against the samples. Submit runs every hidden test as well and records the result.</p>;
-  if (results.error) return <p className="text-sm" style={{ color: "var(--critical)" }}>{results.error}</p>;
+  if (results.error) return <p className="text-sm" style={{ color: "var(--critical-ink)" }}>{results.error}</p>;
   const v = results.verdict;
   const failed = results.tests.find((t) => t.verdict !== "Accepted");
   return (
@@ -347,7 +350,7 @@ function ResultsView({ results, busy }: { results: Results | null; busy: boolean
         <div className="text-sm text-ink-2">
           {failed.verdict} on hidden test {failed.index}. Hidden tests are not shown. Re-read the constraints and try the edge cases: smallest
           sizes, equal values, extremes.
-          {failed.message && <pre className="mt-2 max-h-40 overflow-auto whitespace-pre-wrap rounded-md border border-line bg-surface-2 px-2.5 py-1.5 font-mono text-xs" style={{ color: "var(--critical)" }}>{failed.message}</pre>}
+          {failed.message && <pre className="mt-2 max-h-40 overflow-auto whitespace-pre-wrap rounded-md border border-line bg-surface-2 px-2.5 py-1.5 font-mono text-xs" style={{ color: "var(--critical-ink)" }}>{failed.message}</pre>}
         </div>
       )}
 
@@ -379,7 +382,7 @@ function ResultsView({ results, busy }: { results: Results | null; busy: boolean
               <div className="grid gap-2 sm:grid-cols-3">
                 <Pre label="Input" text={t.input ?? ""} />
                 <Pre label="Expected" text={t.expected ?? ""} />
-                <Pre label="Your output" text={t.got ?? ""} tone={t.verdict === "Wrong answer" ? "var(--critical)" : undefined} />
+                <Pre label="Your output" text={t.got ?? ""} tone={t.verdict === "Wrong answer" ? "var(--critical-ink)" : undefined} />
               </div>
             )}
             {t.stderr && (
@@ -389,7 +392,7 @@ function ResultsView({ results, busy }: { results: Results | null; busy: boolean
             )}
             {t.message && (
               <div className="mt-2">
-                <Pre label={t.verdict === "Compilation error" ? "Compiler" : "Error"} text={t.message} tone="var(--critical)" />
+                <Pre label={t.verdict === "Compilation error" ? "Compiler" : "Error"} text={t.message} tone="var(--critical-ink)" />
               </div>
             )}
           </div>

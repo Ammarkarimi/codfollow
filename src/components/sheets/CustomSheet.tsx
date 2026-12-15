@@ -12,10 +12,14 @@ export function CustomSheet({ id }: { id: string }) {
   if (!hydrated) return null;
   if (!sheet)
     return (
-      <div className="py-20 text-center text-sm text-ink-2">
-        Sheet not found in this browser.{" "}
-        <Link href="/sheets" className="text-accent hover:underline">
-          Back to sheets
+      <div className="mx-auto max-w-md py-24 text-center">
+        <p className="text-sm font-medium text-ink-3">Sheet not found</p>
+        <h1 className="mt-1 text-2xl font-semibold tracking-tight">We couldn&apos;t find that sheet</h1>
+        <p className="mt-2 text-sm text-ink-2">
+          It isn&apos;t one of the built-in sheets, and no sheet you imported has this link. It may have been deleted.
+        </p>
+        <Link href="/sheets" className="btn btn-primary mt-6">
+          Browse all sheets
         </Link>
       </div>
     );

@@ -1,15 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { AppShell } from "@/components/AppShell";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
-
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "CodFollow: your coding profile, live", template: "%s · CodFollow" },
   description:
-    "One live, shareable dashboard for LeetCode, Codeforces, CodeChef, AtCoder, GeeksforGeeks, HackerRank and GitHub. Contest calendar feeds, spaced-repetition revision and personalised practice. No sign-up.",
+    "One live, shareable dashboard for LeetCode, Codeforces, CodeChef, AtCoder, GeeksforGeeks, HackerRank and GitHub. A built-in coding arena, every major DSA sheet, company-wise lists, study groups, contest calendar and spaced-repetition revision. Sign in with Google to start.",
 };
 
 export const viewport: Viewport = {
